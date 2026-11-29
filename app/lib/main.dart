@@ -3,6 +3,8 @@ import 'data/database_platform_native.dart'
   if (dart.library.js_interop) 'data/database_platform_web.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'data/cloud_config.dart';
 import 'core/ui.dart';
 import 'data/repository.dart';
 import 'screens/auth.dart';
@@ -14,7 +16,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // sqflite's built-in MethodChannel implementation is for Android/iOS.
   // Use its desktop FFI database factory on Windows and Linux.
-  await initializeDatabasePlatform();
+  if (!CloudConfig.enabled) await initializeDatabasePlatform();
   if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -25,14 +27,17 @@ Future<void> main() async {
     systemNavigationBarIconBrightness: Brightness.dark,
     ));
   }
-  final state = AppState(LocalRepository.instance);
   try {
+    if (CloudConfig.enabled) {
+      await Supabase.initialize(url: CloudConfig.url, publishableKey: CloudConfig.publishableKey);
+    }
+    final state = AppState(CloudConfig.enabled ? CloudRepository.instance : LocalRepository.instance);
     await state.initialize();
     runApp(MentalCareApp(state: state));
   } catch (error) {
     runApp(MaterialApp(debugShowCheckedModeBanner: false, theme: MC.theme,
       home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24),
-        child: Text('Penyimpanan lokal tidak dapat dibuka. Aktifkan penyimpanan browser, lalu muat ulang halaman.\\n$error', textAlign: TextAlign.center))))));
+        child: const Text('MentalCare tidak dapat dimulai. Periksa koneksi dan muat ulang aplikasi.', textAlign: TextAlign.center))))));
   }
 }
 
