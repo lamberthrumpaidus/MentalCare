@@ -29,7 +29,7 @@ class ProfilePage extends StatelessWidget {
       FeatureTile(title:a.l('Notifikasi','Notifications'), subtitle:a.l('Pembaruan status layanan.','Service status updates.'),
         onTap:()=>openPage<void>(context,const NotificationsPage())),
       if(!isAdmin)...[
-        FeatureTile(title:a.l('Jurnal pribadi','Private journal'),
+        FeatureTile(title:a.l('Jurnal kesehatan mental','Mental health readings'),
           subtitle:a.l('Baca, tambah, ubah, dan hapus catatan.','Read, add, edit and delete notes.'),
           onTap:()=>openPage<void>(context,const JournalPage())),
         FeatureTile(title:a.l('Riwayat pemesanan','Booking history'),
@@ -169,8 +169,8 @@ class PrivacyPage extends StatelessWidget {
     final a=AppScope.of(context);
     return ContentPage(title:a.l('Privasi & Ruang Aman','Privacy & Safe Space'),body:PaddedScroll(children:[
       PageIntro(a.l('Privasi data','Data privacy'),a.l('Gunakan data fiktif untuk demonstrasi.','Use fictional data for the demonstration.')),
-      MCPanel(child:Text(a.isCloud?a.l('Akses jurnal dan mood dibatasi berdasarkan identitas akun di server. Admin tidak memiliki akses istimewa ke jurnal. Jangan masukkan informasi sensitif atau bukti pembayaran nyata pada prototipe akademik ini.','Server access to journals and mood is restricted by account identity. Admin has no privileged journal access. Do not submit sensitive information or real payment receipts in this academic prototype.'):a.l('Jurnal dan suasana hati ditampilkan berdasarkan akun. Admin tidak memiliki menu untuk membaca jurnal. Namun penyimpanan lokal bukan batas keamanan produksi; pengguna perangkat dapat mengakses data browser atau berkas lokal. Jangan masukkan catatan sensitif, bukti pembayaran asli, atau identitas nyata.',
-      'Mood and journal views are scoped to the account. Admin has no journal reading menu. Local storage is not a production security boundary; device users may access browser or local files. Do not enter sensitive notes, real payment evidence or real identities.'))),
+      MCPanel(child:Text(a.isCloud?a.l('Riwayat bacaan, favorit, dan mood dibatasi berdasarkan akun. Admin mengelola konten bacaan, bukan catatan pribadi. Jangan masukkan informasi sensitif atau bukti pembayaran nyata pada prototipe akademik ini.','Reading history, favorites and mood are restricted to the account. Admin manages reading content, not private entries. Do not submit sensitive information or real payment receipts in this academic prototype.'):a.l('Riwayat bacaan, favorit, dan suasana hati ditampilkan berdasarkan akun. Namun penyimpanan lokal bukan batas keamanan produksi; pengguna perangkat dapat mengakses data browser atau berkas lokal. Jangan masukkan catatan sensitif, bukti pembayaran asli, atau identitas nyata.',
+      'Mood, reading history and favorites are scoped to the account. Local storage is not a production security boundary; device users may access browser or local files. Do not enter sensitive notes, real payment evidence or real identities.'))),
     ]));
   }
 }
