@@ -1,0 +1,228 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import '../core/ui.dart';
+import '../data/photo_service.dart';
+import '../state.dart';
+import '../widgets/common.dart';
+
+class CounselorsPage extends StatefulWidget {
+  const CounselorsPage({super.key});
+  @override State<CounselorsPage> createState()=>_CounselorsPageState();
+}
+class _CounselorsPageState extends State<CounselorsPage> {
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Pilih Konselor','Choose a Counselor'),
+      body:LoadingList(future:a.repo.counselors(),
+        empty:a.l('Belum ada konselor.','No counselors available.'),
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.all(18),children:[
+          PageIntro(a.l('Konseling pribadi','Personal counseling'),
+            a.l('Pilih konselor dan waktu yang sesuai.','Choose your counselor and time.')),
+          for(final row in rows) FeatureTile(title:txt(row,'name'),
+            subtitle:'${txt(row,'specialty')} · ${rupiah(number(row,'price'))}',
+            onTap:()=>openPage<void>(context,CounselorDetailPage(counselor:row))),
+        ])),
+    );
+  }
+}
+
+class CounselorDetailPage extends StatefulWidget {
+  const CounselorDetailPage({super.key,required this.counselor});
+  final Map<String,Object?> counselor;
+  @override State<CounselorDetailPage> createState()=>_CounselorDetailPageState();
+}
+class _CounselorDetailPageState extends State<CounselorDetailPage> {
+  String? selected;
+  bool saving=false;
+  List<String> slots(){
+    final today=DateTime.now();
+    return List.generate(5,(i){
+      final day=today.add(Duration(days:i+1));
+      final label='${day.day.toString().padLeft(2,'0')}/${day.month.toString().padLeft(2,'0')}/${day.year}';
+      return '$label • ${i.isEven?'09.00':'13.00'}';
+    });
+  }
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context),c=widget.counselor;
+    return ContentPage(title:txt(c,'name'),body:PaddedScroll(children:[
+      PageIntro(txt(c,'name'),txt(c,'specialty')),
+      MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        const Row(children:[Icon(Icons.support_agent_rounded,color:MC.deepTeal),SizedBox(width:8),
+          Text('Konseling',style:TextStyle(fontWeight:FontWeight.w700))]),
+        const SizedBox(height:11),Text(txt(c,'bio')),
+        const SizedBox(height:13),
+        Text('${rupiah(number(c,'price'))} / sesi',style:Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height:4),
+        Text(a.l('Durasi 60 menit. Jadwal merupakan pilihan contoh.',
+          '60-minute session. Times are example selections.'),
+          style:Theme.of(context).textTheme.bodySmall),
+      ])),
+      const SizedBox(height:18),
+      Text(a.l('Pilih Jadwal','Choose Schedule'),style:Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height:10),
+      MCPanel(child:Column(children:slots().map((slot)=>RadioListTile<String>(
+        title:Text(slot),value:slot,groupValue:selected,
+        onChanged:(v)=>setState(()=>selected=v),
+      )).toList())),
+      const SizedBox(height:16),
+      FilledButton(onPressed:selected==null||saving?null:()async{
+        setState(()=>saving=true);
+        try{
+          final id=await a.repo.createBooking(a.email!,c,selected!);
+          if(context.mounted){
+            await openPage<void>(context,BookingPaymentPage(bookingId:id));
+            if(context.mounted)Navigator.of(context).pop();
+          }
+        }catch(e){if(context.mounted)toast(context,'Tidak dapat menyimpan pemesanan: $e');}
+        finally{if(mounted)setState(()=>saving=false);}
+      },child:Text(a.l('Lanjut ke Pembayaran','Continue to Payment'))),
+    ]));
+  }
+}
+
+class MyBookingsPage extends StatefulWidget {
+  const MyBookingsPage({super.key});
+  @override State<MyBookingsPage> createState()=>_MyBookingsPageState();
+}
+class _MyBookingsPageState extends State<MyBookingsPage> {
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Pemesanan Saya','My Bookings'),
+      body:LoadingList(future:a.repo.bookings(email:a.email!),
+        empty:a.l('Belum ada pemesanan konseling.','No bookings yet.'),
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.all(18),children:[
+          PageIntro(a.l('Riwayat pemesanan','Booking history'),
+            a.l('Pantau status dan bukti pembayaranmu.','Track your bookings and payments.')),
+          for(final row in rows) FeatureTile(title:txt(row,'counselor_name'),
+            subtitle:'${txt(row,'schedule')} · ${txt(row,'status')} · ${rupiah(number(row,'amount'))}',
+            onTap:()async{await openPage<void>(context,BookingPaymentPage(bookingId:number(row,'id')));
+              if(mounted)setState((){});}),
+        ])),
+    );
+  }
+}
+
+class BookingPaymentPage extends StatefulWidget {
+  const BookingPaymentPage({super.key,required this.bookingId});
+  final int bookingId;
+  @override State<BookingPaymentPage> createState()=>_BookingPaymentPageState();
+}
+class _BookingPaymentPageState extends State<BookingPaymentPage> {
+  String? selectedPath;
+  bool saving=false;
+  Map<String,Object?>? booking;
+  bool loading=true;
+  bool requested=false;
+  @override void didChangeDependencies(){
+    super.didChangeDependencies();
+    if(!requested){requested=true;load();}
+  }
+  Future<void> load() async {
+    final a=AppScope.of(context);
+    final item=await a.repo.booking(widget.bookingId,email:a.email!);
+    if(mounted)setState((){booking=item;loading=false;});
+  }
+  Future<void> takePhoto(ImageSource source) async {
+    try{
+      final path=await PhotoService.pickAndPersist(source);
+      if(path!=null&&mounted)setState(()=>selectedPath=path);
+    }catch(e){if(mounted)toast(context,'Tidak dapat membuka gambar: $e');}
+  }
+  Future<void> choosePhoto() async {
+    final a=AppScope.of(context);
+    await showModalBottomSheet<void>(context:context,builder:(ctx)=>SafeArea(
+      child:Wrap(children:[
+        if (!Platform.isWindows && !Platform.isLinux)
+          ListTile(leading:const Icon(Icons.camera_alt_outlined),
+            title:Text(a.l('Ambil dengan kamera','Take a photo')),
+            onTap:(){Navigator.pop(ctx);takePhoto(ImageSource.camera);}),
+        ListTile(leading:Icon(Platform.isWindows || Platform.isLinux
+              ? Icons.folder_open_rounded : Icons.photo_library_outlined),
+          title:Text(Platform.isWindows || Platform.isLinux
+              ? a.l('Pilih foto dari PC','Choose photo from computer')
+              : a.l('Pilih dari galeri','Choose from gallery')),
+          onTap:(){Navigator.pop(ctx);takePhoto(ImageSource.gallery);}),
+      ]),
+    ));
+  }
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    if(loading)return ContentPage(title:'Pembayaran',body:const Center(child:CircularProgressIndicator()));
+    final b=booking;
+    if(b==null)return ContentPage(title:'Pembayaran',body:const EmptyView('Pemesanan tidak ditemukan.'));
+    final status=txt(b,'status');
+    final proof=selectedPath??txt(b,'proof_path');
+    final canUpload=status=='Belum dibayar'||status=='Ditolak';
+    return ContentPage(title:a.l('Pembayaran Konseling','Counseling Payment'),
+      body:PaddedScroll(children:[
+        PageIntro(a.l('Detail Pemesanan','Booking Details'),
+          a.l('Periksa rincian dan lampirkan foto bukti pembayaran.',
+            'Review your booking and attach a payment photo.')),
+        MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          const TagPill('Konseling'),const SizedBox(height:14),
+          Text(txt(b,'counselor_name'),style:Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height:9),
+          Text('${a.l('Jadwal','Schedule')}: ${txt(b,'schedule')}'),
+          const SizedBox(height:9),
+          Text('${a.l('Total','Total')}: ${rupiah(number(b,'amount'))}',
+            style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800)),
+          const SizedBox(height:9),
+          Text('${a.l('Status','Status')}: $status',
+            style:const TextStyle(color:MC.deepTeal,fontWeight:FontWeight.w700)),
+        ])),
+        const SizedBox(height:15),
+        MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text(a.l('Bukti Pembayaran','Payment Proof'),
+            style:Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height:8),
+          Text(Platform.isWindows || Platform.isLinux
+            ? a.l('Pilih berkas foto bukti pembayaran dari komputer.',
+                'Choose a payment proof image from your computer.')
+            : a.l('Gunakan kamera atau galeri ponsel untuk melampirkan foto.',
+                'Use your device camera or gallery to attach an image.'),
+            style:Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height:12),
+          if(proof.isNotEmpty) ClipRRect(borderRadius:BorderRadius.circular(13),
+            child:Image.file(File(proof),height:190,width:double.infinity,fit:BoxFit.cover,
+              errorBuilder:(ctx,e,stack)=>const EmptyView('Berkas foto tidak dapat dibuka.')))
+          else Container(height:120,width:double.infinity,
+            alignment:Alignment.center,
+            decoration:BoxDecoration(color:MC.background,borderRadius:BorderRadius.circular(12)),
+            child:const Icon(Icons.add_a_photo_outlined,color:MC.deepTeal,size:38)),
+          const SizedBox(height:15),
+          if(canUpload) ...[
+            OutlinedButton.icon(onPressed:choosePhoto,icon:const Icon(Icons.camera_alt_outlined),
+              label:Text(Platform.isWindows || Platform.isLinux
+              ? a.l('Pilih Foto dari PC','Choose Photo from PC')
+              : a.l('Ambil / Pilih Foto','Take / Choose Photo'))),
+            const SizedBox(height:6),
+            if (!Platform.isWindows && !Platform.isLinux) TextButton.icon(onPressed:()async{
+              try{
+                final recovered=await PhotoService.recoverLostPhoto();
+                if(recovered!=null&&mounted){setState(()=>selectedPath=recovered);}
+                else if(mounted){toast(context,a.l('Tidak ada foto yang perlu dipulihkan.',
+                  'No image to recover.'));}
+              }catch(e){if(mounted)toast(context,'Gagal memulihkan foto: $e');}
+            },icon:const Icon(Icons.restore_outlined),
+              label:Text(a.l('Pulihkan foto kamera terakhir','Recover last camera image'))),
+            const SizedBox(height:10),
+            FilledButton(onPressed:saving||selectedPath==null?null:()async{
+              setState(()=>saving=true);
+              try{
+                await a.repo.uploadProof(widget.bookingId,a.email!,selectedPath!);
+                await load();
+                if(context.mounted)toast(context,a.l('Bukti tersimpan. Menunggu verifikasi Admin.',
+                  'Proof saved. Waiting for admin review.'));
+              }catch(e){if(context.mounted)toast(context,'Gagal mengirim foto: $e');}
+              finally{if(mounted)setState(()=>saving=false);}
+            },child:Text(a.l('Kirim Bukti Pembayaran','Submit Payment Proof'))),
+          ],
+          if(status=='Menunggu verifikasi')Text(a.l('Foto sudah masuk antrean pemeriksaan Admin.',
+            'Your photo is awaiting admin review.'),style:const TextStyle(color:MC.deepTeal)),
+          if(status=='Disetujui')Text(a.l('Pembayaran sudah disetujui Admin.',
+            'Your payment has been approved.'),style:const TextStyle(color:MC.deepTeal)),
+        ])),
+      ]));
+  }
+}

@@ -1,0 +1,3135 @@
+[
+  {
+    "id": "home",
+    "role": "user",
+    "kind": "hub",
+    "title": [
+      "Beranda",
+      "Home"
+    ],
+    "subtitle": [
+      "Selamat datang kembali. Yuk, rawat dirimu hari ini.",
+      "Welcome back. Take a moment to care for yourself today."
+    ],
+    "items": [
+      {
+        "title": [
+          "Cek perasaan hari ini",
+          "Check your mood"
+        ],
+        "desc": [
+          "Catat perasaanmu dalam satu menit.",
+          "Record how you feel in one minute."
+        ],
+        "to": "mood",
+        "meta": [
+          "Mulai di sini",
+          "Start here"
+        ]
+      },
+      {
+        "title": [
+          "Konseling pribadi",
+          "Personal counseling"
+        ],
+        "desc": [
+          "Temukan konselor dan atur jadwal sesi.",
+          "Find a counselor and book a session."
+        ],
+        "to": "counselors"
+      },
+      {
+        "title": [
+          "Seminar kesehatan mental",
+          "Mental wellness seminars"
+        ],
+        "desc": [
+          "Ikuti kelas dan diskusi dengan narasumber.",
+          "Join learning sessions and discussions."
+        ],
+        "to": "seminars"
+      },
+      {
+        "title": [
+          "Ruang Aman",
+          "Safe Space"
+        ],
+        "desc": [
+          "Cerita dan saling mendukung secara positif.",
+          "Share stories and support each other."
+        ],
+        "to": "safe"
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Lihat semua layanan",
+          "Explore services"
+        ],
+        "to": "services",
+        "kind": "primary"
+      }
+    ],
+    "facts": [],
+    "original": "userHome"
+  },
+  {
+    "id": "mood",
+    "role": "user",
+    "kind": "form",
+    "title": [
+      "Apa kabarmu hari ini?",
+      "How are you feeling today?"
+    ],
+    "subtitle": [
+      "Pilih suasana hati yang paling menggambarkan kondisimu.",
+      "Choose a mood that describes how you feel."
+    ],
+    "items": [
+      {
+        "title": [
+          "Senang",
+          "Happy"
+        ],
+        "desc": [
+          "Hari ini terasa ringan dan menyenangkan.",
+          "Today feels lighter and pleasant."
+        ],
+        "to": "mood_saved"
+      },
+      {
+        "title": [
+          "Biasa saja",
+          "Okay"
+        ],
+        "desc": [
+          "Tidak buruk, tidak juga istimewa.",
+          "Not bad, not particularly special."
+        ],
+        "to": "mood_saved"
+      },
+      {
+        "title": [
+          "Sedih",
+          "Sad"
+        ],
+        "desc": [
+          "Aku perlu waktu untuk memproses perasaan.",
+          "I need time to process my feelings."
+        ],
+        "to": "mood_saved"
+      },
+      {
+        "title": [
+          "Cemas",
+          "Anxious"
+        ],
+        "desc": [
+          "Aku ingin menenangkan pikiran sejenak.",
+          "I want to calm my mind for a moment."
+        ],
+        "to": "mood_saved"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "mood_saved",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Perasaanmu tercatat",
+      "Mood saved"
+    ],
+    "subtitle": [
+      "Terima kasih sudah meluangkan waktu untuk dirimu sendiri.",
+      "Thank you for taking a moment for yourself."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Buka latihan napas",
+          "Try breathing exercise"
+        ],
+        "to": "breath",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke Beranda",
+          "Return Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Luangkan 16 detik untuk kembali fokus.",
+      "Take 16 seconds to gently refocus."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Mulai latihan",
+          "Start exercise"
+        ],
+        "to": "breath_active",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke Beranda",
+          "Return Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Tarik perlahan selama 4 hitungan.",
+        "Breathe in gently for 4 counts."
+      ],
+      [
+        "Tahan dengan nyaman selama 4 hitungan.",
+        "Hold comfortably for 4 counts."
+      ],
+      [
+        "Hembuskan perlahan selama 4 hitungan.",
+        "Exhale gently for 4 counts."
+      ],
+      [
+        "Istirahat selama 4 hitungan.",
+        "Rest for 4 counts."
+      ]
+    ],
+    "original": "userBreath"
+  },
+  {
+    "id": "breath_active",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Tarik, tahan, hembuskan, lalu istirahat.",
+      "Inhale, hold, exhale, then rest."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_01",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_01",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_02",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_02",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_03",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_03",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_04",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_04",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_05",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_05",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_06",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_06",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_07",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_07",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_08",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_08",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_09",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_09",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_10",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_10",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_11",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_11",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_12",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_12",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_13",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_13",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_14",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_14",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_tap_15",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_tap_15",
+    "role": "user",
+    "kind": "breath_count",
+    "title": [
+      "Latihan Napas",
+      "Breathing Exercise"
+    ],
+    "subtitle": [
+      "Ikuti ritmemu sendiri.",
+      "Follow your own pace."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tap untuk lanjut",
+          "Tap to continue"
+        ],
+        "to": "breath_done",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "breath_done",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Latihan selesai",
+      "Exercise complete"
+    ],
+    "subtitle": [
+      "Satu putaran selesai. Terima kasih sudah memberi waktu untuk dirimu.",
+      "One cycle complete. Thank you for making space for yourself."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Kembali ke Beranda",
+          "Return Home"
+        ],
+        "to": "home",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Latihan lagi",
+          "Practice again"
+        ],
+        "to": "breath",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "services",
+    "role": "user",
+    "kind": "hub",
+    "title": [
+      "Layanan MentalCare",
+      "MentalCare Services"
+    ],
+    "subtitle": [
+      "Pilih dukungan yang sesuai kebutuhanmu.",
+      "Choose support that suits your needs."
+    ],
+    "items": [
+      {
+        "title": [
+          "Konseling dengan konselor",
+          "Counseling sessions"
+        ],
+        "desc": [
+          "Sesi privat tatap muka atau daring.",
+          "Private online or in-person sessions."
+        ],
+        "to": "counselors"
+      },
+      {
+        "title": [
+          "Seminar & edukasi",
+          "Seminars & learning"
+        ],
+        "desc": [
+          "Jadwal seminar dan kelas kesehatan mental.",
+          "Mental wellness events and lessons."
+        ],
+        "to": "seminars"
+      },
+      {
+        "title": [
+          "Latihan pernapasan",
+          "Breathing exercise"
+        ],
+        "desc": [
+          "Praktik mandiri untuk relaksasi.",
+          "A self-guided relaxation activity."
+        ],
+        "to": "breath"
+      },
+      {
+        "title": [
+          "Riwayat pemesanan",
+          "Booking history"
+        ],
+        "desc": [
+          "Pantau sesi dan pembayaranmu.",
+          "Track your sessions and payments."
+        ],
+        "to": "bookings"
+      }
+    ],
+    "actions": [],
+    "facts": [],
+    "original": "userServices"
+  },
+  {
+    "id": "counselors",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Pilih Konselor",
+      "Choose a Counselor"
+    ],
+    "subtitle": [
+      "Lihat bidang pendampingan dan ketersediaannya.",
+      "Browse specialties and availability."
+    ],
+    "items": [
+      {
+        "title": [
+          "Konselor Maya",
+          "Counselor Maya"
+        ],
+        "desc": [
+          "Manajemen stres dan kecemasan · Daring",
+          "Stress and anxiety · Online"
+        ],
+        "to": "counselor_detail",
+        "meta": [
+          "Mulai Rp150.000 / sesi",
+          "From Rp150,000 / session"
+        ]
+      },
+      {
+        "title": [
+          "Konselor Raka",
+          "Counselor Raka"
+        ],
+        "desc": [
+          "Relasi dan komunikasi · Daring",
+          "Relationships and communication · Online"
+        ],
+        "to": "counselor_detail",
+        "meta": [
+          "Mulai Rp150.000 / sesi",
+          "From Rp150,000 / session"
+        ]
+      },
+      {
+        "title": [
+          "Konselor Nisa",
+          "Counselor Nisa"
+        ],
+        "desc": [
+          "Dukungan emosional · Daring",
+          "Emotional support · Online"
+        ],
+        "to": "counselor_detail",
+        "meta": [
+          "Mulai Rp150.000 / sesi",
+          "From Rp150,000 / session"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Lihat jadwal tersedia",
+          "View available schedule"
+        ],
+        "to": "schedule",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "counselor_detail",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Konselor Maya",
+      "Counselor Maya"
+    ],
+    "subtitle": [
+      "Konselor · Manajemen stres dan kesejahteraan emosi",
+      "Counselor · Stress management and emotional well-being"
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Pilih jadwal konseling",
+          "Choose counseling time"
+        ],
+        "to": "schedule",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke daftar",
+          "Back to counselors"
+        ],
+        "to": "counselors",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Sesi privat selama 60 menit.",
+        "A private 60-minute session."
+      ],
+      [
+        "Tersedia sesi daring.",
+        "Online sessions available."
+      ],
+      [
+        "Biaya sesi Rp150.000.",
+        "Session fee Rp150,000."
+      ],
+      [
+        "Catatan sesi bersifat pribadi.",
+        "Session notes remain private."
+      ]
+    ]
+  },
+  {
+    "id": "schedule",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Pilih Jadwal",
+      "Choose Schedule"
+    ],
+    "subtitle": [
+      "Pilih waktu yang nyaman untukmu.",
+      "Choose a time that works for you."
+    ],
+    "items": [
+      {
+        "title": [
+          "Senin · 09.00",
+          "Monday · 9:00 AM"
+        ],
+        "desc": [
+          "Konseling daring · 60 menit",
+          "Online counseling · 60 minutes"
+        ],
+        "to": "booking_review",
+        "meta": [
+          "Tersedia",
+          "Available"
+        ]
+      },
+      {
+        "title": [
+          "Selasa · 13.00",
+          "Tuesday · 1:00 PM"
+        ],
+        "desc": [
+          "Konseling daring · 60 menit",
+          "Online counseling · 60 minutes"
+        ],
+        "to": "booking_review",
+        "meta": [
+          "Tersedia",
+          "Available"
+        ]
+      },
+      {
+        "title": [
+          "Rabu · 16.00",
+          "Wednesday · 4:00 PM"
+        ],
+        "desc": [
+          "Konseling daring · 60 menit",
+          "Online counseling · 60 minutes"
+        ],
+        "to": "booking_review",
+        "meta": [
+          "Tersedia",
+          "Available"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Lihat ringkasan pemesanan",
+          "Review booking"
+        ],
+        "to": "booking_review",
+        "kind": "primary"
+      }
+    ],
+    "facts": [],
+    "original": "userSchedule"
+  },
+  {
+    "id": "booking_review",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Ringkasan Pemesanan",
+      "Booking Summary"
+    ],
+    "subtitle": [
+      "Periksa detail sebelum melanjutkan.",
+      "Check your booking details before proceeding."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lanjut ke pembayaran",
+          "Continue to payment"
+        ],
+        "to": "payment_method",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Ubah jadwal",
+          "Change schedule"
+        ],
+        "to": "schedule",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Layanan: Konseling pribadi",
+        "Service: Personal counseling"
+      ],
+      [
+        "Konselor: Maya",
+        "Counselor: Maya"
+      ],
+      [
+        "Jadwal: Senin, 09.00 · 60 menit",
+        "Schedule: Monday, 9:00 AM · 60 min"
+      ],
+      [
+        "Total: Rp150.000",
+        "Total: Rp150,000"
+      ]
+    ]
+  },
+  {
+    "id": "payment_method",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Metode Pembayaran",
+      "Payment Method"
+    ],
+    "subtitle": [
+      "Pilih metode pembayaran yang kamu gunakan.",
+      "Select your preferred payment method."
+    ],
+    "items": [
+      {
+        "title": [
+          "Transfer Bank",
+          "Bank Transfer"
+        ],
+        "desc": [
+          "Lihat instruksi dan nomor rekening pembayaran.",
+          "View transfer instructions and account details."
+        ],
+        "to": "payment_transfer"
+      },
+      {
+        "title": [
+          "QRIS",
+          "QRIS"
+        ],
+        "desc": [
+          "Tampilkan instruksi pembayaran melalui QRIS.",
+          "View QRIS payment instructions."
+        ],
+        "to": "payment_transfer"
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Kembali ke ringkasan",
+          "Back to summary"
+        ],
+        "to": "booking_review",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [],
+    "original": "userPayment"
+  },
+  {
+    "id": "payment_transfer",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Instruksi Pembayaran",
+      "Payment Instructions"
+    ],
+    "subtitle": [
+      "Selesaikan pembayaran sesuai instruksi.",
+      "Complete payment following the instructions."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Saya sudah membayar",
+          "I have paid"
+        ],
+        "to": "payment_uploaded",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Ganti metode pembayaran",
+          "Change payment method"
+        ],
+        "to": "payment_method",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Nominal: Rp150.000",
+        "Amount: Rp150,000"
+      ],
+      [
+        "Metode: Transfer Bank / QRIS",
+        "Method: Bank Transfer / QRIS"
+      ],
+      [
+        "Nomor rekening atau kode QR ditampilkan pada sistem pembayaran.",
+        "Account number or QR code appears in the payment service."
+      ],
+      [
+        "Simpan bukti pembayaranmu.",
+        "Keep your payment receipt."
+      ]
+    ]
+  },
+  {
+    "id": "payment_uploaded",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Bukti Pembayaran Dikirim",
+      "Payment Submitted"
+    ],
+    "subtitle": [
+      "Pembayaranmu masuk dalam antrean verifikasi.",
+      "Your payment is queued for verification."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat status pemesanan",
+          "View booking status"
+        ],
+        "to": "pending",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke Beranda",
+          "Return Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "pending",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Menunggu Verifikasi",
+      "Pending Verification"
+    ],
+    "subtitle": [
+      "Admin sedang memeriksa konfirmasi pembayaran.",
+      "An admin is reviewing your payment confirmation."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Cek status terbaru",
+          "Check latest status"
+        ],
+        "to": "booking_confirmed",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Lihat pemesanan saya",
+          "View my bookings"
+        ],
+        "to": "bookings",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Status: Menunggu verifikasi",
+        "Status: Pending verification"
+      ],
+      [
+        "Layanan: Konseling pribadi",
+        "Service: Personal counseling"
+      ],
+      [
+        "Total: Rp150.000",
+        "Total: Rp150,000"
+      ],
+      [
+        "Notifikasi akan muncul setelah diperiksa.",
+        "A notification appears after review."
+      ]
+    ],
+    "original": "userPending"
+  },
+  {
+    "id": "booking_confirmed",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Pemesanan Dikonfirmasi",
+      "Booking Confirmed"
+    ],
+    "subtitle": [
+      "Sesi konselingmu sudah dikonfirmasi.",
+      "Your counseling session is confirmed."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat detail sesi",
+          "View session details"
+        ],
+        "to": "booking_detail",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke Beranda",
+          "Return Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "bookings",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Pemesanan Saya",
+      "My Bookings"
+    ],
+    "subtitle": [
+      "Pantau sesi konseling dan seminar yang kamu ikuti.",
+      "Track your counseling and seminar reservations."
+    ],
+    "items": [
+      {
+        "title": [
+          "Sesi Konseling · Maya",
+          "Counseling Session · Maya"
+        ],
+        "desc": [
+          "Senin, 09.00 · Daring",
+          "Monday, 9:00 AM · Online"
+        ],
+        "to": "booking_detail",
+        "meta": [
+          "Dikonfirmasi",
+          "Confirmed"
+        ]
+      },
+      {
+        "title": [
+          "Pembayaran Konseling",
+          "Counseling Payment"
+        ],
+        "desc": [
+          "Nominal Rp150.000",
+          "Amount Rp150,000"
+        ],
+        "to": "pending",
+        "meta": [
+          "Dalam proses",
+          "Processing"
+        ]
+      },
+      {
+        "title": [
+          "Seminar Kesehatan Mental",
+          "Mental Wellness Seminar"
+        ],
+        "desc": [
+          "Tiket elektronik",
+          "Digital admission ticket"
+        ],
+        "to": "seminar_ticket",
+        "meta": [
+          "Terdaftar",
+          "Registered"
+        ]
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "booking_detail",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Detail Sesi Konseling",
+      "Counseling Session Details"
+    ],
+    "subtitle": [
+      "Informasi lengkap terkait sesi yang sudah kamu pesan.",
+      "Full details of your booked session."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat riwayat pemesanan",
+          "View all bookings"
+        ],
+        "to": "bookings",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke Beranda",
+          "Return Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Konselor: Maya",
+        "Counselor: Maya"
+      ],
+      [
+        "Hari: Senin · 09.00",
+        "Day: Monday · 9:00 AM"
+      ],
+      [
+        "Durasi: 60 menit",
+        "Duration: 60 minutes"
+      ],
+      [
+        "Status: Dikonfirmasi",
+        "Status: Confirmed"
+      ]
+    ]
+  },
+  {
+    "id": "seminars",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Seminar & Edukasi",
+      "Seminars & Education"
+    ],
+    "subtitle": [
+      "Ikuti sesi pembelajaran kesehatan mental.",
+      "Join mental wellness learning sessions."
+    ],
+    "items": [
+      {
+        "title": [
+          "Mengelola Stres Sehari-hari",
+          "Managing Everyday Stress"
+        ],
+        "desc": [
+          "Webinar · 90 menit",
+          "Webinar · 90 min"
+        ],
+        "to": "seminar_detail",
+        "meta": [
+          "Rp50.000",
+          "Rp50,000"
+        ]
+      },
+      {
+        "title": [
+          "Komunikasi dan Hubungan Sehat",
+          "Healthy Communication & Relationships"
+        ],
+        "desc": [
+          "Webinar · 90 menit",
+          "Webinar · 90 min"
+        ],
+        "to": "seminar_detail",
+        "meta": [
+          "Rp50.000",
+          "Rp50,000"
+        ]
+      },
+      {
+        "title": [
+          "Mengenal Emosi Diri",
+          "Understanding Your Emotions"
+        ],
+        "desc": [
+          "Diskusi edukasi · 60 menit",
+          "Educational discussion · 60 min"
+        ],
+        "to": "seminar_detail",
+        "meta": [
+          "Rp50.000",
+          "Rp50,000"
+        ]
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "seminar_detail",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Mengelola Stres Sehari-hari",
+      "Managing Everyday Stress"
+    ],
+    "subtitle": [
+      "Belajar memahami dan mengelola tekanan harian.",
+      "Learn to understand and manage daily pressures."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Daftar seminar",
+          "Register for seminar"
+        ],
+        "to": "seminar_checkout",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke daftar seminar",
+          "Back to seminars"
+        ],
+        "to": "seminars",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Format: Webinar daring",
+        "Format: Online webinar"
+      ],
+      [
+        "Durasi: 90 menit",
+        "Duration: 90 minutes"
+      ],
+      [
+        "Biaya: Rp50.000",
+        "Fee: Rp50,000"
+      ],
+      [
+        "Materi dan tautan acara tersedia setelah pendaftaran.",
+        "Materials and event link available after registration."
+      ]
+    ]
+  },
+  {
+    "id": "seminar_checkout",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Konfirmasi Seminar",
+      "Confirm Seminar"
+    ],
+    "subtitle": [
+      "Tinjau detail pendaftaranmu.",
+      "Review your registration details."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Selesaikan pendaftaran",
+          "Complete registration"
+        ],
+        "to": "seminar_ticket",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Ubah pilihan",
+          "Change selection"
+        ],
+        "to": "seminars",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Acara: Mengelola Stres Sehari-hari",
+        "Event: Managing Everyday Stress"
+      ],
+      [
+        "Metode: Daring",
+        "Format: Online"
+      ],
+      [
+        "Harga tiket: Rp50.000",
+        "Ticket price: Rp50,000"
+      ],
+      [
+        "Email: mentalcare@gmail.com",
+        "Email: mentalcare@gmail.com"
+      ]
+    ]
+  },
+  {
+    "id": "seminar_ticket",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Tiket Seminar Aktif",
+      "Seminar Ticket Ready"
+    ],
+    "subtitle": [
+      "Pendaftaranmu tercatat. Simpan informasi tiket ini.",
+      "Your registration is recorded. Save your ticket details."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat seminar lainnya",
+          "Explore more seminars"
+        ],
+        "to": "seminars",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Beranda",
+          "Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Peserta: mentalcare@gmail.com",
+        "Attendee: mentalcare@gmail.com"
+      ],
+      [
+        "Acara: Mengelola Stres Sehari-hari",
+        "Event: Managing Everyday Stress"
+      ]
+    ]
+  },
+  {
+    "id": "safe",
+    "role": "user",
+    "kind": "hub",
+    "title": [
+      "Ruang Aman",
+      "Safe Space"
+    ],
+    "subtitle": [
+      "Bagikan cerita dan berikan dukungan dengan empati.",
+      "Share stories and give support with empathy."
+    ],
+    "items": [
+      {
+        "title": [
+          "Cerita komunitas",
+          "Community stories"
+        ],
+        "desc": [
+          "Baca cerita dan tanggapan yang saling menguatkan.",
+          "Read supportive stories and replies."
+        ],
+        "to": "safe_thread"
+      },
+      {
+        "title": [
+          "Tulis cerita",
+          "Write a story"
+        ],
+        "desc": [
+          "Bagikan pengalaman dalam ruang yang suportif.",
+          "Share your experience in a supportive space."
+        ],
+        "to": "safe_write"
+      },
+      {
+        "title": [
+          "Panduan komunitas",
+          "Community guidelines"
+        ],
+        "desc": [
+          "Jaga privasi dan saling menghormati.",
+          "Protect privacy and respect each other."
+        ],
+        "to": "privacy"
+      }
+    ],
+    "actions": [],
+    "facts": [],
+    "original": "userSafe"
+  },
+  {
+    "id": "safe_thread",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Cerita di Ruang Aman",
+      "A Story in Safe Space"
+    ],
+    "subtitle": [
+      "\"Hari ini aku belajar bahwa istirahat juga bagian dari kemajuan.\"",
+      "\"Today I learned that rest is also a form of progress.\""
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Tulis cerita saya",
+          "Write my story"
+        ],
+        "to": "safe_write",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke Ruang Aman",
+          "Back to Safe Space"
+        ],
+        "to": "safe",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Tulis komentar yang baik dan mendukung.",
+        "Leave a kind and supportive comment."
+      ],
+      [
+        "Tidak membagikan data pribadi anggota lain.",
+        "Do not share other members’ private information."
+      ]
+    ]
+  },
+  {
+    "id": "safe_write",
+    "role": "user",
+    "kind": "form",
+    "title": [
+      "Tulis Ceritamu",
+      "Write Your Story"
+    ],
+    "subtitle": [
+      "Apa yang ingin kamu bagikan hari ini?",
+      "What would you like to share today?"
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Publikasikan cerita",
+          "Publish story"
+        ],
+        "to": "safe_published",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Batal",
+          "Cancel"
+        ],
+        "to": "safe",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Judul: Hari ini aku belajar...",
+        "Title: Today I learned..."
+      ],
+      [
+        "Cerita: Aku ingin berterima kasih kepada diriku...",
+        "Story: I want to thank myself..."
+      ]
+    ]
+  },
+  {
+    "id": "safe_published",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Cerita Terpublikasi",
+      "Story Published"
+    ],
+    "subtitle": [
+      "Ceritamu sudah ditambahkan ke Ruang Aman.",
+      "Your story was added to Safe Space."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat Ruang Aman",
+          "View Safe Space"
+        ],
+        "to": "safe",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Beranda",
+          "Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "journal",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Jurnal Perasaan",
+      "Mood Journal"
+    ],
+    "subtitle": [
+      "Ruang pribadi untuk mencatat pikiranmu.",
+      "A private space to record your thoughts."
+    ],
+    "items": [
+      {
+        "title": [
+          "Catatan hari ini",
+          "Today’s entry"
+        ],
+        "desc": [
+          "Aku ingin lebih menghargai langkah kecilku.",
+          "I want to appreciate my small steps."
+        ],
+        "to": "journal_editor",
+        "meta": [
+          "Hari ini",
+          "Today"
+        ]
+      },
+      {
+        "title": [
+          "Catatan sebelumnya",
+          "Previous entry"
+        ],
+        "desc": [
+          "Aku belajar memberi ruang untuk istirahat.",
+          "I learned to make room for rest."
+        ],
+        "to": "journal_editor",
+        "meta": [
+          "Kemarin",
+          "Yesterday"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Tulis jurnal baru",
+          "Write a new entry"
+        ],
+        "to": "journal_editor",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "journal_editor",
+    "role": "user",
+    "kind": "form",
+    "title": [
+      "Tulis Jurnal Baru",
+      "Write a Journal Entry"
+    ],
+    "subtitle": [
+      "Tuliskan hal yang ingin kamu ingat dari hari ini.",
+      "Write down what you want to remember today."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Simpan jurnal",
+          "Save journal"
+        ],
+        "to": "journal_saved",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Batalkan",
+          "Cancel"
+        ],
+        "to": "journal",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Judul: Hal baik hari ini",
+        "Title: Good things today"
+      ],
+      [
+        "Catatan: Aku bangga sudah mencoba...",
+        "Entry: I am proud I tried..."
+      ]
+    ]
+  },
+  {
+    "id": "journal_saved",
+    "role": "user",
+    "kind": "success",
+    "title": [
+      "Jurnal Tersimpan",
+      "Journal Saved"
+    ],
+    "subtitle": [
+      "Catatan pribadimu telah disimpan dalam jurnal.",
+      "Your private entry has been saved to your journal."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Buka jurnal",
+          "Open journal"
+        ],
+        "to": "journal",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Beranda",
+          "Home"
+        ],
+        "to": "home",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "profile",
+    "role": "user",
+    "kind": "hub",
+    "title": [
+      "Profil Saya",
+      "My Profile"
+    ],
+    "subtitle": [
+      "Kelola akun dan preferensi MentalCare.",
+      "Manage your account and preferences."
+    ],
+    "items": [
+      {
+        "title": [
+          "Edit profil",
+          "Edit profile"
+        ],
+        "desc": [
+          "Nama, email, dan informasi pribadi.",
+          "Name, email, and personal information."
+        ],
+        "to": "edit_profile"
+      },
+      {
+        "title": [
+          "Riwayat pemesanan",
+          "Booking history"
+        ],
+        "desc": [
+          "Lihat sesi konseling dan tiket acara.",
+          "Review sessions and event tickets."
+        ],
+        "to": "bookings"
+      },
+      {
+        "title": [
+          "Notifikasi",
+          "Notifications"
+        ],
+        "desc": [
+          "Informasi pemesanan dan aktivitas.",
+          "Booking and activity updates."
+        ],
+        "to": "notifications"
+      },
+      {
+        "title": [
+          "Pengaturan",
+          "Settings"
+        ],
+        "desc": [
+          "Bahasa, bantuan, dan privasi.",
+          "Language, help, and privacy."
+        ],
+        "to": "settings"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "edit_profile",
+    "role": "user",
+    "kind": "form",
+    "title": [
+      "Edit Profil",
+      "Edit Profile"
+    ],
+    "subtitle": [
+      "Perbarui informasi akunmu.",
+      "Update your account information."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Simpan perubahan",
+          "Save changes"
+        ],
+        "to": "profile",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Batal",
+          "Cancel"
+        ],
+        "to": "profile",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Nama: Pengguna MentalCare",
+        "Name: MentalCare User"
+      ],
+      [
+        "Email: mentalcare@gmail.com",
+        "Email: mentalcare@gmail.com"
+      ]
+    ]
+  },
+  {
+    "id": "notifications",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Notifikasi",
+      "Notifications"
+    ],
+    "subtitle": [
+      "Pembaruan untuk akunmu.",
+      "Updates for your account."
+    ],
+    "items": [
+      {
+        "title": [
+          "Pemesanan dikonfirmasi",
+          "Booking confirmed"
+        ],
+        "desc": [
+          "Sesi konselingmu siap dijalankan.",
+          "Your counseling session is ready."
+        ],
+        "to": "booking_detail"
+      },
+      {
+        "title": [
+          "Status pembayaran",
+          "Payment status"
+        ],
+        "desc": [
+          "Lihat informasi pembayaran terbaru.",
+          "View your latest payment update."
+        ],
+        "to": "pending"
+      },
+      {
+        "title": [
+          "Seminar mendatang",
+          "Upcoming seminar"
+        ],
+        "desc": [
+          "Tiket seminar tersimpan di akunmu.",
+          "Your seminar ticket is saved in your account."
+        ],
+        "to": "seminar_ticket"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "settings",
+    "role": "user",
+    "kind": "hub",
+    "title": [
+      "Pengaturan",
+      "Settings"
+    ],
+    "subtitle": [
+      "Atur pengalamanmu di MentalCare.",
+      "Customize your MentalCare experience."
+    ],
+    "items": [
+      {
+        "title": [
+          "Bahasa",
+          "Language"
+        ],
+        "desc": [
+          "Indonesia / English",
+          "Indonesian / English"
+        ],
+        "to": "language"
+      },
+      {
+        "title": [
+          "Privasi dan keamanan",
+          "Privacy and security"
+        ],
+        "desc": [
+          "Pelajari keamanan data dan ruang aman.",
+          "Learn about privacy and Safe Space."
+        ],
+        "to": "privacy"
+      },
+      {
+        "title": [
+          "Pusat bantuan",
+          "Help center"
+        ],
+        "desc": [
+          "Pertanyaan yang sering diajukan.",
+          "Frequently asked questions."
+        ],
+        "to": "help"
+      },
+      {
+        "title": [
+          "Keluar akun",
+          "Log out"
+        ],
+        "desc": [
+          "Kembali ke halaman pilihan peran.",
+          "Return to account selection."
+        ],
+        "to": "@role"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "language",
+    "role": "user",
+    "kind": "list",
+    "title": [
+      "Pilih Bahasa",
+      "Choose Language"
+    ],
+    "subtitle": [
+      "Bahasa akan diterapkan ke seluruh halaman.",
+      "Language is applied to all screens."
+    ],
+    "items": [
+      {
+        "title": [
+          "Bahasa Indonesia",
+          "Indonesian"
+        ],
+        "desc": [
+          "Gunakan Bahasa Indonesia.",
+          "Use Indonesian language."
+        ],
+        "to": "@lang_id"
+      },
+      {
+        "title": [
+          "English",
+          "English"
+        ],
+        "desc": [
+          "Use English for all pages.",
+          "Use English for all pages."
+        ],
+        "to": "@lang_en"
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Kembali ke pengaturan",
+          "Back to settings"
+        ],
+        "to": "settings",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "help",
+    "role": "user",
+    "kind": "hub",
+    "title": [
+      "Pusat Bantuan",
+      "Help Center"
+    ],
+    "subtitle": [
+      "Temukan jawaban atas pertanyaan umum.",
+      "Find answers to common questions."
+    ],
+    "items": [
+      {
+        "title": [
+          "Bagaimana cara membuat pemesanan?",
+          "How do I book a session?"
+        ],
+        "desc": [
+          "Buka daftar konselor, pilih waktu, lalu lanjut pembayaran.",
+          "Open counselors, choose a time, then proceed to payment."
+        ],
+        "to": "counselors"
+      },
+      {
+        "title": [
+          "Bagaimana melihat status pembayaran?",
+          "How do I track my payment?"
+        ],
+        "desc": [
+          "Buka Pemesanan Saya atau notifikasi pembayaran.",
+          "Open My Bookings or payment notifications."
+        ],
+        "to": "bookings"
+      },
+      {
+        "title": [
+          "Bagaimana mengganti bahasa?",
+          "How do I change language?"
+        ],
+        "desc": [
+          "Buka Pengaturan lalu pilih Bahasa.",
+          "Open Settings and select Language."
+        ],
+        "to": "language"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "privacy",
+    "role": "user",
+    "kind": "detail",
+    "title": [
+      "Privasi & Ruang Aman",
+      "Privacy & Safe Space"
+    ],
+    "subtitle": [
+      "Hormati kerahasiaan setiap anggota.",
+      "Respect every member’s confidentiality."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Saya mengerti",
+          "I understand"
+        ],
+        "to": "settings",
+        "kind": "primary"
+      }
+    ],
+    "facts": [
+      [
+        "Jangan membagikan identitas orang lain tanpa izin.",
+        "Do not share others’ identities without permission."
+      ],
+      [
+        "Gunakan bahasa yang sopan dan suportif.",
+        "Use respectful and supportive language."
+      ],
+      [
+        "Simpan informasi pembayaran di halaman pribadi.",
+        "Keep payment details in private account areas."
+      ]
+    ]
+  },
+  {
+    "id": "dashboard",
+    "role": "admin",
+    "kind": "hub",
+    "title": [
+      "Dashboard Admin",
+      "Admin Dashboard"
+    ],
+    "subtitle": [
+      "Kelola aktivitas dan layanan MentalCare dari satu tempat.",
+      "Manage MentalCare activity and services in one place."
+    ],
+    "items": [
+      {
+        "title": [
+          "Konselor",
+          "Counselors"
+        ],
+        "desc": [
+          "Data konselor, profil, dan ketersediaan.",
+          "Counselor profiles and availability."
+        ],
+        "to": "counselors"
+      },
+      {
+        "title": [
+          "Seminar",
+          "Seminars"
+        ],
+        "desc": [
+          "Kelola acara dan materi pembelajaran.",
+          "Manage events and learning content."
+        ],
+        "to": "seminars"
+      },
+      {
+        "title": [
+          "Transaksi",
+          "Transactions"
+        ],
+        "desc": [
+          "Periksa status dan bukti pembayaran.",
+          "Review payment status and evidence."
+        ],
+        "to": "transactions"
+      },
+      {
+        "title": [
+          "Jadwal Konseling",
+          "Counseling Schedule"
+        ],
+        "desc": [
+          "Lihat pemesanan yang masuk.",
+          "View incoming bookings."
+        ],
+        "to": "bookings"
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Lihat laporan",
+          "View reports"
+        ],
+        "to": "reports",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "counselors",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Manajemen Konselor",
+      "Counselor Management"
+    ],
+    "subtitle": [
+      "Daftar konselor yang tersedia di MentalCare.",
+      "Available counselors in MentalCare."
+    ],
+    "items": [
+      {
+        "title": [
+          "Konselor Maya",
+          "Counselor Maya"
+        ],
+        "desc": [
+          "Manajemen stres · Aktif",
+          "Stress management · Active"
+        ],
+        "to": "counselor_detail"
+      },
+      {
+        "title": [
+          "Konselor Raka",
+          "Counselor Raka"
+        ],
+        "desc": [
+          "Komunikasi & relasi · Aktif",
+          "Communication & relationships · Active"
+        ],
+        "to": "counselor_detail"
+      },
+      {
+        "title": [
+          "Konselor Nisa",
+          "Counselor Nisa"
+        ],
+        "desc": [
+          "Kesejahteraan emosi · Aktif",
+          "Emotional well-being · Active"
+        ],
+        "to": "counselor_detail"
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Tambah konselor",
+          "Add counselor"
+        ],
+        "to": "counselor_add",
+        "kind": "primary"
+      }
+    ],
+    "facts": [],
+    "original": "adminHome"
+  },
+  {
+    "id": "counselor_detail",
+    "role": "admin",
+    "kind": "detail",
+    "title": [
+      "Detail Konselor",
+      "Counselor Details"
+    ],
+    "subtitle": [
+      "Data konselor yang telah terdaftar.",
+      "Details of a registered counselor."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Ubah informasi konselor",
+          "Edit counselor"
+        ],
+        "to": "counselor_add",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke daftar",
+          "Back to list"
+        ],
+        "to": "counselors",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Nama: Konselor Maya",
+        "Name: Counselor Maya"
+      ],
+      [
+        "Bidang: Manajemen stres",
+        "Specialty: Stress management"
+      ],
+      [
+        "Status: Aktif",
+        "Status: Active"
+      ],
+      [
+        "Harga sesi: Rp150.000",
+        "Session fee: Rp150,000"
+      ]
+    ]
+  },
+  {
+    "id": "counselor_add",
+    "role": "admin",
+    "kind": "form",
+    "title": [
+      "Form Konselor",
+      "Counselor Form"
+    ],
+    "subtitle": [
+      "Lengkapi detail konselor sebelum disimpan.",
+      "Fill in counselor details before saving."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Simpan konselor",
+          "Save counselor"
+        ],
+        "to": "counselor_saved",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Batal",
+          "Cancel"
+        ],
+        "to": "counselors",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Nama konselor: Konselor Maya",
+        "Counselor name: Counselor Maya"
+      ],
+      [
+        "Bidang: Manajemen stres",
+        "Specialty: Stress management"
+      ],
+      [
+        "Harga sesi: Rp150.000",
+        "Session fee: Rp150,000"
+      ],
+      [
+        "Status: Aktif",
+        "Status: Active"
+      ]
+    ]
+  },
+  {
+    "id": "counselor_saved",
+    "role": "admin",
+    "kind": "success",
+    "title": [
+      "Data Konselor Tersimpan",
+      "Counselor Saved"
+    ],
+    "subtitle": [
+      "Informasi konselor berhasil disimpan.",
+      "Counselor information has been saved."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Kembali ke daftar konselor",
+          "Back to counselors"
+        ],
+        "to": "counselors",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "seminars",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Manajemen Seminar",
+      "Seminar Management"
+    ],
+    "subtitle": [
+      "Kelola seminar dan informasi acara.",
+      "Manage seminars and event details."
+    ],
+    "items": [
+      {
+        "title": [
+          "Mengelola Stres Sehari-hari",
+          "Managing Everyday Stress"
+        ],
+        "desc": [
+          "Webinar · Daring",
+          "Webinar · Online"
+        ],
+        "to": "seminar_detail",
+        "meta": [
+          "Aktif",
+          "Active"
+        ]
+      },
+      {
+        "title": [
+          "Hubungan dan Komunikasi",
+          "Relationships & Communication"
+        ],
+        "desc": [
+          "Webinar · Daring",
+          "Webinar · Online"
+        ],
+        "to": "seminar_detail",
+        "meta": [
+          "Dijadwalkan",
+          "Scheduled"
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Tambah seminar",
+          "Add seminar"
+        ],
+        "to": "seminar_add",
+        "kind": "primary"
+      }
+    ],
+    "facts": [],
+    "original": "adminSeminars"
+  },
+  {
+    "id": "seminar_detail",
+    "role": "admin",
+    "kind": "detail",
+    "title": [
+      "Detail Seminar",
+      "Seminar Details"
+    ],
+    "subtitle": [
+      "Informasi seminar yang ditampilkan ke pengguna.",
+      "Seminar details shown to users."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Edit seminar",
+          "Edit seminar"
+        ],
+        "to": "seminar_add",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Lihat daftar",
+          "View list"
+        ],
+        "to": "seminars",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Judul: Mengelola Stres Sehari-hari",
+        "Title: Managing Everyday Stress"
+      ],
+      [
+        "Durasi: 90 menit",
+        "Duration: 90 minutes"
+      ],
+      [
+        "Biaya: Rp50.000",
+        "Fee: Rp50,000"
+      ],
+      [
+        "Status: Aktif",
+        "Status: Active"
+      ]
+    ]
+  },
+  {
+    "id": "seminar_add",
+    "role": "admin",
+    "kind": "form",
+    "title": [
+      "Form Seminar",
+      "Seminar Form"
+    ],
+    "subtitle": [
+      "Lengkapi jadwal dan materi acara.",
+      "Fill out the event schedule and details."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Simpan seminar",
+          "Save seminar"
+        ],
+        "to": "seminar_saved",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Batal",
+          "Cancel"
+        ],
+        "to": "seminars",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Judul seminar: Mengelola Stres Sehari-hari",
+        "Seminar title: Managing Everyday Stress"
+      ],
+      [
+        "Durasi: 90 menit",
+        "Duration: 90 minutes"
+      ],
+      [
+        "Harga: Rp50.000",
+        "Price: Rp50,000"
+      ],
+      [
+        "Metode: Daring",
+        "Format: Online"
+      ]
+    ]
+  },
+  {
+    "id": "seminar_saved",
+    "role": "admin",
+    "kind": "success",
+    "title": [
+      "Seminar Tersimpan",
+      "Seminar Saved"
+    ],
+    "subtitle": [
+      "Informasi seminar berhasil disimpan.",
+      "Seminar details have been saved."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat daftar seminar",
+          "View seminars"
+        ],
+        "to": "seminars",
+        "kind": "primary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "transactions",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Verifikasi Transaksi",
+      "Verify Transactions"
+    ],
+    "subtitle": [
+      "Periksa pembayaran yang perlu ditinjau.",
+      "Review payments awaiting verification."
+    ],
+    "items": [
+      {
+        "title": [
+          "TRX-001 · mentalcare@gmail.com",
+          "TRX-001 · mentalcare@gmail.com"
+        ],
+        "desc": [
+          "Konseling · Rp150.000",
+          "Counseling · Rp150,000"
+        ],
+        "to": "transaction_detail",
+        "meta": [
+          "Menunggu",
+          "Pending"
+        ]
+      },
+      {
+        "title": [
+          "TRX-002 · Seminar",
+          "TRX-002 · Seminar"
+        ],
+        "desc": [
+          "Pendaftaran seminar · Rp50.000",
+          "Seminar registration · Rp50,000"
+        ],
+        "to": "transaction_detail",
+        "meta": [
+          "Diproses",
+          "In review"
+        ]
+      }
+    ],
+    "actions": [],
+    "facts": [],
+    "original": "adminTransactions"
+  },
+  {
+    "id": "transaction_detail",
+    "role": "admin",
+    "kind": "detail",
+    "title": [
+      "Detail Transaksi",
+      "Transaction Details"
+    ],
+    "subtitle": [
+      "Cocokkan informasi pembayaran pengguna.",
+      "Check the user’s payment information."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Setujui pembayaran",
+          "Approve payment"
+        ],
+        "to": "transaction_approved",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke transaksi",
+          "Back to transactions"
+        ],
+        "to": "transactions",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "ID: TRX-001",
+        "ID: TRX-001"
+      ],
+      [
+        "Pengguna: mentalcare@gmail.com",
+        "User: mentalcare@gmail.com"
+      ],
+      [
+        "Layanan: Konseling pribadi",
+        "Service: Personal counseling"
+      ],
+      [
+        "Nominal: Rp150.000",
+        "Amount: Rp150,000"
+      ],
+      [
+        "Status: Menunggu verifikasi",
+        "Status: Pending verification"
+      ]
+    ]
+  },
+  {
+    "id": "transaction_approved",
+    "role": "admin",
+    "kind": "success",
+    "title": [
+      "Pembayaran Disetujui",
+      "Payment Approved"
+    ],
+    "subtitle": [
+      "Status transaksi telah diperbarui.",
+      "The transaction status has been updated."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Kembali ke transaksi",
+          "Back to transactions"
+        ],
+        "to": "transactions",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Lihat jadwal pemesanan",
+          "View bookings"
+        ],
+        "to": "bookings",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  },
+  {
+    "id": "bookings",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Jadwal & Pemesanan",
+      "Schedules & Bookings"
+    ],
+    "subtitle": [
+      "Periksa jadwal layanan yang sudah masuk.",
+      "Review incoming service bookings."
+    ],
+    "items": [
+      {
+        "title": [
+          "Konseling · Konselor Maya",
+          "Counseling · Counselor Maya"
+        ],
+        "desc": [
+          "Senin · 09.00 · Daring",
+          "Monday · 9:00 AM · Online"
+        ],
+        "to": "booking_detail",
+        "meta": [
+          "Dikonfirmasi",
+          "Confirmed"
+        ]
+      },
+      {
+        "title": [
+          "Seminar · Mengelola Stres",
+          "Seminar · Managing Stress"
+        ],
+        "desc": [
+          "Pendaftaran daring",
+          "Online registration"
+        ],
+        "to": "booking_detail",
+        "meta": [
+          "Terdaftar",
+          "Registered"
+        ]
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "booking_detail",
+    "role": "admin",
+    "kind": "detail",
+    "title": [
+      "Detail Pemesanan",
+      "Booking Details"
+    ],
+    "subtitle": [
+      "Informasi pemesanan untuk keperluan admin.",
+      "Booking information for admin use."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat semua pemesanan",
+          "View all bookings"
+        ],
+        "to": "bookings",
+        "kind": "primary"
+      }
+    ],
+    "facts": [
+      [
+        "Pengguna: mentalcare@gmail.com",
+        "User: mentalcare@gmail.com"
+      ],
+      [
+        "Konselor: Maya",
+        "Counselor: Maya"
+      ],
+      [
+        "Waktu: Senin · 09.00",
+        "Time: Monday · 9:00 AM"
+      ],
+      [
+        "Status: Dikonfirmasi",
+        "Status: Confirmed"
+      ]
+    ]
+  },
+  {
+    "id": "users",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Data Pengguna",
+      "User Accounts"
+    ],
+    "subtitle": [
+      "Daftar akun yang telah terdaftar.",
+      "Registered user accounts."
+    ],
+    "items": [
+      {
+        "title": [
+          "mentalcare@gmail.com",
+          "mentalcare@gmail.com"
+        ],
+        "desc": [
+          "Pengguna MentalCare · Aktif",
+          "MentalCare User · Active"
+        ],
+        "to": "user_detail"
+      },
+      {
+        "title": [
+          "Akun Pengguna 002",
+          "User Account 002"
+        ],
+        "desc": [
+          "Akun contoh · Aktif",
+          "Example account · Active"
+        ],
+        "to": "user_detail"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "user_detail",
+    "role": "admin",
+    "kind": "detail",
+    "title": [
+      "Detail Pengguna",
+      "User Details"
+    ],
+    "subtitle": [
+      "Informasi akun untuk pengelolaan layanan.",
+      "Account information for service administration."
+    ],
+    "items": [],
+    "actions": [
+      {
+        "label": [
+          "Lihat jadwal pengguna",
+          "View user bookings"
+        ],
+        "to": "bookings",
+        "kind": "primary"
+      },
+      {
+        "label": [
+          "Kembali ke daftar",
+          "Back to users"
+        ],
+        "to": "users",
+        "kind": "secondary"
+      }
+    ],
+    "facts": [
+      [
+        "Email: mentalcare@gmail.com",
+        "Email: mentalcare@gmail.com"
+      ],
+      [
+        "Status: Aktif",
+        "Status: Active"
+      ],
+      [
+        "Pemesanan: 1 sesi",
+        "Bookings: 1 session"
+      ]
+    ]
+  },
+  {
+    "id": "reports",
+    "role": "admin",
+    "kind": "hub",
+    "title": [
+      "Laporan Aktivitas",
+      "Activity Reports"
+    ],
+    "subtitle": [
+      "Ringkasan aktivitas yang dapat ditinjau admin.",
+      "Overview of activity for administrators."
+    ],
+    "items": [
+      {
+        "title": [
+          "Konselor aktif: 3",
+          "Active counselors: 3"
+        ],
+        "desc": [
+          "Lihat dan kelola data konselor.",
+          "View and manage counselors."
+        ],
+        "to": "counselors"
+      },
+      {
+        "title": [
+          "Seminar aktif: 2",
+          "Active seminars: 2"
+        ],
+        "desc": [
+          "Lihat agenda seminar.",
+          "View upcoming seminars."
+        ],
+        "to": "seminars"
+      },
+      {
+        "title": [
+          "Transaksi menunggu: 2",
+          "Pending transactions: 2"
+        ],
+        "desc": [
+          "Lihat antrean verifikasi.",
+          "Review verification queue."
+        ],
+        "to": "transactions"
+      },
+      {
+        "title": [
+          "Pengguna terdaftar",
+          "Registered users"
+        ],
+        "desc": [
+          "Lihat daftar akun.",
+          "View account list."
+        ],
+        "to": "users"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "profile",
+    "role": "admin",
+    "kind": "hub",
+    "title": [
+      "Profil Admin",
+      "Admin Profile"
+    ],
+    "subtitle": [
+      "Kelola pengaturan akun administrator.",
+      "Manage administrator account settings."
+    ],
+    "items": [
+      {
+        "title": [
+          "Akun Admin",
+          "Admin Account"
+        ],
+        "desc": [
+          "Admin@mentalcare.co.id",
+          "Admin@mentalcare.co.id"
+        ],
+        "to": "settings"
+      },
+      {
+        "title": [
+          "Notifikasi",
+          "Notifications"
+        ],
+        "desc": [
+          "Lihat pemberitahuan pengelolaan.",
+          "Review management notifications."
+        ],
+        "to": "notifications"
+      },
+      {
+        "title": [
+          "Pengaturan",
+          "Settings"
+        ],
+        "desc": [
+          "Bahasa dan preferensi tampilan.",
+          "Language and display preferences."
+        ],
+        "to": "settings"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "notifications",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Notifikasi Admin",
+      "Admin Notifications"
+    ],
+    "subtitle": [
+      "Aktivitas yang membutuhkan perhatian.",
+      "Activities needing your attention."
+    ],
+    "items": [
+      {
+        "title": [
+          "Pembayaran baru",
+          "New payment"
+        ],
+        "desc": [
+          "TRX-001 menunggu verifikasi.",
+          "TRX-001 is awaiting verification."
+        ],
+        "to": "transaction_detail"
+      },
+      {
+        "title": [
+          "Pemesanan baru",
+          "New booking"
+        ],
+        "desc": [
+          "Sesi Konselor Maya dijadwalkan.",
+          "Counselor Maya session is scheduled."
+        ],
+        "to": "bookings"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "settings",
+    "role": "admin",
+    "kind": "hub",
+    "title": [
+      "Pengaturan Admin",
+      "Admin Settings"
+    ],
+    "subtitle": [
+      "Atur akun dan tampilan dashboard.",
+      "Manage your account and dashboard preferences."
+    ],
+    "items": [
+      {
+        "title": [
+          "Bahasa",
+          "Language"
+        ],
+        "desc": [
+          "Indonesia / English",
+          "Indonesian / English"
+        ],
+        "to": "language"
+      },
+      {
+        "title": [
+          "Akun admin",
+          "Admin account"
+        ],
+        "desc": [
+          "Admin@mentalcare.co.id",
+          "Admin@mentalcare.co.id"
+        ],
+        "to": "profile"
+      },
+      {
+        "title": [
+          "Keluar akun",
+          "Log out"
+        ],
+        "desc": [
+          "Kembali ke pilihan masuk.",
+          "Return to role selection."
+        ],
+        "to": "@role"
+      }
+    ],
+    "actions": [],
+    "facts": []
+  },
+  {
+    "id": "language",
+    "role": "admin",
+    "kind": "list",
+    "title": [
+      "Bahasa Aplikasi",
+      "Application Language"
+    ],
+    "subtitle": [
+      "Pilih bahasa untuk dashboard admin.",
+      "Choose the language for the admin dashboard."
+    ],
+    "items": [
+      {
+        "title": [
+          "Bahasa Indonesia",
+          "Indonesian"
+        ],
+        "desc": [
+          "Gunakan Bahasa Indonesia.",
+          "Use Indonesian language."
+        ],
+        "to": "@lang_id"
+      },
+      {
+        "title": [
+          "English",
+          "English"
+        ],
+        "desc": [
+          "Use English for every screen.",
+          "Use English for every screen."
+        ],
+        "to": "@lang_en"
+      }
+    ],
+    "actions": [
+      {
+        "label": [
+          "Kembali ke Pengaturan",
+          "Back to Settings"
+        ],
+        "to": "settings",
+        "kind": "secondary"
+      }
+    ],
+    "facts": []
+  }
+]

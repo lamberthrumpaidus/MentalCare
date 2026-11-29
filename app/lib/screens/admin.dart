@@ -1,0 +1,308 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import '../core/ui.dart';
+import '../state.dart';
+import '../widgets/common.dart';
+import 'profile.dart';
+
+class AdminShell extends StatefulWidget {
+  const AdminShell({super.key});
+  @override State<AdminShell> createState()=>_AdminShellState();
+}
+class _AdminShellState extends State<AdminShell> {
+  int tab=0;
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Scaffold(
+      body:SafeArea(child:Column(children:[
+        const MCHeader(),
+        Expanded(child:IndexedStack(index:tab,children:[
+          AdminDashboard(openTab:(i)=>setState(()=>tab=i)),
+          const AdminCounselorsTab(),
+          const AdminSeminarsTab(),
+          const AdminTransactionsTab(),
+        ])),
+      ])),
+      bottomNavigationBar:NavigationBar(selectedIndex:tab,
+        onDestinationSelected:(v)=>setState(()=>tab=v),destinations:[
+          NavigationDestination(icon:const Icon(Icons.dashboard_outlined),label:'Dashboard'),
+          NavigationDestination(icon:const Icon(Icons.support_agent_outlined),label:a.l('Konselor','Counselors')),
+          NavigationDestination(icon:const Icon(Icons.event_outlined),label:'Seminar'),
+          NavigationDestination(icon:const Icon(Icons.payments_outlined),label:a.l('Transaksi','Payments')),
+        ]),
+    );
+  }
+}
+
+class AdminDashboard extends StatelessWidget {
+  const AdminDashboard({super.key,required this.openTab});
+  final ValueChanged<int> openTab;
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return FutureBuilder<List<List<Map<String,Object?>>>>(
+      future:Future.wait([a.repo.counselors(),a.repo.seminars(),a.repo.bookings()]),
+      builder:(context,snapshot){
+        if(!snapshot.hasData) return const Center(child:CircularProgressIndicator());
+        final data=snapshot.data!,waiting=data[2].where((b)=>txt(b,'status')=='Menunggu verifikasi').length;
+        return PaddedScroll(children:[
+          PageIntro('Dashboard Admin',a.l('Kelola aktivitas MentalCare dengan mudah.',
+            'Manage MentalCare services with ease.'),tag:'Admin'),
+          Row(children:[
+            Expanded(child:_StatCard('${data[0].length}',a.l('Konselor','Counselors'))),
+            const SizedBox(width:10),
+            Expanded(child:_StatCard('${data[1].length}','Seminar')),
+            const SizedBox(width:10),
+            Expanded(child:_StatCard('$waiting',a.l('Menunggu','Pending'))),
+          ]),
+          const SizedBox(height:20),
+          FeatureTile(title:a.l('Kelola Konselor','Manage Counselors'),
+            subtitle:a.l('Tambah dan ubah profil konselor.','Add or edit counselor profiles.'),onTap:()=>openTab(1)),
+          FeatureTile(title:a.l('Kelola Seminar','Manage Seminars'),
+            subtitle:a.l('Perbarui acara dan jadwal.','Update events and schedules.'),onTap:()=>openTab(2)),
+          FeatureTile(title:a.l('Verifikasi Transaksi','Verify Transactions'),
+            subtitle:a.l('Periksa bukti pembayaran pengguna.','Review payment photos.'),onTap:()=>openTab(3)),
+          FeatureTile(title:a.l('Laporan Aktivitas','Activity Summary'),
+            subtitle:a.l('Lihat rangkuman pemesanan di perangkat.','View local booking summary.'),
+            onTap:()=>openPage<void>(context,const AdminReportsPage())),
+          FeatureTile(title:a.l('Profil Admin','Admin Profile'),
+            subtitle:'Admin@mentalcare.co.id',onTap:()=>openPage<void>(context,const ProfilePage())),
+        ]);
+      },
+    );
+  }
+}
+class _StatCard extends StatelessWidget {
+  const _StatCard(this.value,this.label);
+  final String value,label;
+  @override Widget build(BuildContext context)=>MCPanel(padding:const EdgeInsets.symmetric(vertical:15,horizontal:7),
+    child:Column(children:[Text(value,style:const TextStyle(fontSize:23,color:MC.deepTeal,fontWeight:FontWeight.w800)),
+      const SizedBox(height:5),Text(label,textAlign:TextAlign.center,style:const TextStyle(fontSize:11,color:MC.muted))]));
+}
+
+class AdminCounselorsTab extends StatefulWidget {
+  const AdminCounselorsTab({super.key});
+  @override State<AdminCounselorsTab> createState()=>_AdminCounselorsTabState();
+}
+class _AdminCounselorsTabState extends State<AdminCounselorsTab> {
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Column(children:[
+      Padding(padding:const EdgeInsets.fromLTRB(18,11,18,12),child:Column(children:[
+        PageIntro(a.l('Manajemen Konselor','Counselor Management'),
+          a.l('Atur konselor dan biaya sesi.','Manage counselors and session fees.'),tag:'Admin'),
+        FilledButton.icon(onPressed:()async{await openPage<void>(context,const AdminCounselorForm());if(mounted)setState((){});},
+          icon:const Icon(Icons.add),label:Text(a.l('Tambah Konselor','Add Counselor'))),
+      ])),
+      Expanded(child:LoadingList(future:a.repo.counselors(),empty:'Belum ada konselor.',
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.symmetric(horizontal:18),children:[
+          for(final r in rows)FeatureTile(title:txt(r,'name'),
+            subtitle:'${txt(r,'specialty')} · ${rupiah(number(r,'price'))}',
+            onTap:()async{await openPage<void>(context,AdminCounselorForm(row:r));if(mounted)setState((){});}),
+        ]))),
+    ]);
+  }
+}
+class AdminCounselorForm extends StatefulWidget {
+  const AdminCounselorForm({super.key,this.row});
+  final Map<String,Object?>? row;
+  @override State<AdminCounselorForm> createState()=>_AdminCounselorFormState();
+}
+class _AdminCounselorFormState extends State<AdminCounselorForm> {
+  late final name=TextEditingController(text:widget.row==null?'':txt(widget.row!,'name'));
+  late final specialty=TextEditingController(text:widget.row==null?'':txt(widget.row!,'specialty'));
+  late final bio=TextEditingController(text:widget.row==null?'':txt(widget.row!,'bio'));
+  late final price=TextEditingController(text:widget.row==null?'150000':number(widget.row!,'price').toString());
+  final keyForm=GlobalKey<FormState>();
+  @override void dispose(){for(final c in [name,specialty,bio,price]){c.dispose();}super.dispose();}
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    String? mandatory(String? v)=>v==null||v.trim().isEmpty?'Wajib diisi':null;
+    return ContentPage(title:a.l('Form Konselor','Counselor Form'),body:PaddedScroll(children:[
+      Form(key:keyForm,child:Column(children:[
+        FormText('Nama',controller:name,validator:mandatory),
+        FormText('Bidang pendampingan',controller:specialty,validator:mandatory),
+        FormText('Deskripsi',controller:bio,maxLines:4,validator:mandatory),
+        FormText('Harga sesi (Rp)',controller:price,keyboardType:TextInputType.number,
+          validator:(v){final n=int.tryParse(v??'');return n==null||n<=0?'Isi nominal yang valid':null;}),
+        FilledButton(onPressed:()async{
+          if(!keyForm.currentState!.validate())return;
+          await a.repo.saveCounselor(name.text.trim(),specialty.text.trim(),bio.text.trim(),
+            int.parse(price.text),id:widget.row==null?null:number(widget.row!,'id'));
+          if(context.mounted)Navigator.pop(context);
+        },child:Text(a.l('Simpan Konselor','Save Counselor'))),
+        if(widget.row!=null)...[
+          const SizedBox(height:9),
+          OutlinedButton(onPressed:()async{
+            await a.repo.deleteCounselor(number(widget.row!,'id'));
+            if(context.mounted)Navigator.pop(context);
+          },child:Text(a.l('Hapus Konselor','Delete Counselor'))),
+        ],
+      ])),
+    ]));
+  }
+}
+
+class AdminSeminarsTab extends StatefulWidget {
+  const AdminSeminarsTab({super.key});
+  @override State<AdminSeminarsTab> createState()=>_AdminSeminarsTabState();
+}
+class _AdminSeminarsTabState extends State<AdminSeminarsTab> {
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Column(children:[
+      Padding(padding:const EdgeInsets.fromLTRB(18,11,18,12),child:Column(children:[
+        PageIntro(a.l('Manajemen Seminar','Seminar Management'),
+          a.l('Atur seminar dan pendaftaran.','Manage seminars and registrations.'),tag:'Admin'),
+        FilledButton.icon(onPressed:()async{await openPage<void>(context,const AdminSeminarForm());if(mounted)setState((){});},
+          icon:const Icon(Icons.add),label:Text(a.l('Tambah Seminar','Add Seminar'))),
+      ])),
+      Expanded(child:LoadingList(future:a.repo.seminars(),empty:'Belum ada seminar.',
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.symmetric(horizontal:18),children:[
+          for(final r in rows)FeatureTile(title:txt(r,'title'),
+            subtitle:'${txt(r,'schedule')} · ${rupiah(number(r,'price'))}',
+            onTap:()async{await openPage<void>(context,AdminSeminarForm(row:r));if(mounted)setState((){});}),
+        ]))),
+    ]);
+  }
+}
+class AdminSeminarForm extends StatefulWidget {
+  const AdminSeminarForm({super.key,this.row});
+  final Map<String,Object?>? row;
+  @override State<AdminSeminarForm> createState()=>_AdminSeminarFormState();
+}
+class _AdminSeminarFormState extends State<AdminSeminarForm> {
+  late final title=TextEditingController(text:widget.row==null?'':txt(widget.row!,'title'));
+  late final summary=TextEditingController(text:widget.row==null?'':txt(widget.row!,'summary'));
+  late final schedule=TextEditingController(text:widget.row==null?'':txt(widget.row!,'schedule'));
+  late final price=TextEditingController(text:widget.row==null?'50000':number(widget.row!,'price').toString());
+  final keyForm=GlobalKey<FormState>();
+  @override void dispose(){for(final c in [title,summary,schedule,price]){c.dispose();}super.dispose();}
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    String? mandatory(String? v)=>v==null||v.trim().isEmpty?'Wajib diisi':null;
+    return ContentPage(title:a.l('Form Seminar','Seminar Form'),body:PaddedScroll(children:[
+      Form(key:keyForm,child:Column(children:[
+        FormText('Judul Seminar',controller:title,validator:mandatory),
+        FormText('Deskripsi',controller:summary,maxLines:3,validator:mandatory),
+        FormText('Jadwal',controller:schedule,validator:mandatory),
+        FormText('Harga (Rp)',controller:price,keyboardType:TextInputType.number,
+          validator:(v){final n=int.tryParse(v??'');return n==null||n<0?'Nominal tidak valid':null;}),
+        FilledButton(onPressed:()async{
+          if(!keyForm.currentState!.validate())return;
+          await a.repo.saveSeminar(title.text.trim(),summary.text.trim(),schedule.text.trim(),
+            int.parse(price.text),id:widget.row==null?null:number(widget.row!,'id'));
+          if(context.mounted)Navigator.pop(context);
+        },child:Text(a.l('Simpan Seminar','Save Seminar'))),
+        if(widget.row!=null)...[
+          const SizedBox(height:9),
+          OutlinedButton(onPressed:()async{
+            await a.repo.deleteSeminar(number(widget.row!,'id'));
+            if(context.mounted)Navigator.pop(context);
+          },child:Text(a.l('Hapus Seminar','Delete Seminar'))),
+        ],
+      ])),
+    ]));
+  }
+}
+
+class AdminTransactionsTab extends StatefulWidget {
+  const AdminTransactionsTab({super.key});
+  @override State<AdminTransactionsTab> createState()=>_AdminTransactionsTabState();
+}
+class _AdminTransactionsTabState extends State<AdminTransactionsTab> {
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Column(children:[
+      Padding(padding:const EdgeInsets.fromLTRB(18,11,18,0),
+        child:PageIntro(a.l('Verifikasi Transaksi','Verify Payments'),
+          a.l('Periksa foto bukti dan status pemesanan.','Review payment photos and booking status.'),tag:'Admin')),
+      Expanded(child:LoadingList(future:a.repo.bookings(),empty:'Belum ada pemesanan.',
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.symmetric(horizontal:18),children:[
+          for(final r in rows)FeatureTile(title:'TRX-${number(r,'id').toString().padLeft(3,'0')} · ${txt(r,'email')}',
+            subtitle:'${txt(r,'counselor_name')} · ${rupiah(number(r,'amount'))} · ${txt(r,'status')}',
+            onTap:()async{await openPage<void>(context,AdminTransactionDetail(row:r));if(mounted)setState((){});}),
+        ]))),
+    ]);
+  }
+}
+
+class AdminTransactionDetail extends StatefulWidget {
+  const AdminTransactionDetail({super.key,required this.row});
+  final Map<String,Object?> row;
+  @override State<AdminTransactionDetail> createState()=>_AdminTransactionDetailState();
+}
+class _AdminTransactionDetailState extends State<AdminTransactionDetail> {
+  bool busy=false;
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context),r=widget.row,proof=txt(r,'proof_path');
+    return ContentPage(title:a.l('Detail Transaksi','Payment Details'),body:PaddedScroll(children:[
+      PageIntro('TRX-${number(r,'id').toString().padLeft(3,'0')}',
+        a.l('Tinjau data sebelum menyetujui transaksi.','Review the details before approval.')),
+      MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        const TagPill('Konseling'),const SizedBox(height:14),
+        Text('Email: ${txt(r,'email')}'),const SizedBox(height:7),
+        Text('${a.l('Konselor','Counselor')}: ${txt(r,'counselor_name')}'),
+        const SizedBox(height:7),Text('${a.l('Jadwal','Schedule')}: ${txt(r,'schedule')}'),
+        const SizedBox(height:7),Text('${a.l('Total','Total')}: ${rupiah(number(r,'amount'))}',
+          style:Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height:7),Text('Status: ${txt(r,'status')}'),
+      ])),
+      const SizedBox(height:16),
+      MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text(a.l('Foto Bukti','Proof Photo'),style:Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height:11),
+        if(proof.isEmpty)const EmptyView('Belum ada lampiran foto.')
+        else ClipRRect(borderRadius:BorderRadius.circular(14),
+          child:Image.file(File(proof),height:240,width:double.infinity,fit:BoxFit.cover,
+            errorBuilder:(ctx,e,stack)=>const EmptyView('Foto tidak dapat dibuka.'))),
+      ])),
+      if(txt(r,'status')=='Menunggu verifikasi'&&proof.isNotEmpty)...[
+        const SizedBox(height:18),
+        FilledButton(onPressed:busy?null:()=>review(context,'Disetujui'),
+          child:Text(a.l('Setujui Pembayaran','Approve Payment'))),
+        const SizedBox(height:9),
+        OutlinedButton(onPressed:busy?null:()=>review(context,'Ditolak'),
+          child:Text(a.l('Tolak Pembayaran','Reject Payment'))),
+      ],
+    ]));
+  }
+  Future<void> review(BuildContext context,String status) async {
+    setState(()=>busy=true);
+    final a=AppScope.of(context);
+    try{
+      await a.repo.reviewBooking(number(widget.row,'id'),status);
+      if(context.mounted){toast(context,'Status: $status');Navigator.pop(context);}
+    }catch(e){if(context.mounted)toast(context,'Gagal: $e');}
+    finally{if(mounted)setState(()=>busy=false);}
+  }
+}
+
+class AdminReportsPage extends StatelessWidget {
+  const AdminReportsPage({super.key});
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Laporan Aktivitas','Activity Summary'),
+      body:FutureBuilder<List<List<Map<String,Object?>>>>(
+        future:Future.wait([a.repo.bookings(),a.repo.counselors(),a.repo.seminars()]),
+        builder:(ctx,s){
+          if(!s.hasData)return const Center(child:CircularProgressIndicator());
+          final data=s.data!,bookings=data.first;
+          final approved=bookings.where((r)=>txt(r,'status')=='Disetujui').length;
+          final pending=bookings.where((r)=>txt(r,'status')=='Menunggu verifikasi').length;
+          final users=bookings.map((r)=>txt(r,'email')).toSet()..add('mentalcare@gmail.com');
+          return PaddedScroll(children:[
+            PageIntro(a.l('Ringkasan Operasional','Operations Summary'),
+              a.l('Data tersimpan pada perangkat ini.','Data is stored on this device.')),
+            for(final item in [
+              ('Total pemesanan',bookings.length),('Pembayaran disetujui',approved),
+              ('Menunggu verifikasi',pending),('Konselor aktif',data[1].length),
+              ('Seminar tersedia',data[2].length),('Akun pengguna contoh',users.length),
+            ])Padding(padding:const EdgeInsets.only(bottom:10),child:MCPanel(child:Row(children:[
+              Expanded(child:Text(item.$1)),Text('${item.$2}',
+                style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800,color:MC.deepTeal)),
+            ]))),
+          ]);
+        },
+      ));
+  }
+}

@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import '../core/ui.dart';
+import '../state.dart';
+import '../widgets/common.dart';
+import 'booking.dart';
+import 'journal.dart';
+import 'seminars.dart';
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context),isAdmin=a.isAdmin;
+    return ContentPage(title:a.l('Profil Akun','Account Profile'),body:PaddedScroll(children:[
+      PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
+        a.l('Kelola akun dan preferensimu.','Manage account and preferences.')),
+      MCPanel(child:Row(children:[
+        const CircleAvatar(radius:25,backgroundColor:MC.mint,
+          child:Icon(Icons.person_outline_rounded,color:MC.deepTeal,size:28)),
+        const SizedBox(width:14),
+        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text(a.fullName ?? (isAdmin ? 'Admin' : a.l('Pengguna MentalCare', 'MentalCare User')),
+            style:Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height:5),Text(a.email??'',style:const TextStyle(color:MC.muted)),
+        ])),
+      ])),
+      const SizedBox(height:19),
+      if(!isAdmin)...[
+        FeatureTile(title:a.l('Jurnal pribadi','Private journal'),
+          subtitle:a.l('Baca, tambah, ubah, dan hapus catatan.','Read, add, edit and delete notes.'),
+          onTap:()=>openPage<void>(context,const JournalPage())),
+        FeatureTile(title:a.l('Riwayat pemesanan','Booking history'),
+          subtitle:a.l('Lihat status pembayaran konseling.','View counseling payment status.'),
+          onTap:()=>openPage<void>(context,const MyBookingsPage())),
+        FeatureTile(title:a.l('Seminar Saya','My seminars'),
+          subtitle:a.l('Lihat kegiatan yang sudah didaftarkan.','View registered events.'),
+          onTap:()=>openPage<void>(context,const MySeminarsPage())),
+        FeatureTile(title:a.l('Pusat bantuan','Help center'),
+          subtitle:a.l('Informasi cara menggunakan MentalCare.','How to use MentalCare.'),
+          onTap:()=>openPage<void>(context,const HelpPage())),
+      ],
+      FeatureTile(title:a.l('Pengaturan bahasa','Language settings'),
+        subtitle:a.l('Bahasa Indonesia atau English.','Indonesian or English.'),
+        icon:Icons.language_outlined,onTap:()=>openPage<void>(context,const LanguagePage())),
+      const SizedBox(height:9),
+      OutlinedButton.icon(icon:const Icon(Icons.logout),
+        onPressed:(){Navigator.of(context).pop();a.signOut();},
+        label:Text(a.l('Keluar akun','Log out'))),
+      const SizedBox(height:12),
+      Text(a.l('Data aplikasi tersimpan di perangkat ini. Untuk penggunaan nyata, diperlukan autentikasi dan penyimpanan aman.',
+        'App data is stored on this device. Real deployments require secure authentication and data protection.'),
+        style:Theme.of(context).textTheme.bodySmall,textAlign:TextAlign.center),
+    ]));
+  }
+}
+
+class LanguagePage extends StatelessWidget {
+  const LanguagePage({super.key});
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Bahasa Aplikasi','App Language'),body:PaddedScroll(children:[
+      PageIntro(a.l('Pilih Bahasa','Choose Language'),
+        a.l('Gunakan bahasa yang paling nyaman untukmu.','Choose the language you prefer.')),
+      MCPanel(child:Column(children:[
+        const CircleAvatar(radius:35,backgroundColor:MC.mint,
+          child:Icon(Icons.language_rounded,size:37,color:MC.deepTeal)),
+        const SizedBox(height:18),
+        RadioListTile<String>(title:const Text('Bahasa Indonesia'),subtitle:const Text('Indonesia · ID'),
+          value:'id',groupValue:a.language,onChanged:(v){if(v!=null)a.changeLanguage(v);}),
+        const Divider(),
+        RadioListTile<String>(title:const Text('English'),subtitle:const Text('English · EN'),
+          value:'en',groupValue:a.language,onChanged:(v){if(v!=null)a.changeLanguage(v);}),
+      ])),
+      const SizedBox(height:16),
+      FilledButton(onPressed:()=>Navigator.pop(context),
+        child:Text(a.l('Selesai','Done'))),
+    ]));
+  }
+}
+
+class HelpPage extends StatelessWidget {
+  const HelpPage({super.key});
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Pusat Bantuan','Help Center'),body:PaddedScroll(children:[
+      PageIntro(a.l('Ada yang bisa dibantu?','How can we help?'),
+        a.l('Panduan singkat menggunakan MentalCare.','Quick guide to MentalCare.')),
+      MCPanel(child:Column(children:[
+        ExpansionTile(title:Text(a.l('Bagaimana memesan konseling?','How do I book counseling?')),
+          children:[Padding(padding:const EdgeInsets.all(14),child:Text(a.l(
+            'Buka Layanan → Konseling → pilih konselor dan jadwal → lanjutkan pembayaran.',
+            'Open Services → Counseling → choose a counselor and time → proceed to payment.')))]),
+        ExpansionTile(title:Text(a.l('Bagaimana mengirim bukti pembayaran?','How do I submit payment proof?')),
+          children:[Padding(padding:const EdgeInsets.all(14),child:Text(a.l(
+            'Buka detail pemesanan, gunakan Ambil/Pilih Foto, lalu tekan Kirim Bukti Pembayaran.',
+            'Open booking details, choose Take/Choose Photo, then Submit Payment Proof.')))]),
+        ExpansionTile(title:Text(a.l('Di mana data saya disimpan?','Where is my data stored?')),
+          children:[Padding(padding:const EdgeInsets.all(14),child:Text(a.l(
+            'Data tersimpan secara lokal di perangkat aplikasi. Perangkat lain tidak otomatis menerima data.',
+            'Data is stored locally on this device. Other devices do not automatically receive it.')))]),
+      ])),
+    ]));
+  }
+}
