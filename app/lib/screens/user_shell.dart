@@ -26,6 +26,7 @@ class _UserShellState extends State<UserShell> {
         ])),
       ])),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,
+        labelBehavior:NavigationDestinationLabelBehavior.alwaysShow,
         onDestinationSelected:(v)=>setState(()=>tab=v),destinations:[
           NavigationDestination(icon:const Icon(Icons.home_outlined),selectedIcon:const Icon(Icons.home),label:a.l('Beranda','Home')),
           NavigationDestination(icon:const Icon(Icons.air_outlined),label:a.l('Napas','Breathe')),
