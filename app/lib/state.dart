@@ -8,7 +8,11 @@ import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this.repo);
+  AppState(this.repo,{this.emailAction, String? emailToken}):_emailToken=emailToken;
+  String? emailAction;
+  String? _emailToken;
+  bool emailVerifiedSuccess=false;
+  bool passwordChangedSuccess=false;
   final LocalRepository repo;
   String language = 'id';
   String? role;
@@ -53,6 +57,10 @@ class AppState extends ChangeNotifier {
           notifyListeners();
         }
       },onError:(Object _) { /* Network errors do not grant access. */ });
+      // Custom links are verified explicitly; never restore an unrelated session on this screen.
+      if(emailAction!=null){notifyListeners();return;}
+      final recoveryUser=await prefs.getString('mc_recovery_user');
+      if(recoveryUser!=null && cloud.client.auth.currentUser?.id==recoveryUser && cloud.client.auth.currentSession!=null){pendingPasswordReset=true;notifyListeners();return;}
       final account=await cloud.account();
       if(account!=null && !(account['role']=='user' && EmailValidation.reserved(account['email'] as String))) {
         _applyAccount(account);
@@ -61,6 +69,48 @@ class AppState extends ChangeNotifier {
       }
     }
     notifyListeners();
+  }
+
+  Future<String?> verifyEmailAction() async {
+    final cloud=repo;
+    final action=emailAction, token=_emailToken;
+    if(cloud is! CloudRepository || token==null || token.isEmpty || !['verify','recovery'].contains(action)){
+      return l('Tautan tidak valid. Minta email baru.','Invalid link. Request a new email.');
+    }
+    try{
+      if(cloud.client.auth.currentSession!=null) await cloud.signOutCloud();
+      final result=await cloud.client.auth.verifyOTP(tokenHash:token,
+        type:action=='recovery'?OtpType.recovery:OtpType.email);
+      if(result.session==null || result.user==null) throw StateError('Missing verified session');
+      _emailToken=null;
+      if(action=='recovery'){
+        await SharedPreferencesAsync().setString('mc_recovery_user',result.user!.id);
+        pendingPasswordReset=true;
+      }else{
+        if(result.user!.emailConfirmedAt==null) throw StateError('Email not verified');
+        await cloud.signOutCloud();
+        emailVerifiedSuccess=true;
+      }
+      emailAction=null;
+      notifyListeners();
+      return null;
+    } on AuthException {
+      return l('Tautan tidak valid atau sudah digunakan. Minta email baru.','Link is invalid or already used. Request a new email.');
+    } catch (_) {
+      return l('Tautan belum dapat diproses. Coba kembali.','Could not process this link. Try again.');
+    }
+  }
+
+  Future<void> leaveEmailAction() async {
+    _emailToken=null;
+    emailAction=null;
+    emailVerifiedSuccess=false;
+    passwordChangedSuccess=false;
+    pendingPasswordReset=false;
+    final cloud=repo;
+    if(cloud is CloudRepository && cloud.client.auth.currentSession!=null) await cloud.signOutCloud();
+    await SharedPreferencesAsync().remove('mc_recovery_user');
+    _clearAccount();
   }
 
   Future<void> changeLanguage(String code) async {
@@ -224,13 +274,16 @@ class AppState extends ChangeNotifier {
   Future<String?> completePasswordReset(String newPassword) async {
     final cloud = repo;
     if (cloud is! CloudRepository) return null;
+    if (!pendingPasswordReset || cloud.client.auth.currentSession==null) return l('Sesi pemulihan tidak valid. Minta tautan baru.','Invalid recovery session. Request a new link.');
     if (newPassword.length < 8 || newPassword.length > 128) {
       return l('Gunakan 8–128 karakter.', 'Use 8–128 characters.');
     }
     try {
       await cloud.updatePassword(newPassword);
+      await SharedPreferencesAsync().remove('mc_recovery_user');
       await cloud.signOutCloud();
       pendingPasswordReset = false;
+      passwordChangedSuccess=true;
       _clearAccount();
       return null;
     } on AuthException {
