@@ -12,7 +12,7 @@ class LocalRepository {
     if (_db != null) return;
     _db = await openDatabase(
       await mentalCareDatabasePath(),
-      version: 2,
+      version: 3,
       onCreate: (db, version) async {
         await _createUsersTable(db);
         await db.execute('''CREATE TABLE moods (
@@ -35,7 +35,7 @@ class LocalRepository {
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           email TEXT NOT NULL, counselor_id INTEGER NOT NULL, counselor_name TEXT NOT NULL,
           schedule TEXT NOT NULL, amount INTEGER NOT NULL, status TEXT NOT NULL,
-          proof_path TEXT, created_at TEXT NOT NULL
+          proof_path TEXT, payment_method TEXT NOT NULL DEFAULT 'Transfer Bank', created_at TEXT NOT NULL
         )''');
         await db.execute('''CREATE TABLE seminar_signups (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,6 +72,7 @@ class LocalRepository {
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) await _createUsersTable(db);
+        if (oldVersion < 3) await db.execute("ALTER TABLE bookings ADD COLUMN payment_method TEXT NOT NULL DEFAULT 'Transfer Bank'");
       },
     );
   }
@@ -197,11 +198,11 @@ class LocalRepository {
   Future<List<Map<String, Object?>>> bookings({String? email}) => db.query('bookings',
     where: email == null ? null : 'email = ?',
     whereArgs: email == null ? null : [email], orderBy:'id DESC');
-  Future<int> createBooking(String email, Map<String, Object?> counselor, String schedule) async {
+  Future<int> createBooking(String email, Map<String, Object?> counselor, String schedule, {String method = 'Transfer Bank'}) async {
     return db.insert('bookings', {
       'email':email,
       'counselor_id':counselor['id'], 'counselor_name':counselor['name'],
-      'schedule':schedule, 'amount':counselor['price'],
+      'schedule':schedule, 'amount':counselor['price'], 'payment_method':method,
       'status':'Belum dibayar', 'proof_path':null,
       'created_at':DateTime.now().toIso8601String(),
     });
