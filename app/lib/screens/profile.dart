@@ -30,7 +30,7 @@ class ProfilePage extends StatelessWidget {
         onTap:()=>openPage<void>(context,const NotificationsPage())),
       if(!isAdmin)...[
         FeatureTile(title:a.l('Jurnal kesehatan mental','Mental health readings'),
-          subtitle:a.l('Baca, tambah, ubah, dan hapus catatan.','Read, add, edit and delete notes.'),
+          subtitle:a.l('Baca artikel, favorit, dan riwayat bacaan.','Read articles and manage favorites and reading history.'),
           onTap:()=>openPage<void>(context,const JournalPage())),
         FeatureTile(title:a.l('Riwayat pemesanan','Booking history'),
           subtitle:a.l('Lihat status pembayaran konseling.','View counseling payment status.'),
@@ -102,8 +102,8 @@ class HelpPage extends StatelessWidget {
             'Open booking details, choose Take/Choose Photo, then Submit Payment Proof.')))]),
         ExpansionTile(title:Text(a.l('Di mana data saya disimpan?','Where is my data stored?')),
           children:[Padding(padding:const EdgeInsets.all(14),child:Text(a.l(
-            'Data tersimpan secara lokal di perangkat aplikasi. Perangkat lain tidak otomatis menerima data.',
-            'Data is stored locally on this device. Other devices do not automatically receive it.')))]),
+            a.isCloud?'Data layanan dan akun disimpan melalui Supabase. Gunakan data fiktif untuk prototipe.':'Data tersimpan secara lokal di perangkat aplikasi.',
+            a.isCloud?'Account and service data is stored through Supabase. Use fictional prototype data.':'Data is stored locally on this device.')))]),
       ])),
     ]));
   }
