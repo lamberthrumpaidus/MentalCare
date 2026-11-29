@@ -1,7 +1,7 @@
-import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
+import 'data/database_platform_native.dart'
+  if (dart.library.js_interop) 'data/database_platform_web.dart';
 import 'package:flutter/material.dart';
-import 'package:sqflite/sqflite.dart' as sqflite;
-import 'package:sqflite_common_ffi/sqflite_ffi.dart' as ffi;
 import 'package:flutter/services.dart';
 import 'core/ui.dart';
 import 'data/repository.dart';
@@ -14,11 +14,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // sqflite's built-in MethodChannel implementation is for Android/iOS.
   // Use its desktop FFI database factory on Windows and Linux.
-  if (Platform.isWindows || Platform.isLinux) {
-    ffi.sqfliteFfiInit();
-    sqflite.databaseFactory = ffi.databaseFactoryFfi;
-  }
-  if (Platform.isAndroid || Platform.isIOS) {
+  await initializeDatabasePlatform();
+  if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -29,8 +26,14 @@ Future<void> main() async {
     ));
   }
   final state = AppState(LocalRepository.instance);
-  await state.initialize();
-  runApp(MentalCareApp(state: state));
+  try {
+    await state.initialize();
+    runApp(MentalCareApp(state: state));
+  } catch (error) {
+    runApp(MaterialApp(debugShowCheckedModeBanner: false, theme: MC.theme,
+      home: Scaffold(body: Center(child: Padding(padding: const EdgeInsets.all(24),
+        child: Text('Penyimpanan lokal tidak dapat dibuka. Aktifkan penyimpanan browser, lalu muat ulang halaman.\\n$error', textAlign: TextAlign.center))))));
+  }
 }
 
 class MentalCareApp extends StatelessWidget {
