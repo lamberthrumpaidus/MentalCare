@@ -44,8 +44,7 @@ class UserHome extends StatelessWidget {
     final a=AppScope.of(context);
     return PaddedScroll(children:[
       PageIntro(a.l('Beranda','Home'),
-        a.l('Selamat datang kembali. Yuk, rawat dirimu hari ini.',
-          'Welcome back. Take a moment to care for yourself today.'),
+        a.l('Selamat datang, '+(a.fullName??'')+'. Rawat dirimu hari ini.', 'Welcome, '+(a.fullName??'')+'. Take care of yourself today.'),
         tag:a.l('Pengguna','User')),
       FeatureTile(title:a.l('Cek perasaan hari ini','Check your mood'),
         subtitle:a.l('Catat perasaanmu dalam satu menit.','Record how you feel in one minute.'),
@@ -64,7 +63,7 @@ class UserHome extends StatelessWidget {
         child:Text(a.l('Lihat semua layanan','Explore all services'))),
       const SizedBox(height:13),
       TextButton.icon(onPressed:()=>openPage<void>(context,const JournalPage()),
-        icon:const Icon(Icons.book_outlined),label:Text(a.l('Jurnal pribadiku','My private journal'))),
+        icon:const Icon(Icons.book_outlined),label:Text(a.l('Jurnal kesehatan mental','Mental health readings'))),
     ]);
   }
 }
@@ -86,8 +85,8 @@ class ServicesTab extends StatelessWidget {
       FeatureTile(title:a.l('Riwayat pemesanan','My bookings'),
         subtitle:a.l('Pantau pembayaran dan verifikasi.','Track payments and verification.'),
         onTap:()=>openPage<void>(context,const MyBookingsPage())),
-      FeatureTile(title:a.l('Jurnal perasaan','Mood journal'),
-        subtitle:a.isCloud?a.l('Catatan pribadi pada akunmu.','Private notes in your account.'):a.l('Catatan pribadimu tersimpan di HP.','Your private notes are saved on your device.'),
+      FeatureTile(title:a.l('Jurnal kesehatan mental','Mental health readings'),
+        subtitle:a.l('Baca artikel edukatif dan simpan bacaan favorit.','Read educational articles and save favorites.'),
         onTap:()=>openPage<void>(context,const JournalPage())),
     ]);
   }
@@ -153,7 +152,7 @@ class _SafeSpaceTabState extends State<SafeSpaceTab> {
   @override void dispose(){story.dispose();super.dispose();}
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
-    return ListView(padding:const EdgeInsets.fromLTRB(18,12,18,32),children:[
+    return PaddedScroll(children:[
       PageIntro(a.l('Ruang Aman','Safe Space'),
         a.l('Berbagi cerita dan saling menghargai.','Share and respect each other.'),
         tag:a.l('Pengguna','User')),
