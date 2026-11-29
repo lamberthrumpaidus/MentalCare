@@ -18,7 +18,6 @@ Future<void> main() async {
   // Use its desktop FFI database factory on Windows and Linux.
   if (!CloudConfig.enabled) await initializeDatabasePlatform();
   if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
-    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
@@ -52,10 +51,11 @@ class MentalCareApp extends StatelessWidget {
       title: 'MentalCare',
       debugShowCheckedModeBanner: false,
       theme: MC.theme,
+      scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: false),
       builder: (context, child) => LayoutBuilder(builder: (context, constraints) {
-        if (constraints.maxWidth <= 640) return child!;
+        if (constraints.maxWidth <= 1200) return child!;
         return ColoredBox(color: MC.background, child: Center(child: SizedBox(
-          width: 640, height: constraints.maxHeight, child: child!)));
+          width: 1200, height: constraints.maxHeight, child: child!)));
       }),
       home: AnimatedBuilder(animation: state,
         builder: (context, _) {
