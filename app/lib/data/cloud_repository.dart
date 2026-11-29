@@ -29,7 +29,7 @@ class CloudRepository extends LocalRepository {
     final accountData = await account();
     if (accountData == null || accountData['role'] != role ||
       (role=='user' && EmailValidation.reserved(email))) {
-      await client.auth.signOut();
+      await signOutCloud();
       return null;
     }
     return accountData;
