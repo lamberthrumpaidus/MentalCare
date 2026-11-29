@@ -87,7 +87,7 @@ class ServicesTab extends StatelessWidget {
         subtitle:a.l('Pantau pembayaran dan verifikasi.','Track payments and verification.'),
         onTap:()=>openPage<void>(context,const MyBookingsPage())),
       FeatureTile(title:a.l('Jurnal perasaan','Mood journal'),
-        subtitle:a.l('Catatan pribadimu tersimpan di HP.','Your private notes are saved on your device.'),
+        subtitle:a.isCloud?a.l('Catatan pribadi pada akunmu.','Private notes in your account.'):a.l('Catatan pribadimu tersimpan di HP.','Your private notes are saved on your device.'),
         onTap:()=>openPage<void>(context,const JournalPage())),
     ]);
   }
@@ -167,7 +167,7 @@ class _SafeSpaceTabState extends State<SafeSpaceTab> {
           final value=story.text.trim();
           if(value.length<5){toast(context,a.l('Tulis setidaknya 5 karakter.','Write at least 5 characters.'));return;}
           await a.repo.saveStory(a.email!,value);
-          if(mounted){story.clear();setState((){});toast(context,a.l('Cerita terpublikasi di perangkat ini.','Story posted on this device.'));}
+          if(mounted){story.clear();setState((){});toast(context,a.isCloud?a.l('Cerita dipublikasikan tanpa identitas akun.','Story posted without account identity.'):a.l('Cerita terpublikasi di perangkat ini.','Story posted on this device.'));}
         },child:Text(a.l('Publikasikan cerita','Post story'))),
         const SizedBox(height:6),
         Text(a.l('Jaga privasi. Hindari membagikan identitas atau informasi sensitif.',
