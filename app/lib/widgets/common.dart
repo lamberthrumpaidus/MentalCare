@@ -18,11 +18,49 @@ class Flower extends StatelessWidget {
   const Flower({super.key, this.size = 47});
   final double size;
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/images/logo_bunga.png', width: size * .72, height: size, fit: BoxFit.contain,
-    filterQuality: FilterQuality.high,
-    semanticLabel: 'Logo bunga MentalCare',
+  Widget build(BuildContext context) => Semantics(
+    label: 'Logo bunga MentalCare',
+    image: true,
+    child: SizedBox(width:size*.72,height:size,
+      child:const CustomPaint(painter:_FlowerPainter())),
   );
+}
+
+// Resolution-independent redraw of the flower mark in the approved report.
+// Original PNG remains in assets for comparison and recovery.
+class _FlowerPainter extends CustomPainter {
+  const _FlowerPainter();
+  @override
+  void paint(Canvas canvas,Size size) {
+    final scale=(size.width/72).clamp(0.0,size.height/100).toDouble();
+    canvas.save();
+    canvas.translate((size.width-72*scale)/2,(size.height-100*scale)/2);
+    canvas.scale(scale);
+    final stroke=Paint()..color=MC.deepTeal..style=PaintingStyle.stroke
+      ..strokeWidth=3.7..strokeCap=StrokeCap.round..strokeJoin=StrokeJoin.round
+      ..isAntiAlias=true;
+    final petals=Path()
+      ..moveTo(36,30)
+      ..cubicTo(29,12,12,8,8,23)
+      ..cubicTo(4,35,17,42,27,37)
+      ..cubicTo(11,39,4,49,10,60)
+      ..cubicTo(19,73,31,62,36,47)
+      ..cubicTo(41,62,53,73,62,60)
+      ..cubicTo(68,49,61,39,45,37)
+      ..cubicTo(55,42,68,35,64,23)
+      ..cubicTo(60,8,43,12,36,30)..close();
+    canvas.drawPath(petals,stroke);
+    canvas.drawCircle(const Offset(36,39),9.5,stroke);
+    canvas.drawLine(const Offset(36,48),const Offset(36,91),stroke);
+    final leaves=Path()
+      ..moveTo(36,91)..cubicTo(18,92,7,82,5,70)
+      ..cubicTo(19,67,31,73,36,89)
+      ..cubicTo(41,73,53,67,67,70)
+      ..cubicTo(65,82,54,92,36,91);
+    canvas.drawPath(leaves,stroke);
+    canvas.restore();
+  }
+  @override bool shouldRepaint(covariant _FlowerPainter oldDelegate)=>false;
 }
 
 class MCHeader extends StatelessWidget {
