@@ -4,6 +4,7 @@ begin;
 
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
+  email text not null,
   full_name text not null check (char_length(btrim(full_name)) between 3 and 80),
   created_at timestamptz not null default now()
 );
@@ -24,8 +25,8 @@ grant execute on function public.mc_is_admin() to authenticated;
 create function public.mc_create_profile() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.profiles(id,full_name)
-  values(new.id,case when char_length(btrim(coalesce(new.raw_user_meta_data->>'full_name',''))) between 3 and 80
+  insert into public.profiles(id,email,full_name)
+  values(new.id,coalesce(new.email,''),case when char_length(btrim(coalesce(new.raw_user_meta_data->>'full_name',''))) between 3 and 80
     then btrim(new.raw_user_meta_data->>'full_name') else 'Pengguna MentalCare' end);
   return new;
 end;
@@ -85,7 +86,7 @@ grant update(title,body) on public.journals to authenticated;
 grant select,insert,update on public.counselors,public.seminars to authenticated;
 grant select on public.bookings to authenticated;
 grant select,insert on public.seminar_signups to authenticated;
-grant select,insert,delete on public.stories to authenticated;
+grant insert,delete on public.stories to authenticated;
 grant usage,select on all sequences in schema public to authenticated;
 
 create policy mc_profiles_read on public.profiles for select to authenticated using(id=(select auth.uid()) or (select public.mc_is_admin()));
@@ -100,7 +101,7 @@ create policy mc_seminars_manage on public.seminars for all to authenticated usi
 create policy mc_bookings_read on public.bookings for select to authenticated using(user_id=(select auth.uid()) or (select public.mc_is_admin()));
 create policy mc_signups_read on public.seminar_signups for select to authenticated using(user_id=(select auth.uid()) or (select public.mc_is_admin()));
 create policy mc_signups_insert on public.seminar_signups for insert to authenticated with check(user_id=(select auth.uid()) and not (select public.mc_is_admin()) and exists(select 1 from public.seminars s where s.id=seminar_id and s.active));
-create policy mc_stories_read on public.stories for select to authenticated using(true);
+create policy mc_stories_read on public.stories for select to authenticated using(user_id=(select auth.uid()) or (select public.mc_is_admin()));
 create policy mc_stories_insert on public.stories for insert to authenticated with check(user_id=(select auth.uid()) and not (select public.mc_is_admin()));
 create policy mc_stories_delete on public.stories for delete to authenticated using(user_id=(select auth.uid()) or (select public.mc_is_admin()));
 
@@ -150,4 +151,29 @@ end; $$;
 revoke all on function public.mc_create_booking(bigint,text,text),public.mc_submit_proof(bigint,text),public.mc_review_booking(bigint,text) from public;
 grant execute on function public.mc_create_booking(bigint,text,text),public.mc_submit_proof(bigint,text),public.mc_review_booking(bigint,text) to authenticated;
 
+create function public.mc_stories_feed() returns table(id bigint,body text,created_at timestamptz)
+language sql stable security definer set search_path='' as $$
+  select s.id,s.body,s.created_at from public.stories s
+  where auth.uid() is not null order by s.id desc limit 100
+$$;
+revoke all on function public.mc_stories_feed() from public,anon;
+grant execute on function public.mc_stories_feed() to authenticated;
+create function public.mc_sync_profile_email() returns trigger
+language plpgsql security definer set search_path='' as $$
+begin
+  update public.profiles set email=coalesce(new.email,'') where id=new.id;
+  return new;
+end;
+$$;
+create trigger mc_sync_profile_email after update of email on auth.users
+for each row when (old.email is distinct from new.email) execute function public.mc_sync_profile_email();
+revoke all on function public.mc_create_profile(),public.mc_sync_profile_email() from public,anon,authenticated;
+insert into public.counselors(name,specialty,bio,price) values
+('Konselor Maya','Manajemen stres dan kecemasan','Profil demonstrasi pendampingan mahasiswa.',150000),
+('Konselor Raka','Relasi dan komunikasi','Profil demonstrasi komunikasi sehat.',150000),
+('Konselor Nisa','Dukungan emosional','Profil demonstrasi pengelolaan perasaan.',150000);
+insert into public.seminars(title,summary,schedule,price) values
+('Mengelola Stres Sehari-hari','Strategi sederhana untuk tekanan akademik.','Sabtu, 10.00',50000),
+('Komunikasi dan Hubungan Sehat','Membangun relasi yang saling menghargai.','Minggu, 13.00',50000),
+('Mengenal Emosi Diri','Belajar mengenali suasana hati.','Jumat, 16.00',50000);
 commit;
