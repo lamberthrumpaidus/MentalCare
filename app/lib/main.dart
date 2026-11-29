@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'data/cloud_config.dart';
+import 'core/email_callback_stub.dart' if (dart.library.html) 'core/email_callback_web.dart';
 import 'core/ui.dart';
 import 'data/repository.dart';
 import 'screens/auth.dart';
@@ -14,6 +15,7 @@ import 'state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final callback=readEmailCallback();
   // sqflite's built-in MethodChannel implementation is for Android/iOS.
   // Use its desktop FFI database factory on Windows and Linux.
   if (!CloudConfig.enabled) await initializeDatabasePlatform();
@@ -30,7 +32,8 @@ Future<void> main() async {
     if (CloudConfig.enabled) {
       await Supabase.initialize(url: CloudConfig.url, publishableKey: CloudConfig.publishableKey);
     }
-    final state = AppState(CloudConfig.enabled ? CloudRepository.instance : LocalRepository.instance);
+    final state = AppState(CloudConfig.enabled ? CloudRepository.instance : LocalRepository.instance,
+      emailAction: callback['action'], emailToken: callback['token']);
     await state.initialize();
     runApp(MentalCareApp(state: state));
   } catch (error) {
@@ -57,9 +60,12 @@ class MentalCareApp extends StatelessWidget {
         return ColoredBox(color: MC.background, child: Center(child: SizedBox(
           width: 1200, height: constraints.maxHeight, child: child!)));
       }),
+      initialRoute: '/',
       home: AnimatedBuilder(animation: state,
         builder: (context, _) {
+          if (state.emailAction!=null) return EmailActionPage(key:ValueKey(state.emailAction));
           if (state.pendingPasswordReset) return const ResetPasswordPage();
+          if (state.emailVerifiedSuccess || state.passwordChangedSuccess) return AuthSuccessPage(passwordChanged:state.passwordChangedSuccess);
           if (state.role == 'user') return const UserShell();
           if (state.role == 'admin') return const AdminShell();
           return const RoleSelectPage();
