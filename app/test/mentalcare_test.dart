@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mentalcare/core/email_validation.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mentalcare/core/ui.dart';
 import 'package:mentalcare/data/repository.dart';
@@ -42,6 +39,7 @@ void main() {
   });
 
   testWidgets('latihan napas otomatis bergerak tanpa tap', (tester) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final state = AppState(LocalRepository.instance);
     await tester.pumpWidget(AppScope(state: state, child: MaterialApp(
       home: const Scaffold(body: BreathingTab(active: true)))));
