@@ -24,6 +24,7 @@ class _AdminShellState extends State<AdminShell> {
         ])),
       ])),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,
+        labelBehavior:NavigationDestinationLabelBehavior.alwaysShow,
         onDestinationSelected:(v){
           if(v==3){openPage<void>(context,const ProfilePage());return;}
           setState(()=>tab=v);
@@ -74,7 +75,7 @@ class AdminDashboard extends StatelessWidget {
             subtitle:a.l('Lihat rangkuman pemesanan di perangkat.','View local booking summary.'),
             onTap:()=>openPage<void>(context,const AdminReportsPage())),
           FeatureTile(title:a.l('Profil Admin','Admin Profile'),
-            subtitle:'Admin@mentalcare.co.id',onTap:()=>openPage<void>(context,const ProfilePage())),
+            subtitle:a.l('Kelola profil dan pengaturan.','Manage profile and settings.'),onTap:()=>openPage<void>(context,const ProfilePage())),
         ]);
       },
     );
