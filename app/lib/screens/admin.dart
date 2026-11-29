@@ -19,17 +19,19 @@ class _AdminShellState extends State<AdminShell> {
         const MCHeader(),
         Expanded(child:IndexedStack(index:tab,children:[
           AdminDashboard(openTab:(i)=>setState(()=>tab=i)),
-          const AdminCounselorsTab(),
-          const AdminSeminarsTab(),
           const AdminTransactionsTab(),
+          const AdminSeminarsTab(),
         ])),
       ])),
       bottomNavigationBar:NavigationBar(selectedIndex:tab,
-        onDestinationSelected:(v)=>setState(()=>tab=v),destinations:[
+        onDestinationSelected:(v){
+          if(v==3){openPage<void>(context,const ProfilePage());return;}
+          setState(()=>tab=v);
+        },destinations:[
           NavigationDestination(icon:const Icon(Icons.dashboard_outlined),label:'Dashboard'),
-          NavigationDestination(icon:const Icon(Icons.support_agent_outlined),label:a.l('Konselor','Counselors')),
-          NavigationDestination(icon:const Icon(Icons.event_outlined),label:'Seminar'),
           NavigationDestination(icon:const Icon(Icons.payments_outlined),label:a.l('Transaksi','Payments')),
+          NavigationDestination(icon:const Icon(Icons.event_outlined),label:'Seminar'),
+          NavigationDestination(icon:const Icon(Icons.person_outline),label:a.l('Profil','Profile')),
         ]),
     );
   }
@@ -57,11 +59,11 @@ class AdminDashboard extends StatelessWidget {
           ]),
           const SizedBox(height:20),
           FeatureTile(title:a.l('Kelola Konselor','Manage Counselors'),
-            subtitle:a.l('Tambah dan ubah profil konselor.','Add or edit counselor profiles.'),onTap:()=>openTab(1)),
+            subtitle:a.l('Tambah dan ubah profil konselor.','Add or edit counselor profiles.'),onTap:()=>openPage<void>(context,ContentPage(title:a.l('Manajemen Konselor','Counselor Management'),body:const AdminCounselorsTab()))),
           FeatureTile(title:a.l('Kelola Seminar','Manage Seminars'),
             subtitle:a.l('Perbarui acara dan jadwal.','Update events and schedules.'),onTap:()=>openTab(2)),
           FeatureTile(title:a.l('Verifikasi Transaksi','Verify Transactions'),
-            subtitle:a.l('Periksa bukti pembayaran pengguna.','Review payment photos.'),onTap:()=>openTab(3)),
+            subtitle:a.l('Periksa bukti pembayaran pengguna.','Review payment photos.'),onTap:()=>openTab(1)),
           FeatureTile(title:a.l('Jadwal & Pemesanan','Schedules & Bookings'),
             subtitle:a.l('Lihat seluruh jadwal dan status pemesanan.','Review bookings and their status.'),
             onTap:()=>openPage<void>(context,const AdminBookingsPage())),
