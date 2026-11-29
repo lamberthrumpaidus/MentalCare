@@ -37,7 +37,8 @@ class _SeminarDetailPageState extends State<SeminarDetailPage> {
     return ContentPage(title:a.l('Detail Seminar','Seminar Details'),body:PaddedScroll(children:[
       PageIntro(txt(s,'title'),txt(s,'summary')),
       MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        const TagPill('Webinar'),const SizedBox(height:16),
+        TagPill(a.l('Seminar demonstrasi','Demo seminar')),const SizedBox(height:16),
+        Text(a.l('Pendaftaran simulasi, bukan kegiatan atau pembayaran nyata.','Demo registration, not a real event or payment.'),style:Theme.of(context).textTheme.bodySmall),const SizedBox(height:12),
         Text('${a.l('Jadwal','Schedule')}: ${txt(s,'schedule')}'),
         const SizedBox(height:10),
         Text('${a.l('Biaya','Fee')}: ${rupiah(number(s,'price'))}',
