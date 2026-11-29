@@ -53,7 +53,8 @@ class _SeminarDetailPageState extends State<SeminarDetailPage> {
             final inserted=await a.repo.registerSeminar(a.email!,s);
             if(context.mounted){toast(context,inserted?a.l('Pendaftaran seminar tersimpan.', 'Seminar registration saved.'):
               a.l('Kamu sudah mendaftar seminar ini.','You already registered for this seminar.'));
-              Navigator.pop(context);}
+              await openPage<void>(context,const MySeminarsPage());
+              if(context.mounted)Navigator.pop(context);}
           }catch(e){if(context.mounted)toast(context,'Gagal mendaftar: $e');}
           finally{if(mounted)setState(()=>busy=false);}
         },child:Text(a.l('Daftar Seminar','Register for Seminar'))),
@@ -78,10 +79,12 @@ class _MySeminarsPageState extends State<MySeminarsPage> {
               'Registrations saved on this device.')),
           for(final r in rows) Padding(padding:const EdgeInsets.only(bottom:12),
             child:MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-              const TagPill('Terdaftar'),const SizedBox(height:11),
+              TagPill(a.l('Tiket Seminar Aktif','Seminar Ticket Ready')),const SizedBox(height:11),
               Text(txt(r,'seminar_title'),style:Theme.of(context).textTheme.titleMedium),
               const SizedBox(height:9),Text('Email: ${txt(r,'email')}'),
               Text(shortDate(txt(r,'created_at')),style:Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height:8),Text('MC-S-${number(r,'id').toString().padLeft(5,'0')}',style:Theme.of(context).textTheme.titleMedium),
+              Text(a.l('Tiket demonstrasi, bukan tiket acara nyata.','Demo ticket, not a real event ticket.'),style:Theme.of(context).textTheme.bodySmall),
             ]))),
         ])),
     );
