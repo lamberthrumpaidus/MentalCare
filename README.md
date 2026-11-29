@@ -1,26 +1,36 @@
 # MentalCare
 
-Aplikasi pendamping kesejahteraan mental mahasiswa, dengan alur Pengguna dan Admin. Proyek ini merupakan prototipe tugas kuliah, bukan layanan kesehatan produksi.
+**Sistem Pendamping Kesejahteraan Mental Berbasis Aplikasi Mobile**
 
-## Source Flutter
+MentalCare merupakan proyek pengembangan aplikasi berbasis Flutter yang dirancang untuk mendukung kesejahteraan mental mahasiswa melalui pendekatan pencatatan mandiri, edukasi, dan akses terhadap layanan konseling. Rancangan aplikasi mengintegrasikan interaksi pengguna dan administrator dalam suatu sistem informasi dengan antarmuka yang terstruktur dan berorientasi pada kebutuhan pengguna.
 
-- `app/`: Flutter V2 untuk Android/iOS dan Windows, dengan penyimpanan SQLite, registrasi pengguna, jurnal, mood, latihan napas otomatis, konseling, seminar, dan verifikasi bukti pembayaran.
-- `web_preview/`: prototipe Flutter Web berdasarkan rancangan MentalCare 170 frame. Data hanya berada dalam memori, autentikasi dan pembayaran merupakan simulasi. Tidak identik dengan versi mobile terbaru.
+## Tujuan Pengembangan
 
-Petunjuk lengkap tersedia di masing-masing README. Folder platform yang belum ada harus dibuat menggunakan Flutter CLI.
+Pengembangan MentalCare bertujuan menyediakan sarana digital untuk pencatatan suasana hati dan jurnal pribadi, latihan pernapasan terpandu, akses informasi seminar, pemesanan layanan konseling, serta pengelolaan administrasi layanan. Perancangan menekankan konsistensi antarmuka, kemudahan navigasi, dan pengelolaan data secara sistematis.
 
-## Build web untuk Netlify
+## Arsitektur dan Teknologi
 
-Jalankan dari `web_preview/` dengan Flutter SDK yang kompatibel:
+| Teknologi | Fungsi |
+| --- | --- |
+| Flutter dan Dart | Pengembangan antarmuka dan logika aplikasi lintas platform. |
+| SQLite (`sqflite`) | Penyimpanan dan pengelolaan data lokal pada implementasi mobile. |
+| `image_picker` | Pemanfaatan kamera dan galeri untuk dokumentasi bukti pembayaran. |
+| `path_provider` | Pengelolaan lokasi penyimpanan berkas aplikasi. |
+| `shared_preferences` | Penyimpanan preferensi bahasa pengguna. |
+| Figma | Perancangan antarmuka dan prototipe interaktif. |
 
-```sh
-flutter create --platforms=web .
-flutter pub get
-flutter build web --release
-```
+## Ruang Lingkup
 
-Publikasikan isi `web_preview/build/web/` melalui Netlify. Source ini belum dikompilasi atau diuji ulang.
+Rancangan mencakup dua peran, yaitu pengguna dan administrator. Pengguna dapat mengakses pencatatan suasana hati, jurnal, latihan pernapasan, konseling, seminar, serta Ruang Aman. Administrator berperan dalam pengelolaan informasi layanan dan verifikasi transaksi.
 
-## Keamanan
+Paket sumber proyek disusun dalam dua bagian: `app/` untuk implementasi Flutter mobile dan desktop, serta `web_preview/` untuk prototipe Flutter Web. Versi web merupakan demonstrasi antarmuka dan interaksi, bukan implementasi yang sepenuhnya setara dengan versi mobile.
 
-Gunakan data fiktif saja. Akun contoh dan autentikasi simulasi tidak boleh digunakan untuk layanan nyata. Backend, otorisasi, perlindungan data pribadi, dan pengujian diperlukan sebelum deployment produksi.
+## Batasan Pengembangan
+
+MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengembangan prototipe aplikasi. Autentikasi dan transaksi pada prototipe web bersifat simulatif. Pengujian lintas platform, integrasi backend, sinkronisasi data, serta validasi keamanan dan privasi diperlukan sebelum penerapan dalam lingkungan produksi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
+
+## Pengembang
+
+**Lamberth Paulinus Rumpaidus**
+
+Profil GitHub utama: [lamberthrumpaidus](https://github.com/lamberthrumpaidus)
