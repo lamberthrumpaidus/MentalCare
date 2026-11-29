@@ -20,6 +20,7 @@ class Flower extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Image.asset(
     'assets/images/logo_bunga.png', width: size * .72, height: size, fit: BoxFit.contain,
+    filterQuality: FilterQuality.high,
     semanticLabel: 'Logo bunga MentalCare',
   );
 }
@@ -166,11 +167,15 @@ class ContentPage extends StatelessWidget {
 }
 
 class PaddedScroll extends StatelessWidget {
-  const PaddedScroll({super.key, required this.children, this.padding = const EdgeInsets.fromLTRB(18, 12, 18, 35)});
+  const PaddedScroll({super.key, required this.children, this.padding = const EdgeInsets.fromLTRB(18, 12, 18, 35), this.maxWidth = 940});
   final List<Widget> children;
   final EdgeInsets padding;
+  final double maxWidth;
   @override
-  Widget build(BuildContext context) => ListView(padding: padding, children: children);
+  Widget build(BuildContext context) => LayoutBuilder(builder:(context, bounds){
+    final horizontal=((bounds.maxWidth-maxWidth)/2).clamp(0.0, double.infinity).toDouble();
+    return ListView(padding:EdgeInsets.fromLTRB(padding.left+horizontal,padding.top,padding.right+horizontal,padding.bottom),children:children);
+  });
 }
 
 class LoadingList extends StatelessWidget {
@@ -182,7 +187,7 @@ class LoadingList extends StatelessWidget {
   Widget build(BuildContext context) => FutureBuilder<List<Map<String, Object?>>>(
     future: future,
     builder: (context, snapshot) {
-      if (snapshot.hasError) return EmptyView('Gagal memuat data: ${snapshot.error}', icon: Icons.error_outline);
+      if (snapshot.hasError) return EmptyView('Gagal memuat data. Periksa koneksi lalu buka kembali halaman.', icon: Icons.error_outline);
       if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
       final data = snapshot.data!;
       return data.isEmpty ? EmptyView(empty) : builder(context, data);
