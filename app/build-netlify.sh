@@ -10,7 +10,7 @@ flutter create --platforms=web --project-name mentalcare --no-pub .
 flutter pub get
 dart run sqflite_common_ffi_web:setup
 flutter analyze --no-fatal-infos --no-fatal-warnings lib
-flutter build web --release
+flutter build web --release --base-href="/mentalcare/"
 test -s build/web/index.html
 test -s build/web/sqlite3.wasm
 test -s build/web/sqflite_sw.js

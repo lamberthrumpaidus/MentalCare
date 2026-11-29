@@ -29,8 +29,13 @@ Sumber utama implementasi berada di `app/` dan digunakan untuk Flutter Mobile ma
 
 MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengembangan prototipe aplikasi. Versi Web dirancang menggunakan SQLite WebAssembly dengan penyimpanan browser lokal. Bukti pembayaran disimpan sebagai data gambar lokal, sementara implementasi mobile menyimpan berkas pada direktori aplikasi. Akun Admin contoh dan data layanan hanya untuk demonstrasi akademik; gunakan data fiktif, bukan informasi kesehatan pribadi atau transaksi nyata. Pengujian lintas platform, integrasi backend, sinkronisasi data, serta validasi keamanan dan privasi diperlukan sebelum penerapan dalam lingkungan produksi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
 
+## Akses Produksi & Deployment
+
+- **Website Utama**: [https://lamberthrumpaidus.tech/mentalcare](https://lamberthrumpaidus.tech/mentalcare)
+- **Konfigurasi Netlify**: `netlify.toml` + `app/build-netlify.sh` (`--base-href="/mentalcare/"`)
+
 ## Pengembang
 
-**Lamberth Paulinus Rumpaidus**
+**Lamberth Paulinus Rumpaidus** — Create by LamberthRumpaidus
 
 Profil GitHub utama: [lamberthrumpaidus](https://github.com/lamberthrumpaidus)
