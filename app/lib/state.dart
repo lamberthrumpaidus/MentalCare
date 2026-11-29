@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/repository.dart';
+import 'data/password_hasher.dart';
+import 'core/email_validation.dart';
 
 class AppState extends ChangeNotifier {
   AppState(this.repo);
@@ -28,43 +30,58 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Akun Admin contoh tetap dibatasi; pendaftaran hanya untuk Pengguna.
   Future<String?> signIn(String selectedRole, String enteredEmail, String enteredPassword) async {
-    final normalized = enteredEmail.trim().toLowerCase();
-    const samplePassword = 'MentalCare123!';
+    final normalized = EmailValidation.normalize(enteredEmail);
+    final invalid = l('Email atau kata sandi tidak sesuai.', 'Email or password is incorrect.');
+    if (!EmailValidation.validSyntax(normalized) || enteredPassword.isEmpty ||
+        enteredPassword.length > 128) return invalid;
+    String? nextName;
     if (selectedRole == 'admin') {
-      if (normalized != 'admin@mentalcare.co.id' || enteredPassword != samplePassword) {
-        return l('Email atau sandi Admin tidak sesuai.', 'Admin email or password is incorrect.');
-      }
-      role = 'admin';
-      email = 'Admin@mentalcare.co.id';
-      fullName = 'Admin MentalCare';
+      if (normalized != EmailValidation.adminEmail) return invalid;
+      // Local academic demo only: this verifier is not a server authorization boundary.
+      final valid = await const PasswordHasher().verify(enteredPassword,
+        'bWVudGFsY2FyZS1hZG1pbi12Mi1sb2NhbA==',
+        'vE1DcHagHbSYm8EmWpV2tyCLPnhjI/Uaw/Ef/bxbPb0=');
+      if (!valid) return invalid;
+      nextName = 'Admin MentalCare';
     } else if (selectedRole == 'user') {
-      if (normalized == 'mentalcare@gmail.com' && enteredPassword == samplePassword) {
-        role = 'user';
-        email = 'mentalcare@gmail.com';
-        fullName = 'Pengguna MentalCare';
-      } else {
-        final account = await repo.authenticateUser(normalized, enteredPassword);
-        if (account == null) {
-          return l('Email atau kata sandi tidak sesuai.', 'Email or password is incorrect.');
-        }
-        role = 'user';
-        email = account['email'] as String;
-        fullName = account['name'] as String;
-      }
+      if (EmailValidation.reserved(normalized)) return invalid;
+      final account = await repo.authenticateUser(normalized, enteredPassword);
+      if (account == null) return invalid;
+      nextName = account['name'] as String;
     } else {
-      return l('Jenis akun tidak sesuai.', 'Invalid account type.');
+      return invalid;
     }
     final prefs = SharedPreferencesAsync();
-    fullName = await prefs.getString('mc_name_$email') ?? fullName;
+    final savedName = await prefs.getString('mc_name_$normalized');
+    role = selectedRole;
+    email = normalized;
+    fullName = savedName ?? nextName;
     notifyListeners();
     return null;
   }
 
   Future<String?> registerUser(String fullName, String email, String password) async {
+    final normalized = EmailValidation.normalize(email);
+    if (!EmailValidation.allowedRegistration(normalized)) {
+      return l('Gunakan alamat email pribadi atau institusi yang valid.',
+        'Use a valid personal or institutional email address.');
+    }
+    if (fullName.trim().length < 3 || fullName.trim().length > 80 ||
+        password.length < 8 || password.length > 128) {
+      return l('Periksa nama dan kata sandi.', 'Check your name and password.');
+    }
     try {
-      await repo.registerUser(fullName, email, password);
+      if (!await EmailValidation.hasMailDomain(normalized)) {
+        return l('Domain email tidak menerima email. Periksa kembali alamat Anda.',
+          'The email domain does not accept mail. Check your address.');
+      }
+    } catch (_) {
+      return l('Domain email belum dapat diperiksa. Periksa koneksi dan coba kembali.',
+        'Email domain verification is unavailable. Check your connection and try again.');
+    }
+    try {
+      await repo.registerUser(fullName, normalized, password);
       return null;
     } on AccountAlreadyExistsException {
       return l('Email sudah terdaftar. Silakan masuk.',
