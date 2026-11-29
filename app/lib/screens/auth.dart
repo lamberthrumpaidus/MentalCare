@@ -18,11 +18,11 @@ class RoleSelectPage extends StatelessWidget {
       Center(child: Text(a.l('Selamat datang di MentalCare','Welcome to MentalCare'),
         textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall)),
       const SizedBox(height: 8),
-      Center(child: Text(a.l('Ruang aman untuk kesehatan mentalmu.', 'Your safe space for mental wellbeing.'),
+      Center(child: Text(a.l('Tempat aman untuk kesehatan mental mahasiswa.', 'A safe space for student mental wellbeing.'),
         textAlign: TextAlign.center, style: const TextStyle(color:MC.muted))),
       const SizedBox(height: 34),
       MCPanel(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(a.l('Pilih cara masuk','Choose how to sign in'),
+        Text(a.l('Pilih jenis akun','Choose account type'),
           style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 18),
         FeatureTile(title: a.l('Pengguna','User'),
@@ -44,6 +44,7 @@ class RoleSelectPage extends StatelessWidget {
         },
         label: Text(a.l('Buat akun Pengguna', 'Create User account')),
       )),
+      Center(child: Text(a.l('Prototipe akademik. Gunakan data fiktif, bukan informasi pribadi atau transaksi nyata.', 'Academic prototype. Use fictional data, not private information or real transactions.'),textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall)),
       Center(child: TextButton.icon(
         onPressed: () => a.changeLanguage(a.isEnglish?'id':'en'),
         icon: const Icon(Icons.language_rounded),
