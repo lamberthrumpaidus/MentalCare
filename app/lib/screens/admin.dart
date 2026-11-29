@@ -1,5 +1,4 @@
-import '../widgets/proof_image_native.dart'
-  if (dart.library.js_interop) '../widgets/proof_image_web.dart';
+import '../widgets/proof_image.dart';
 import 'package:flutter/material.dart';
 import '../core/ui.dart';
 import '../state.dart';
@@ -69,10 +68,10 @@ class AdminDashboard extends StatelessWidget {
             subtitle:a.l('Lihat seluruh jadwal dan status pemesanan.','Review bookings and their status.'),
             onTap:()=>openPage<void>(context,const AdminBookingsPage())),
           FeatureTile(title:a.l('Data Pengguna','User Accounts'),
-            subtitle:a.l('Lihat akun lokal dan riwayat pesanan.','Review local accounts and bookings.'),
+            subtitle:a.l('Lihat akun dan riwayat pesanan.','Review accounts and bookings.'),
             onTap:()=>openPage<void>(context,const AdminUsersPage())),
           FeatureTile(title:a.l('Laporan Aktivitas','Activity Summary'),
-            subtitle:a.l('Lihat rangkuman pemesanan di perangkat.','View local booking summary.'),
+            subtitle:a.l('Lihat rangkuman pemesanan.','View booking summary.'),
             onTap:()=>openPage<void>(context,const AdminReportsPage())),
           FeatureTile(title:a.l('Profil Admin','Admin Profile'),
             subtitle:a.l('Kelola profil dan pengaturan.','Manage profile and settings.'),onTap:()=>openPage<void>(context,const ProfilePage())),
@@ -298,10 +297,10 @@ class AdminReportsPage extends StatelessWidget {
           final data=s.data!,bookings=data.first;
           final approved=bookings.where((r)=>txt(r,'status')=='Disetujui').length;
           final pending=bookings.where((r)=>txt(r,'status')=='Menunggu verifikasi').length;
-          final users=bookings.map((r)=>txt(r,'email')).toSet()..add('mentalcare@gmail.com');
+          final users=bookings.map((r)=>txt(r,'email')).toSet();
           return PaddedScroll(children:[
             PageIntro(a.l('Ringkasan Operasional','Operations Summary'),
-              a.l('Data tersimpan pada perangkat ini.','Data is stored on this device.')),
+              a.isCloud?a.l('Data dari server bersama.','Data from the shared server.'):a.l('Data tersimpan pada perangkat ini.','Data is stored on this device.')),
             for(final item in [
               ('Total pemesanan',bookings.length),('Pembayaran disetujui',approved),
               ('Menunggu verifikasi',pending),('Konselor aktif',data[1].length),
