@@ -43,7 +43,7 @@ class _SeminarDetailPageState extends State<SeminarDetailPage> {
         Text('${a.l('Biaya','Fee')}: ${rupiah(number(s,'price'))}',
           style:Theme.of(context).textTheme.titleLarge),
         const SizedBox(height:10),
-        Text(a.l('Pendaftaran dicatat pada perangkat untuk keperluan rancangan aplikasi.',
+        Text(a.isCloud?a.l('Pendaftaran disimpan pada akun bersama.','Registration is saved to your shared account.'):a.l('Pendaftaran dicatat pada perangkat untuk keperluan rancangan aplikasi.',
           'Registration is stored on the device for the application prototype.'),
           style:Theme.of(context).textTheme.bodySmall),
         const SizedBox(height:17),
@@ -75,7 +75,7 @@ class _MySeminarsPageState extends State<MySeminarsPage> {
         empty:a.l('Belum ada pendaftaran seminar.','You have not registered for any seminars.'),
         builder:(context,rows)=>ListView(padding:const EdgeInsets.all(18),children:[
           PageIntro(a.l('Pendaftaran Seminar','Seminar Registrations'),
-            a.l('Pendaftaran yang tersimpan pada perangkat ini.',
+            a.isCloud?a.l('Pendaftaran yang tersimpan pada akunmu.','Registrations saved to your account.'):a.l('Pendaftaran yang tersimpan pada perangkat ini.',
               'Registrations saved on this device.')),
           for(final r in rows) Padding(padding:const EdgeInsets.only(bottom:12),
             child:MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
