@@ -103,6 +103,16 @@ class CloudRepository extends LocalRepository {
     await client.from('moods').insert({'user_id':_uid,'label':label});
   }
   @override
+  Future<void> updateMood(String email,int id,String label) async {
+    _own(email);
+    await client.from('moods').update({'label':label}).eq('id',id).eq('user_id',_uid).select('id').single();
+  }
+  @override
+  Future<void> deleteMood(String email,int id) async {
+    _own(email);
+    await client.from('moods').delete().eq('id',id).eq('user_id',_uid).select('id').single();
+  }
+  @override
   Future<List<Map<String,Object?>>> journals(String email) async {
     _own(email);
     return _rows(await client.from('journals').select().eq('user_id',_uid).order('id',ascending:false));
