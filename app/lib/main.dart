@@ -47,6 +47,11 @@ class MentalCareApp extends StatelessWidget {
       title: 'MentalCare',
       debugShowCheckedModeBanner: false,
       theme: MC.theme,
+      builder: (context, child) => LayoutBuilder(builder: (context, constraints) {
+        if (constraints.maxWidth <= 640) return child!;
+        return ColoredBox(color: MC.background, child: Center(child: SizedBox(
+          width: 640, height: constraints.maxHeight, child: child!)));
+      }),
       home: AnimatedBuilder(animation: state,
         builder: (context, _) {
           if (state.role == 'user') return const UserShell();
