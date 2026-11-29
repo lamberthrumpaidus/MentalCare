@@ -1,4 +1,5 @@
-import 'package:path_provider/path_provider.dart';
+import 'database_platform_native.dart'
+  if (dart.library.js_interop) 'database_platform_web.dart';
 import 'package:sqflite/sqflite.dart';
 import 'password_hasher.dart';
 
@@ -9,9 +10,8 @@ class LocalRepository {
 
   Future<void> init() async {
     if (_db != null) return;
-    final directory = await getApplicationDocumentsDirectory();
     _db = await openDatabase(
-      '${directory.path}/mentalcare.db',
+      await mentalCareDatabasePath(),
       version: 2,
       onCreate: (db, version) async {
         await _createUsersTable(db);
@@ -130,6 +130,14 @@ class LocalRepository {
     final database = _db;
     if (database == null) throw StateError('Database belum diinisialisasi');
     return database;
+  }
+
+  Future<List<Map<String, Object?>>> users() => db.query('user_accounts',
+    columns: ['id', 'full_name', 'email', 'created_at'], orderBy: 'id DESC');
+
+  Future<void> updateUserName(String email, String name) async {
+    await db.update('user_accounts', {'full_name': name.trim()},
+      where: 'email = ?', whereArgs: [email]);
   }
 
   Future<List<Map<String, Object?>>> moods(String email) => db.query('moods',
