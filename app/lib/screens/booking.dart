@@ -39,6 +39,7 @@ class CounselorDetailPage extends StatefulWidget {
 class _CounselorDetailPageState extends State<CounselorDetailPage> {
   String? selected;
   bool saving=false;
+  String method='Transfer Bank';
   List<String> slots(){
     final today=DateTime.now();
     return List.generate(5,(i){
@@ -70,10 +71,18 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
         onChanged:(v)=>setState(()=>selected=v),
       )).toList())),
       const SizedBox(height:16),
+      if(selected!=null) MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text(a.l('Ringkasan Pemesanan','Booking Summary'),style:Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height:8),Text(txt(c,'name')),Text(selected!),Text(rupiah(number(c,'price'))),
+        const Divider(),Text(a.l('Metode Pembayaran','Payment Method'),style:Theme.of(context).textTheme.titleMedium),
+        for(final value in ['Transfer Bank','QRIS']) RadioListTile<String>(title:Text(value),value:value,groupValue:method,onChanged:(v){if(v!=null)setState(()=>method=v);}),
+        Text(a.l('Metode hanya untuk demonstrasi. Jangan lakukan transfer nyata.','Demo methods only. Do not transfer real money.'),style:Theme.of(context).textTheme.bodySmall),
+      ])),
+      const SizedBox(height:12),
       FilledButton(onPressed:selected==null||saving?null:()async{
         setState(()=>saving=true);
         try{
-          final id=await a.repo.createBooking(a.email!,c,selected!);
+          final id=await a.repo.createBooking(a.email!,c,selected!,method:method);
           if(context.mounted){
             await openPage<void>(context,BookingPaymentPage(bookingId:id));
             if(context.mounted)Navigator.of(context).pop();
@@ -160,7 +169,7 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
     final canUpload=status=='Belum dibayar'||status=='Ditolak';
     return ContentPage(title:a.l('Pembayaran Konseling','Counseling Payment'),
       body:PaddedScroll(children:[
-        PageIntro(a.l('Detail Pemesanan','Booking Details'),
+        PageIntro(a.l('Pembayaran Konseling','Counseling Payment'),
           a.l('Periksa rincian dan lampirkan foto bukti pembayaran.',
             'Review your booking and attach a payment photo.')),
         MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -171,6 +180,8 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
           const SizedBox(height:9),
           Text('${a.l('Total','Total')}: ${rupiah(number(b,'amount'))}',
             style:const TextStyle(fontSize:20,fontWeight:FontWeight.w800)),
+          const SizedBox(height:9),
+          Text('${a.l('Metode','Method')}: ${txt(b,'payment_method')}'),
           const SizedBox(height:9),
           Text('${a.l('Status','Status')}: $status',
             style:const TextStyle(color:MC.deepTeal,fontWeight:FontWeight.w700)),
