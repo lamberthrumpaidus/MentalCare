@@ -39,7 +39,7 @@ class ProfilePage extends StatelessWidget {
           subtitle:a.l('Lihat kegiatan yang sudah didaftarkan.','View registered events.'),
           onTap:()=>openPage<void>(context,const MySeminarsPage())),
         FeatureTile(title:a.l('Privasi & Ruang Aman','Privacy & Safe Space'),
-          subtitle:a.l('Ketahui batasan data lokal.','Understand local data limitations.'),
+          subtitle:a.l('Ketahui perlindungan dan batasan data.','Understand data protections and limitations.'),
           onTap:()=>openPage<void>(context,const PrivacyPage())),
         FeatureTile(title:a.l('Pusat bantuan','Help center'),
           subtitle:a.l('Informasi cara menggunakan MentalCare.','How to use MentalCare.'),
@@ -168,8 +168,8 @@ class PrivacyPage extends StatelessWidget {
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
     return ContentPage(title:a.l('Privasi & Ruang Aman','Privacy & Safe Space'),body:PaddedScroll(children:[
-      PageIntro(a.l('Privasi data lokal','Local data privacy'),a.l('Gunakan data fiktif untuk demonstrasi.','Use fictional data for the demonstration.')),
-      MCPanel(child:Text(a.l('Jurnal dan suasana hati ditampilkan berdasarkan akun. Admin tidak memiliki menu untuk membaca jurnal. Namun penyimpanan lokal bukan batas keamanan produksi; pengguna perangkat dapat mengakses data browser atau berkas lokal. Jangan masukkan catatan sensitif, bukti pembayaran asli, atau identitas nyata.',
+      PageIntro(a.l('Privasi data','Data privacy'),a.l('Gunakan data fiktif untuk demonstrasi.','Use fictional data for the demonstration.')),
+      MCPanel(child:Text(a.isCloud?a.l('Akses jurnal dan mood dibatasi berdasarkan identitas akun di server. Admin tidak memiliki akses istimewa ke jurnal. Jangan masukkan informasi sensitif atau bukti pembayaran nyata pada prototipe akademik ini.','Server access to journals and mood is restricted by account identity. Admin has no privileged journal access. Do not submit sensitive information or real payment receipts in this academic prototype.'):a.l('Jurnal dan suasana hati ditampilkan berdasarkan akun. Admin tidak memiliki menu untuk membaca jurnal. Namun penyimpanan lokal bukan batas keamanan produksi; pengguna perangkat dapat mengakses data browser atau berkas lokal. Jangan masukkan catatan sensitif, bukti pembayaran asli, atau identitas nyata.',
       'Mood and journal views are scoped to the account. Admin has no journal reading menu. Local storage is not a production security boundary; device users may access browser or local files. Do not enter sensitive notes, real payment evidence or real identities.'))),
     ]));
   }
