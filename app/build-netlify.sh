@@ -23,8 +23,8 @@ flutter pub get
 dart run sqflite_common_ffi_web:setup
 flutter analyze --no-fatal-infos --no-fatal-warnings lib
 flutter build web --release --base-href="${MC_BASE_HREF:-/mentalcare/}" \
-  --dart-define=MENTALCARE_CLOUD="${MENTALCARE_CLOUD:-false}" \
-  --dart-define=MC_CONFIRM_REDIRECT="${MC_CONFIRM_REDIRECT:-}"
+  --dart-define=MENTALCARE_CLOUD="${MENTALCARE_CLOUD:-true}" \
+  --dart-define=MC_CONFIRM_REDIRECT="${MC_CONFIRM_REDIRECT:-https://lamberthrumpaidus.tech/mentalcare/}"
 test -s build/web/index.html
 test -s build/web/favicon.svg
 test -s build/web/sqlite3.wasm
