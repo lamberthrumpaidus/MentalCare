@@ -38,6 +38,9 @@ class ProfilePage extends StatelessWidget {
         FeatureTile(title:a.l('Seminar Saya','My seminars'),
           subtitle:a.l('Lihat kegiatan yang sudah didaftarkan.','View registered events.'),
           onTap:()=>openPage<void>(context,const MySeminarsPage())),
+        FeatureTile(title:a.l('Privasi & Ruang Aman','Privacy & Safe Space'),
+          subtitle:a.l('Ketahui batasan data lokal.','Understand local data limitations.'),
+          onTap:()=>openPage<void>(context,const PrivacyPage())),
         FeatureTile(title:a.l('Pusat bantuan','Help center'),
           subtitle:a.l('Informasi cara menggunakan MentalCare.','How to use MentalCare.'),
           onTap:()=>openPage<void>(context,const HelpPage())),
@@ -157,5 +160,17 @@ class NotificationsPage extends StatelessWidget {
           if(rows.every((r)=>r.isEmpty)) EmptyView(a.l('Belum ada notifikasi.','No notifications yet.')),
         ]);
       }));
+  }
+}
+
+class PrivacyPage extends StatelessWidget {
+  const PrivacyPage({super.key});
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Privasi & Ruang Aman','Privacy & Safe Space'),body:PaddedScroll(children:[
+      PageIntro(a.l('Privasi data lokal','Local data privacy'),a.l('Gunakan data fiktif untuk demonstrasi.','Use fictional data for the demonstration.')),
+      MCPanel(child:Text(a.l('Jurnal dan suasana hati ditampilkan berdasarkan akun. Admin tidak memiliki menu untuk membaca jurnal. Namun penyimpanan lokal bukan batas keamanan produksi; pengguna perangkat dapat mengakses data browser atau berkas lokal. Jangan masukkan catatan sensitif, bukti pembayaran asli, atau identitas nyata.',
+      'Mood and journal views are scoped to the account. Admin has no journal reading menu. Local storage is not a production security boundary; device users may access browser or local files. Do not enter sensitive notes, real payment evidence or real identities.'))),
+    ]));
   }
 }
