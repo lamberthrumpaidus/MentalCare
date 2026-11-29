@@ -56,6 +56,8 @@ class AppState extends ChangeNotifier {
     } else {
       return l('Jenis akun tidak sesuai.', 'Invalid account type.');
     }
+    final prefs = SharedPreferencesAsync();
+    fullName = await prefs.getString('mc_name_$email') ?? fullName;
     notifyListeners();
     return null;
   }
@@ -68,6 +70,16 @@ class AppState extends ChangeNotifier {
       return l('Email sudah terdaftar. Silakan masuk.',
         'Email already exists. Please sign in.');
     }
+  }
+
+  Future<void> updateFullName(String name) async {
+    final currentEmail = email;
+    if (currentEmail == null || name.trim().isEmpty) return;
+    if (role == 'user') await repo.updateUserName(currentEmail, name);
+    final prefs = SharedPreferencesAsync();
+    await prefs.setString('mc_name_$currentEmail', name.trim());
+    fullName = name.trim();
+    notifyListeners();
   }
 
   void signOut() { role = null; email = null; fullName = null; notifyListeners(); }
