@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../widgets/proof_image_native.dart'
-  if (dart.library.js_interop) '../widgets/proof_image_web.dart';
+import '../widgets/proof_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/ui.dart';
@@ -133,8 +132,12 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
   }
   Future<void> load() async {
     final a=AppScope.of(context);
-    final item=await a.repo.booking(widget.bookingId,email:a.email!);
-    if(mounted)setState((){booking=item;loading=false;});
+    try {
+      final item=await a.repo.booking(widget.bookingId,email:a.email!);
+      if(mounted)setState((){booking=item;loading=false;});
+    } catch (_) {
+      if(mounted){setState(()=>loading=false);toast(context,a.l('Gagal memuat pemesanan. Coba lagi.','Could not load booking. Try again.'));}
+    }
   }
   Future<void> takePhoto(ImageSource source) async {
     try{
@@ -163,7 +166,7 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
     final a=AppScope.of(context);
     if(loading)return ContentPage(title:'Pembayaran',body:const Center(child:CircularProgressIndicator()));
     final b=booking;
-    if(b==null)return ContentPage(title:'Pembayaran',body:const EmptyView('Pemesanan tidak ditemukan.'));
+    if(b==null)return ContentPage(title:'Pembayaran',body:Center(child:TextButton(onPressed:(){setState(()=>loading=true);load();},child:Text(a.l('Muat ulang pemesanan','Reload booking')))));
     final status=txt(b,'status');
     final proof=selectedPath??txt(b,'proof_path');
     final canUpload=status=='Belum dibayar'||status=='Ditolak';
@@ -225,6 +228,7 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
               setState(()=>saving=true);
               try{
                 await a.repo.uploadProof(widget.bookingId,a.email!,selectedPath!);
+                if(mounted)setState(()=>selectedPath=null);
                 await load();
                 if(context.mounted)toast(context,a.l('Bukti tersimpan. Menunggu verifikasi Admin.',
                   'Proof saved. Waiting for admin review.'));
@@ -232,6 +236,7 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
               finally{if(mounted)setState(()=>saving=false);}
             },child:Text(a.l('Kirim Bukti Pembayaran','Submit Payment Proof'))),
           ],
+          if(a.isCloud && status=='Menunggu verifikasi') TextButton.icon(onPressed:load,icon:const Icon(Icons.refresh),label:Text(a.l('Perbarui status','Refresh status'))),
           if(status=='Menunggu verifikasi')Text(a.l('Foto sudah masuk antrean pemeriksaan Admin.',
             'Your photo is awaiting admin review.'),style:const TextStyle(color:MC.deepTeal)),
           if(status=='Disetujui')Text(a.l('Pembayaran sudah disetujui Admin.',
