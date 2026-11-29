@@ -50,10 +50,10 @@ class ProfilePage extends StatelessWidget {
         icon:Icons.language_outlined,onTap:()=>openPage<void>(context,const LanguagePage())),
       const SizedBox(height:9),
       OutlinedButton.icon(icon:const Icon(Icons.logout),
-        onPressed:(){Navigator.of(context).pop();a.signOut();},
+        onPressed:()async{try{await a.signOut();if(context.mounted)Navigator.of(context).pop();}catch(_){if(context.mounted)toast(context,a.l('Gagal keluar. Coba kembali.','Could not sign out. Try again.'));}},
         label:Text(a.l('Keluar akun','Log out'))),
       const SizedBox(height:12),
-      Text(a.l('Data aplikasi tersimpan di perangkat ini. Untuk penggunaan nyata, diperlukan autentikasi dan penyimpanan aman.',
+      Text(a.isCloud?a.l('Data akun tersinkronisasi melalui server. Gunakan data fiktif untuk demonstrasi akademik.','Account data is synchronized through the server. Use fictional data for this academic demonstration.'):a.l('Data aplikasi tersimpan di perangkat ini. Untuk penggunaan nyata, diperlukan autentikasi dan penyimpanan aman.',
         'App data is stored on this device. Real deployments require secure authentication and data protection.'),
         style:Theme.of(context).textTheme.bodySmall,textAlign:TextAlign.center),
     ]));
