@@ -4,6 +4,7 @@ import '../core/ui.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import 'profile.dart';
+import 'journal.dart';
 
 class AdminShell extends StatefulWidget {
   const AdminShell({super.key});
@@ -45,6 +46,7 @@ class AdminDashboard extends StatelessWidget {
     return FutureBuilder<List<List<Map<String,Object?>>>>(
       future:Future.wait([a.repo.counselors(),a.repo.seminars(),a.repo.bookings()]),
       builder:(context,snapshot){
+        if(snapshot.hasError) return const EmptyView('Data belum dapat dimuat. Periksa koneksi dan buka kembali halaman.');
         if(!snapshot.hasData) return const Center(child:CircularProgressIndicator());
         final data=snapshot.data!,waiting=data[2].where((b)=>txt(b,'status')=='Menunggu verifikasi').length;
         return PaddedScroll(children:[
@@ -60,6 +62,9 @@ class AdminDashboard extends StatelessWidget {
           const SizedBox(height:20),
           FeatureTile(title:a.l('Kelola Konselor','Manage Counselors'),
             subtitle:a.l('Tambah dan ubah profil konselor.','Add or edit counselor profiles.'),onTap:()=>openPage<void>(context,ContentPage(title:a.l('Manajemen Konselor','Counselor Management'),body:const AdminCounselorsTab()))),
+          if(a.isCloud) FeatureTile(title:a.l('Kelola Jurnal','Manage readings'),
+            subtitle:a.l('Tulis, edit, dan publikasikan bahan bacaan.','Create, edit, and publish readings.'),
+            onTap:()=>openPage<void>(context,const AdminReadingPage())),
           FeatureTile(title:a.l('Kelola Seminar','Manage Seminars'),
             subtitle:a.l('Perbarui acara dan jadwal.','Update events and schedules.'),onTap:()=>openTab(2)),
           FeatureTile(title:a.l('Verifikasi Transaksi','Verify Transactions'),
