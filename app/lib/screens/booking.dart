@@ -176,7 +176,8 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
           a.l('Periksa rincian dan lampirkan foto bukti pembayaran.',
             'Review your booking and attach a payment photo.')),
         MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          const TagPill('Konseling'),const SizedBox(height:14),
+          TagPill(a.l('Simulasi konseling','Counseling demo')),const SizedBox(height:14),
+          Text(a.l('Prototipe akademik: jangan mentransfer uang atau mengunggah bukti pembayaran asli.','Academic prototype: do not transfer money or upload real payment receipts.'),style:Theme.of(context).textTheme.bodySmall),const SizedBox(height:10),
           Text(txt(b,'counselor_name'),style:Theme.of(context).textTheme.titleLarge),
           const SizedBox(height:9),
           Text('${a.l('Jadwal','Schedule')}: ${txt(b,'schedule')}'),
