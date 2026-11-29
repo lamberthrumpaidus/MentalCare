@@ -1,4 +1,5 @@
-import 'dart:io';
+import '../widgets/proof_image_native.dart'
+  if (dart.library.js_interop) '../widgets/proof_image_web.dart';
 import 'package:flutter/material.dart';
 import '../core/ui.dart';
 import '../state.dart';
@@ -61,6 +62,12 @@ class AdminDashboard extends StatelessWidget {
             subtitle:a.l('Perbarui acara dan jadwal.','Update events and schedules.'),onTap:()=>openTab(2)),
           FeatureTile(title:a.l('Verifikasi Transaksi','Verify Transactions'),
             subtitle:a.l('Periksa bukti pembayaran pengguna.','Review payment photos.'),onTap:()=>openTab(3)),
+          FeatureTile(title:a.l('Jadwal & Pemesanan','Schedules & Bookings'),
+            subtitle:a.l('Lihat seluruh jadwal dan status pemesanan.','Review bookings and their status.'),
+            onTap:()=>openPage<void>(context,const AdminBookingsPage())),
+          FeatureTile(title:a.l('Data Pengguna','User Accounts'),
+            subtitle:a.l('Lihat akun lokal dan riwayat pesanan.','Review local accounts and bookings.'),
+            onTap:()=>openPage<void>(context,const AdminUsersPage())),
           FeatureTile(title:a.l('Laporan Aktivitas','Activity Summary'),
             subtitle:a.l('Lihat rangkuman pemesanan di perangkat.','View local booking summary.'),
             onTap:()=>openPage<void>(context,const AdminReportsPage())),
@@ -253,8 +260,7 @@ class _AdminTransactionDetailState extends State<AdminTransactionDetail> {
         const SizedBox(height:11),
         if(proof.isEmpty)const EmptyView('Belum ada lampiran foto.')
         else ClipRRect(borderRadius:BorderRadius.circular(14),
-          child:Image.file(File(proof),height:240,width:double.infinity,fit:BoxFit.cover,
-            errorBuilder:(ctx,e,stack)=>const EmptyView('Foto tidak dapat dibuka.'))),
+          child:proofImage(proof,height:240)),
       ])),
       if(txt(r,'status')=='Menunggu verifikasi'&&proof.isNotEmpty)...[
         const SizedBox(height:18),
@@ -304,5 +310,35 @@ class AdminReportsPage extends StatelessWidget {
           ]);
         },
       ));
+  }
+}
+
+class AdminBookingsPage extends StatelessWidget {
+  const AdminBookingsPage({super.key, this.email});
+  final String? email;
+  @override Widget build(BuildContext context) {
+    final a = AppScope.of(context);
+    return ContentPage(title:a.l('Jadwal & Pemesanan','Schedules & Bookings'),
+      body:LoadingList(future:a.repo.bookings(email:email),
+        empty:a.l('Belum ada pemesanan.','No bookings yet.'),
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.all(18),children:[
+          for(final r in rows) FeatureTile(title:txt(r,'counselor_name'),
+            subtitle:'${txt(r,'email')} · ${txt(r,'schedule')} · ${txt(r,'status')}',
+            onTap:()=>openPage<void>(context,AdminTransactionDetail(row:r))),
+        ])));
+  }
+}
+class AdminUsersPage extends StatelessWidget {
+  const AdminUsersPage({super.key});
+  @override Widget build(BuildContext context) {
+    final a = AppScope.of(context);
+    return ContentPage(title:a.l('Data Pengguna','User Accounts'),
+      body:LoadingList(future:a.repo.users(),
+        empty:a.l('Belum ada akun terdaftar.','No registered accounts.'),
+        builder:(context,rows)=>ListView(padding:const EdgeInsets.all(18),children:[
+          for(final r in rows) FeatureTile(title:txt(r,'full_name'),
+            subtitle:txt(r,'email'),onTap:()=>openPage<void>(context,
+              AdminBookingsPage(email:txt(r,'email')))),
+        ])));
   }
 }
