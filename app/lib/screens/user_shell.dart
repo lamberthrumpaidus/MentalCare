@@ -99,13 +99,18 @@ class MoodPage extends StatefulWidget {
 class _MoodPageState extends State<MoodPage> {
   String? mood;
   bool saving=false;
+  int? editing;
+  int historyDays=7;
   @override Widget build(BuildContext context){
     final a=AppScope.of(context), email=a.email!;
     final choices=[
       ('Senang','Happy',Icons.sentiment_very_satisfied_outlined),
+      ('Tenang','Calm',Icons.self_improvement_outlined),
       ('Biasa saja','Okay',Icons.sentiment_neutral_outlined),
       ('Sedih','Sad',Icons.sentiment_dissatisfied_outlined),
       ('Cemas','Anxious',Icons.psychology_alt_outlined),
+      ('Marah','Angry',Icons.sentiment_very_dissatisfied_outlined),
+      ('Lelah','Tired',Icons.bedtime_outlined),
     ];
     return ContentPage(title:a.l('Perasaan Hari Ini','Today’s Mood'),body:PaddedScroll(children:[
       PageIntro(a.l('Apa kabarmu hari ini?','How are you feeling today?'),
@@ -120,25 +125,72 @@ class _MoodPageState extends State<MoodPage> {
         FilledButton(onPressed:mood==null||saving?null:()async{
           setState(()=>saving=true);
           try{
-            await a.repo.saveMood(email,mood!);
-            if(context.mounted){toast(context,a.l('Perasaanmu tersimpan.','Mood saved.'));setState(()=>mood=null);}
-          }catch(e){if(context.mounted)toast(context,'Gagal menyimpan: $e');}
+            final id=editing;
+            if(id==null){await a.repo.saveMood(email,mood!);}else{await a.repo.updateMood(email,id,mood!);}
+            if(context.mounted){toast(context,a.l('Perasaanmu tersimpan.','Mood saved.'));setState((){mood=null;editing=null;});}
+          }catch(_){if(context.mounted)toast(context,a.l('Gagal menyimpan perasaan. Coba kembali.','Could not save mood. Try again.'));}
           finally{if(mounted)setState(()=>saving=false);}
-        },child:Text(a.l('Simpan perasaan','Save mood'))),
+        },child:Text(editing==null?a.l('Simpan perasaan','Save mood'):a.l('Simpan perubahan','Save changes'))),
+        if(editing!=null)TextButton(onPressed:saving?null:()=>setState((){editing=null;mood=null;}),child:Text(a.l('Batalkan edit','Cancel editing'))),
       ])),
       const SizedBox(height:23),
       Text(a.l('Riwayat suasana hati','Mood history'),style:Theme.of(context).textTheme.titleLarge),
       const SizedBox(height:12),
+      Wrap(spacing:8,children:[
+        for(final days in [7,30,0])ChoiceChip(label:Text(days==0?a.l('Semua','All'):days.toString()+' '+a.l('hari','days')),selected:historyDays==days,onSelected:(_)=>setState(()=>historyDays=days)),
+      ]),
+      const SizedBox(height:8),
       LoadingList(future:a.repo.moods(email),
         empty:a.l('Belum ada catatan suasana hati.','No mood entries yet.'),
-        builder:(context,rows)=>Column(children:rows.take(12).map((row)=>Padding(
-          padding:const EdgeInsets.only(bottom:8),
-          child:MCPanel(child:Row(children:[
-            const Icon(Icons.favorite_border,color:MC.deepTeal),const SizedBox(width:13),
-            Expanded(child:Text(txt(row,'label'))),
-            Text(shortDate(txt(row,'created_at')),style:Theme.of(context).textTheme.bodySmall),
-          ])),
-        )).toList())),
+        builder:(context,rows){
+          final now=DateTime.now();
+          final cutoff=DateTime(now.year,now.month,now.day).subtract(Duration(days:historyDays>0?historyDays-1:0));
+          final visible=rows.where((r){final date=DateTime.tryParse(txt(r,'created_at'))?.toLocal();return historyDays==0||(date!=null&&!date.isBefore(cutoff));}).toList();
+          if(visible.isEmpty)return EmptyView(a.l('Belum ada catatan pada periode ini.','No entries during this period.'));
+          final counts=<String,int>{};
+          for(final r in visible){final label=txt(r,'label');counts[label]=(counts[label]??0)+1;}
+          String localized(String label){for(final c in choices){if(c.$1==label)return a.l(c.$1,c.$2);}return label;}
+          return Column(children:[
+            MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+              Text(a.l('Ringkasan pencatatan','Mood summary'),style:Theme.of(context).textTheme.titleMedium),
+              Text(visible.length.toString()+' '+a.l('catatan','entries'),style:Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height:12),
+              for(final e in counts.entries)Padding(padding:const EdgeInsets.only(bottom:10),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                Row(children:[Expanded(child:Text(localized(e.key))),Text(e.value.toString())]),
+                const SizedBox(height:5),
+                LinearProgressIndicator(value:e.value/visible.length,minHeight:7,borderRadius:BorderRadius.circular(6),color:MC.teal,backgroundColor:MC.background),
+              ])),
+              Text(a.l('Ringkasan jumlah catatan, bukan penilaian kesehatan mental.','Entry counts, not a mental health assessment.'),style:Theme.of(context).textTheme.bodySmall),
+            ])),
+            const SizedBox(height:12),
+            for(final r in visible)Padding(padding:const EdgeInsets.only(bottom:8),child:MCPanel(child:Row(children:[
+              const Icon(Icons.favorite_border,color:MC.deepTeal),const SizedBox(width:10),
+              Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                Text(localized(txt(r,'label'))),Text(shortDate(txt(r,'created_at')),style:Theme.of(context).textTheme.bodySmall),
+              ])),
+              PopupMenuButton<String>(enabled:!saving,tooltip:a.l('Kelola catatan','Manage entry'),onSelected:(value)async{
+                if(value=='edit'){
+                  setState((){editing=number(r,'id');mood=txt(r,'label');});
+                  toast(context,a.l('Ubah pilihan perasaan pada formulir di atas.','Edit your mood using the form above.'));
+                  return;
+                }
+                final confirm=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(title:Text(a.l('Hapus catatan ini?','Delete this entry?')),actions:[
+                  TextButton(onPressed:()=>Navigator.pop(ctx,false),child:Text(a.l('Batal','Cancel'))),
+                  TextButton(onPressed:()=>Navigator.pop(ctx,true),child:Text(a.l('Hapus','Delete'))),
+                ]));
+                if(confirm!=true||!mounted)return;
+                setState(()=>saving=true);
+                try{await a.repo.deleteMood(email,number(r,'id'));if(mounted)setState((){if(editing==number(r,'id')){editing=null;mood=null;}});}
+                catch(_){if(mounted)toast(context,a.l('Gagal menghapus catatan.','Could not delete entry.'));}
+                finally{if(mounted)setState(()=>saving=false);}
+              },itemBuilder:(ctx)=>[
+                PopupMenuItem(value:'edit',child:Text(a.l('Edit','Edit'))),
+                PopupMenuItem(value:'delete',child:Text(a.l('Hapus','Delete'))),
+              ]),
+            ]))),
+          ]);
+        }),
+
     ]));
   }
 }
@@ -149,6 +201,7 @@ class SafeSpaceTab extends StatefulWidget {
 }
 class _SafeSpaceTabState extends State<SafeSpaceTab> {
   final story=TextEditingController();
+  bool posting=false;
   @override void dispose(){story.dispose();super.dispose();}
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
@@ -162,15 +215,18 @@ class _SafeSpaceTabState extends State<SafeSpaceTab> {
         TextField(controller:story,minLines:3,maxLines:5,maxLength:700,
           decoration:InputDecoration(hintText:a.l('Tulis ceritamu di sini...','Write your story here...'))),
         const SizedBox(height:8),
-        FilledButton(onPressed:()async{
+        FilledButton(onPressed:posting?null:()async{
           final value=story.text.trim();
           if(value.length<5){toast(context,a.l('Tulis setidaknya 5 karakter.','Write at least 5 characters.'));return;}
-          await a.repo.saveStory(a.email!,value);
-          if(mounted){story.clear();setState((){});toast(context,a.isCloud?a.l('Cerita dipublikasikan tanpa identitas akun.','Story posted without account identity.'):a.l('Cerita terpublikasi di perangkat ini.','Story posted on this device.'));}
-        },child:Text(a.l('Publikasikan cerita','Post story'))),
+          setState(()=>posting=true);
+          try{await a.repo.saveStory(a.email!,value);
+            if(mounted){story.clear();toast(context,a.isCloud?a.l('Cerita dipublikasikan tanpa identitas akun.','Story posted without account identity.'):a.l('Cerita terpublikasi di perangkat ini.','Story posted on this device.'));}
+          }catch(_){if(mounted)toast(context,a.l('Cerita belum berhasil dikirim. Coba kembali.','Story could not be posted. Try again.'));}
+          finally{if(mounted)setState(()=>posting=false);}
+        },child:Text(posting?a.l('Mengirim…','Posting…'):a.l('Publikasikan cerita','Post story'))),
         const SizedBox(height:6),
-        Text(a.l('Jaga privasi. Hindari membagikan identitas atau informasi sensitif.',
-          'Respect privacy. Avoid sharing identifying or sensitive information.'),
+        Text(a.l('Jaga privasi dan saling menghargai. Jangan bagikan identitas atau data sensitif. Ruang Aman bukan layanan darurat.',
+          'Respect privacy and others. Do not share identifying or sensitive information. Safe Space is not an emergency service.'),
           style:Theme.of(context).textTheme.bodySmall),
       ])),
       const SizedBox(height:18),
