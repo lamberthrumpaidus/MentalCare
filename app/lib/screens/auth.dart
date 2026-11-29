@@ -417,9 +417,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                 try {
                   final err = await a.completePasswordReset(_password.text);
                   if (!context.mounted) return;
-                  toast(context, err ?? a.l(
-                    'Kata sandi berhasil diperbarui. Silakan masuk kembali.',
-                    'Password updated. Please sign in again.'));
+                  if(err!=null) toast(context,err);
                 } finally {
                   if (mounted) setState(() => _saving = false);
                 }
@@ -478,6 +476,60 @@ class _CheckEmailPageState extends State<_CheckEmailPage>{
           }catch(_){if(mounted)setState((){failed=true;message=a.l('Pengiriman belum berhasil. Coba kembali.','Unable to send. Try again.');});}
           finally{if(mounted)setState(()=>busy=false);}
         },child:Text(busy?a.l('Mengirim...','Sending...'):a.l('Kirim ulang email','Resend email'))),
+      ])),
+    ])));
+  }
+}
+
+
+class EmailActionPage extends StatefulWidget {
+  const EmailActionPage({super.key});
+  @override State<EmailActionPage> createState()=>_EmailActionPageState();
+}
+class _EmailActionPageState extends State<EmailActionPage>{
+  bool busy=false;
+  String? error;
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context), recovery=a.emailAction=='recovery';
+    return Scaffold(body:SafeArea(child:PaddedScroll(maxWidth:476,children:[
+      const SizedBox(height:36),const Center(child:Flower(size:64)),const SizedBox(height:16),
+      MCPanel(child:Column(children:[
+        CircleAvatar(radius:32,backgroundColor:MC.mint,child:Icon(recovery?Icons.lock_reset:Icons.mark_email_read_outlined,size:32,color:MC.deepTeal)),
+        const SizedBox(height:20),
+        Text(recovery?a.l('Pulihkan akun','Recover account'):a.l('Konfirmasi email','Confirm email'),style:Theme.of(context).textTheme.headlineSmall,textAlign:TextAlign.center),
+        const SizedBox(height:12),
+        Text(recovery?a.l('Lanjutkan untuk membuat kata sandi baru.','Continue to create a new password.'):a.l('Konfirmasikan alamat email Anda untuk mengaktifkan akun.','Confirm your email to activate your account.'),textAlign:TextAlign.center),
+        const SizedBox(height:20),
+        if(error!=null)...[_AuthMessage(error!),const SizedBox(height:12)],
+        FilledButton(onPressed:busy?null:()async{
+          setState((){busy=true;error=null;});
+          final result=await a.verifyEmailAction();
+          if(mounted)setState((){busy=false;error=result;});
+        },child:Text(busy?a.l('Memeriksa...','Checking...'):recovery?a.l('Lanjutkan','Continue'):a.l('Verifikasi email','Verify email'))),
+        TextButton(onPressed:busy?null:()async{await a.leaveEmailAction();},child:Text(a.l('Kembali','Back'))),
+      ])),
+    ])));
+  }
+}
+class AuthSuccessPage extends StatelessWidget{
+  const AuthSuccessPage({super.key,required this.passwordChanged});
+  final bool passwordChanged;
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Scaffold(body:SafeArea(child:PaddedScroll(maxWidth:476,children:[
+      const SizedBox(height:44),const Center(child:Flower(size:64)),const SizedBox(height:20),
+      MCPanel(child:Column(children:[
+        const CircleAvatar(radius:38,backgroundColor:MC.mint,child:Icon(Icons.check_circle_outline_rounded,size:42,color:MC.deepTeal)),
+        const SizedBox(height:22),
+        Text(passwordChanged?a.l('Kata sandi berhasil diperbarui!','Password updated!'):a.l('Hore! Email terverifikasi','Your email is verified!'),style:Theme.of(context).textTheme.headlineSmall,textAlign:TextAlign.center),
+        const SizedBox(height:12),
+        Text(passwordChanged?a.l('Masuk kembali menggunakan kata sandi baru.','Sign in with your new password.'):a.l('Akun MentalCare Anda sudah aktif. Silakan masuk.','Your MentalCare account is active. Please sign in.'),textAlign:TextAlign.center),
+        const SizedBox(height:24),
+        FilledButton(onPressed:()async{
+          final navigator=Navigator.of(context);
+          await a.leaveEmailAction();
+          if(navigator.mounted) await navigator.push<void>(MaterialPageRoute(builder:(_)=>const LoginPage(role:'user')));
+        },child:Text(a.l('Masuk ke MentalCare','Sign in to MentalCare'))),
       ])),
     ])));
   }
