@@ -2,6 +2,7 @@ import 'database_platform_native.dart'
   if (dart.library.js_interop) 'database_platform_web.dart';
 import 'package:sqflite/sqflite.dart';
 import 'password_hasher.dart';
+import '../core/email_validation.dart';
 
 class LocalRepository {
   LocalRepository._();
@@ -91,9 +92,12 @@ class LocalRepository {
   /// Pendaftaran hanya untuk Pengguna. Admin bukan akun yang bisa didaftarkan.
   Future<void> registerUser(String fullName, String email, String password) async {
     final normalizedEmail = email.trim().toLowerCase();
-    if (normalizedEmail == 'admin@mentalcare.co.id' ||
-        normalizedEmail == 'mentalcare@gmail.com') {
-      throw const AccountAlreadyExistsException();
+    if (!EmailValidation.allowedRegistration(normalizedEmail)) {
+      throw ArgumentError('Alamat email tidak valid atau dicadangkan');
+    }
+    if (fullName.trim().length < 3 || fullName.trim().length > 80 ||
+        password.length < 8 || password.length > 128) {
+      throw ArgumentError('Data akun tidak valid');
     }
     final existing = await db.query('user_accounts',
       columns: ['id'], where: 'email = ?', whereArgs: [normalizedEmail], limit: 1);
@@ -116,6 +120,7 @@ class LocalRepository {
   /// Hanya memeriksa user lokal terdaftar. Tidak pernah menerima akun Admin.
   Future<Map<String, Object?>?> authenticateUser(String email, String password) async {
     final normalizedEmail = email.trim().toLowerCase();
+    if (!EmailValidation.validSyntax(normalizedEmail) || EmailValidation.reserved(normalizedEmail)) return null;
     final result = await db.query('user_accounts',
       columns: ['full_name', 'email', 'password_salt', 'password_hash'],
       where: 'email = ?', whereArgs: [normalizedEmail], limit: 1);
