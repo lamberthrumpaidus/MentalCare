@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/ui.dart';
+import '../core/email_validation.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 
@@ -72,7 +73,6 @@ class _LoginPageState extends State<LoginPage> {
   @override void dispose(){_email.dispose();_password.dispose();super.dispose();}
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
-    final sample=widget.role=='admin'?'Admin@mentalcare.co.id':'mentalcare@gmail.com';
     return Scaffold(appBar:AppBar(),body:SafeArea(child:PaddedScroll(children:[
       const Center(child: Flower(size:85)),
       const SizedBox(height:5),
@@ -85,22 +85,17 @@ class _LoginPageState extends State<LoginPage> {
       MCPanel(child:Form(key:_form,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         TagPill(widget.role=='admin'?'Admin':a.l('Pengguna','User')),
         const SizedBox(height:18),
-        FormText('Email',controller:_email,hint:sample,keyboardType:TextInputType.emailAddress,
-          validator:(v)=>v==null||!v.contains('@')?'Masukkan email yang valid':null),
-        const Text('Kata sandi',style:TextStyle(fontSize:13,fontWeight:FontWeight.w700)),
+        FormText('Email',controller:_email,hint:a.l('Masukkan alamat email','Enter email address'),keyboardType:TextInputType.emailAddress,
+          validator:(v)=>!EmailValidation.validSyntax(v??'')?a.l('Masukkan email yang valid.','Enter a valid email address.'):null),
+        Text(a.l('Kata sandi','Password'),style:const TextStyle(fontSize:13,fontWeight:FontWeight.w700)),
         const SizedBox(height:8),
-        TextFormField(controller:_password,obscureText:!_reveal,
-          validator:(v)=>v==null||v.isEmpty?'Masukkan kata sandi':null,
+        TextFormField(controller:_password,obscureText:!_reveal,autocorrect:false,enableSuggestions:false,
+          validator:(v)=>v==null||v.isEmpty?a.l('Masukkan kata sandi','Enter password'):null,
           decoration:InputDecoration(hintText:a.l('Masukkan kata sandi','Enter password'),
             suffixIcon:IconButton(tooltip:_reveal?'Sembunyikan':'Lihat',
               icon:Icon(_reveal?Icons.visibility_off_outlined:Icons.visibility_outlined),
               onPressed:()=>setState(()=>_reveal=!_reveal)))),
-        const SizedBox(height:10),
-        Text(a.l('Akun contoh: $sample','Sample account: $sample'),
-          style:const TextStyle(fontSize:11,color:MC.muted)),
-        TextButton(onPressed:(){_email.text=sample;_password.text='MentalCare123!';setState((){});},
-          child:Text(a.l('Isi akun contoh','Fill sample account'))),
-        const SizedBox(height:8),
+        const SizedBox(height:22),
         FilledButton(onPressed:_submitting?null:()async{
           if(!_form.currentState!.validate())return;
           setState(()=>_submitting=true);
@@ -129,10 +124,7 @@ class _LoginPageState extends State<LoginPage> {
           )),
         ],
       ]))),
-      const SizedBox(height:16),
-      Text(a.l('Login lokal untuk pengujian tugas. Tidak terhubung ke server akun.',
-        'Local sign in for coursework testing. No account server is connected.'),
-        textAlign:TextAlign.center,style:const TextStyle(fontSize:11,color:MC.muted)),
+
     ])));
   }
 }
@@ -165,11 +157,9 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   String? _validateEmail(String? value, bool english) {
-    final v = (value ?? '').trim();
-    if (v.isEmpty) return english ? 'Email is required.' : 'Email wajib diisi.';
-    final pattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
-    if (!pattern.hasMatch(v)) {
-      return english ? 'Enter a valid email address.' : 'Masukkan email yang valid.';
+    if (!EmailValidation.allowedRegistration(value ?? '')) {
+      return english ? 'Enter a valid personal or institutional email.'
+        : 'Gunakan email pribadi atau institusi yang valid.';
     }
     return null;
   }
@@ -206,15 +196,15 @@ class _RegisterPageState extends State<RegisterPage> {
                 return null;
               }),
             FormText('Email', controller: _email, keyboardType: TextInputType.emailAddress,
-              hint: 'nama@email.com', validator: (v) => _validateEmail(v, a.isEnglish)),
+              hint: a.l('Alamat email aktif','Active email address'), validator: (v) => _validateEmail(v, a.isEnglish)),
             Text(a.l('Kata sandi', 'Password'),
               style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
             const SizedBox(height: 8),
             TextFormField(controller: _password, obscureText: !_showPassword,
               autocorrect: false, enableSuggestions: false,
               textInputAction: TextInputAction.next,
-              validator: (v) => (v ?? '').length < 8
-                ? a.l('Gunakan minimal 8 karakter.', 'Use at least 8 characters.') : null,
+              validator: (v) => (v ?? '').length < 8 || (v ?? '').length > 128
+                ? a.l('Gunakan 8–128 karakter.', 'Use 8–128 characters.') : null,
               decoration: InputDecoration(
                 hintText: a.l('Minimal 8 karakter', 'At least 8 characters'),
                 suffixIcon: IconButton(
