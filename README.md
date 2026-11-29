@@ -13,7 +13,7 @@ Pengembangan MentalCare bertujuan menyediakan sarana digital untuk pencatatan su
 | Teknologi | Fungsi |
 | --- | --- |
 | Flutter dan Dart | Pengembangan antarmuka dan logika aplikasi lintas platform. |
-| SQLite (`sqflite`) | Penyimpanan dan pengelolaan data lokal pada implementasi mobile. |
+| SQLite (`sqflite`, `sqflite_common_ffi_web`) | Penyimpanan data lokal pada perangkat mobile dan browser. |
 | `image_picker` | Pemanfaatan kamera dan galeri untuk dokumentasi bukti pembayaran. |
 | `path_provider` | Pengelolaan lokasi penyimpanan berkas aplikasi. |
 | `shared_preferences` | Penyimpanan preferensi bahasa pengguna. |
@@ -23,11 +23,11 @@ Pengembangan MentalCare bertujuan menyediakan sarana digital untuk pencatatan su
 
 Rancangan mencakup dua peran, yaitu pengguna dan administrator. Pengguna dapat mengakses pencatatan suasana hati, jurnal, latihan pernapasan, konseling, seminar, serta Ruang Aman. Administrator berperan dalam pengelolaan informasi layanan dan verifikasi transaksi.
 
-Paket sumber proyek disusun dalam dua bagian: `app/` untuk implementasi Flutter mobile dan desktop, serta `web_preview/` untuk prototipe Flutter Web. Versi web merupakan demonstrasi antarmuka dan interaksi, bukan implementasi yang sepenuhnya setara dengan versi mobile.
+Sumber utama implementasi berada di `app/` dan digunakan untuk Flutter Mobile maupun deployment Flutter Web ke Netlify. Antarmuka mengacu pada enam mockup dalam laporan ST407. Folder `web_preview/` dipertahankan sebagai arsip prototipe 170 frame.
 
 ## Batasan Pengembangan
 
-MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengembangan prototipe aplikasi. Autentikasi dan transaksi pada prototipe web bersifat simulatif. Pengujian lintas platform, integrasi backend, sinkronisasi data, serta validasi keamanan dan privasi diperlukan sebelum penerapan dalam lingkungan produksi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
+MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengembangan prototipe aplikasi. Versi Web dirancang menggunakan SQLite WebAssembly dengan penyimpanan browser lokal. Bukti pembayaran disimpan sebagai data gambar lokal, sementara implementasi mobile menyimpan berkas pada direktori aplikasi. Akun Admin contoh dan data layanan hanya untuk demonstrasi akademik; gunakan data fiktif, bukan informasi kesehatan pribadi atau transaksi nyata. Pengujian lintas platform, integrasi backend, sinkronisasi data, serta validasi keamanan dan privasi diperlukan sebelum penerapan dalam lingkungan produksi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
 
 ## Pengembang
 
