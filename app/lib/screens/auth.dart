@@ -116,8 +116,8 @@ class _LoginPageState extends State<LoginPage> {
               _email.text=newEmail;
               _password.clear();
               setState(()=>_reveal=false);
-              toast(context,a.l('Akun berhasil dibuat. Silakan masuk.',
-                'Account created. Please sign in.'));
+              toast(context,a.isCloud ? a.l('Periksa kotak masuk dan verifikasi email sebelum masuk.',
+                'Check your inbox and confirm your email before signing in.') : a.l('Akun berhasil dibuat. Silakan masuk.','Account created. Please sign in.'));
             },
             child:Text(a.l('Belum punya akun? Buat Akun',
               'New here? Create an account')),
@@ -243,7 +243,11 @@ class _RegisterPageState extends State<RegisterPage> {
                   if (error != null) {
                     toast(context, error);
                   } else {
-                    Navigator.of(context).pop(_email.text.trim().toLowerCase());
+                    if(a.isCloud) await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(
+                      title:Text(a.l('Verifikasi email','Verify email')),
+                      content:Text(a.l('Jika alamat dapat didaftarkan, tautan konfirmasi akan dikirim. Buka tautan tersebut sebelum masuk.','If the address can be registered, a confirmation link will be sent. Open it before signing in.')),
+                      actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:Text(a.l('Mengerti','OK')))]));
+                    if(context.mounted) Navigator.of(context).pop(_email.text.trim().toLowerCase());
                   }
                 } catch (_) {
                   if (context.mounted) toast(context, a.l(
