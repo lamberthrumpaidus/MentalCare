@@ -9,7 +9,7 @@ class RoleSelectPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a=AppScope.of(context);
-    return Scaffold(body: SafeArea(child: PaddedScroll(children: [
+    return Scaffold(body: SafeArea(child: PaddedScroll(maxWidth:560,children: [
       const SizedBox(height: 48),
       const Center(child: Flower(size: 128)),
       const SizedBox(height: 3),
@@ -73,7 +73,7 @@ class _LoginPageState extends State<LoginPage> {
   @override void dispose(){_email.dispose();_password.dispose();super.dispose();}
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
-    return Scaffold(appBar:AppBar(),body:SafeArea(child:PaddedScroll(children:[
+    return Scaffold(appBar:AppBar(),body:SafeArea(child:PaddedScroll(maxWidth:560,children:[
       const Center(child: Flower(size:85)),
       const SizedBox(height:5),
       const Center(child: Text('MentalCare',style:TextStyle(color:MC.deepTeal,fontSize:26,fontWeight:FontWeight.w800))),
@@ -240,7 +240,7 @@ class _RegisterPageState extends State<RegisterPage> {
     final a = AppScope.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(a.l('Buat Akun Pengguna', 'Create User Account'))),
-      body: SafeArea(child: PaddedScroll(children: [
+      body: SafeArea(child: PaddedScroll(maxWidth:560,children: [
         const Center(child: Flower(size: 86)),
         const SizedBox(height: 10),
         Center(child: Text(a.l('Mulai bersama MentalCare', 'Start with MentalCare'),
@@ -371,7 +371,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     final a = AppScope.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(a.l('Atur Ulang Kata Sandi', 'Reset Password'))),
-      body: SafeArea(child: PaddedScroll(children: [
+      body: SafeArea(child: PaddedScroll(maxWidth:560,children: [
         const Center(child: Flower(size: 85)),
         const SizedBox(height: 12),
         Center(child: Text(a.l('Buat Kata Sandi Baru', 'Create New Password'),
