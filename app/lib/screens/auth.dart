@@ -9,7 +9,7 @@ class RoleSelectPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a=AppScope.of(context);
-    return Scaffold(body: SafeArea(child: PaddedScroll(maxWidth:560,children: [
+    return Scaffold(body: SafeArea(child: PaddedScroll(maxWidth:476,children: [
       const SizedBox(height: 48),
       const Center(child: Flower(size: 128)),
       const SizedBox(height: 3),
@@ -65,6 +65,7 @@ class _LoginPageState extends State<LoginPage> {
   final _password=TextEditingController();
   bool _reveal=false;
   bool _submitting=false;
+  String? _error;
   @override
   void initState() {
     super.initState();
@@ -73,18 +74,17 @@ class _LoginPageState extends State<LoginPage> {
   @override void dispose(){_email.dispose();_password.dispose();super.dispose();}
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
-    return Scaffold(appBar:AppBar(),body:SafeArea(child:PaddedScroll(maxWidth:560,children:[
-      const Center(child: Flower(size:85)),
-      const SizedBox(height:5),
+    return Scaffold(appBar:AppBar(),body:SafeArea(child:PaddedScroll(maxWidth:476,children:[
+      const SizedBox(height:12),
+      const Center(child: Flower(size:58)),
+      const SizedBox(height:8),
       const Center(child: Text('MentalCare',style:TextStyle(color:MC.deepTeal,fontSize:26,fontWeight:FontWeight.w800))),
-      const SizedBox(height:32),
-      Center(child:Text(a.l('Masuk sebagai ${widget.role=='admin'?'Admin':'Pengguna'}',
-        'Sign in as ${widget.role=='admin'?'Admin':'User'}'),
-        style:Theme.of(context).textTheme.headlineSmall)),
-      const SizedBox(height:23),
+      const SizedBox(height:22),
+      Center(child:Text(widget.role=='admin'?a.l('Portal Admin','Admin portal'):a.l('Masuk','Sign in'),
+        textAlign:TextAlign.center,style:Theme.of(context).textTheme.headlineSmall)),
+      const SizedBox(height:18),
       MCPanel(child:Form(key:_form,child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        TagPill(widget.role=='admin'?'Admin':a.l('Pengguna','User')),
-        const SizedBox(height:18),
+        if(_error!=null) ...[ _AuthMessage(_error!),const SizedBox(height:14)],
         FormText('Email',controller:_email,hint:a.l('Masukkan alamat email','Enter email address'),keyboardType:TextInputType.emailAddress,
           validator:(v)=>!EmailValidation.validSyntax(v??'')?a.l('Masukkan email yang valid.','Enter a valid email address.'):null),
         Text(a.l('Kata sandi','Password'),style:const TextStyle(fontSize:13,fontWeight:FontWeight.w700)),
@@ -98,13 +98,14 @@ class _LoginPageState extends State<LoginPage> {
         const SizedBox(height:22),
         FilledButton(onPressed:_submitting?null:()async{
           if(!_form.currentState!.validate())return;
-          setState(()=>_submitting=true);
+          FocusScope.of(context).unfocus();
+          setState((){_submitting=true;_error=null;});
           try {
             final error=await a.signIn(widget.role,_email.text,_password.text);
             if(!context.mounted)return;
-            if(error!=null){toast(context,error);}else{Navigator.of(context).pop();}
+            if(error!=null){setState(()=>_error=error);}else{Navigator.of(context).pop();}
           }catch(e){
-            if(context.mounted)toast(context,a.l('Gagal masuk. Coba kembali.', 'Sign in failed. Try again.'));
+            if(mounted)setState(()=>_error=a.l('Gagal masuk. Coba kembali.', 'Sign in failed. Try again.'));
           }finally{if(mounted)setState(()=>_submitting=false);}
         },child:Text(_submitting?a.l('Memeriksa...', 'Checking...'):a.l('Masuk','Sign In'))),
         if (widget.role == 'user') ...[
@@ -116,20 +117,19 @@ class _LoginPageState extends State<LoginPage> {
               _email.text=newEmail;
               _password.clear();
               setState(()=>_reveal=false);
-              toast(context,a.isCloud ? a.l('Periksa kotak masuk dan verifikasi email sebelum masuk.',
-                'Check your inbox and confirm your email before signing in.') : a.l('Akun berhasil dibuat. Silakan masuk.','Account created. Please sign in.'));
+              setState(()=>_error=null);
             },
-            child:Text(a.l('Belum punya akun? Buat Akun',
-              'New here? Create an account')),
+            child:Text(a.l('Belum punya akun? Daftar',
+              'New here? Sign up')),
           )),
           if (a.isCloud) ...[
             Center(child:TextButton(
               onPressed:_submitting?null:()=>_showEmailActionDialog(context, isReset: true),
               child:Text(a.l('Lupa kata sandi?','Forgot password?')),
             )),
-            Center(child:TextButton(
+            if(_error!=null) Center(child:TextButton(
               onPressed:_submitting?null:()=>_showEmailActionDialog(context, isReset: false),
-              child:Text(a.l('Kirim ulang email verifikasi','Resend verification email')),
+              child:Text(a.l('Kirim ulang verifikasi','Resend verification')),
             )),
           ],
         ],
@@ -150,6 +150,7 @@ class _LoginPageState extends State<LoginPage> {
           title: Text(isReset
             ? a.l('Atur Ulang Kata Sandi', 'Reset Password')
             : a.l('Kirim Ulang Verifikasi', 'Resend Verification')),
+          scrollable: true,
           content: Form(
             key: formKey,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -201,7 +202,7 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 
-/// Form pendaftaran lokal khusus Pengguna; tidak menambahkan hak akses Admin.
+/// User registration; server-side authorization controls all administrator access.
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
   @override
@@ -217,6 +218,7 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _showPassword = false;
   bool _showConfirm = false;
   bool _saving = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -239,23 +241,19 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget build(BuildContext context) {
     final a = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(a.l('Buat Akun Pengguna', 'Create User Account'))),
-      body: SafeArea(child: PaddedScroll(maxWidth:560,children: [
-        const Center(child: Flower(size: 86)),
-        const SizedBox(height: 10),
-        Center(child: Text(a.l('Mulai bersama MentalCare', 'Start with MentalCare'),
-          style: Theme.of(context).textTheme.headlineSmall)),
+      appBar: AppBar(),
+      body: SafeArea(child: PaddedScroll(maxWidth:476,children: [
+        const Center(child: Flower(size: 54)),
         const SizedBox(height: 8),
-        Center(child: Text(a.l('Isi data berikut untuk membuat akun pribadi.',
-          'Enter your details to create a personal account.'),
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: MC.muted))),
-        const SizedBox(height: 24),
+        const Center(child: Text('MentalCare',style:TextStyle(color:MC.deepTeal,fontSize:24,fontWeight:FontWeight.w800))),
+        const SizedBox(height: 20),
+        Center(child: Text(a.l('Buat akun', 'Create account'),
+          style: Theme.of(context).textTheme.headlineSmall)),
+        const SizedBox(height: 18),
         MCPanel(child: Form(key: _form, child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TagPill(a.l('Pengguna', 'User')),
-            const SizedBox(height: 16),
+            if(_error!=null) ...[_AuthMessage(_error!),const SizedBox(height:14)],
             FormText(a.l('Nama lengkap', 'Full name'), controller: _name,
               hint: a.l('Nama kamu', 'Your full name'),
               validator: (v) {
@@ -306,38 +304,32 @@ class _RegisterPageState extends State<RegisterPage> {
             FilledButton.icon(
               onPressed: _saving ? null : () async {
                 if (!_form.currentState!.validate()) return;
-                setState(() => _saving = true);
+                FocusScope.of(context).unfocus();
+                setState((){_saving=true;_error=null;});
                 try {
                   final error = await a.registerUser(
                     _name.text.trim(), _email.text.trim(), _password.text);
                   if (!context.mounted) return;
                   if (error != null) {
-                    toast(context, error);
+                    setState(()=>_error=error);
                   } else {
-                    if(a.isCloud) await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(
-                      title:Text(a.l('Verifikasi email','Verify email')),
-                      content:Text(a.l('Jika alamat dapat didaftarkan, tautan konfirmasi akan dikirim. Buka tautan tersebut sebelum masuk.','If the address can be registered, a confirmation link will be sent. Open it before signing in.')),
-                      actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:Text(a.l('Mengerti','OK')))]));
-                    if(context.mounted) Navigator.of(context).pop(_email.text.trim().toLowerCase());
+                    final email=_email.text.trim().toLowerCase();
+                    _password.clear();_confirm.clear();
+                    if(a.isCloud) await openPage<void>(context,_CheckEmailPage(email:email));
+                    if(context.mounted) Navigator.of(context).pop(email);
                   }
                 } catch (_) {
-                  if (context.mounted) toast(context, a.l(
-                    'Akun gagal disimpan. Silakan coba lagi.',
-                    'Account could not be saved. Please retry.'));
+                  if (mounted) setState(()=>_error=a.l('Pendaftaran gagal. Coba kembali.','Registration failed. Please retry.'));
                 } finally {
                   if (mounted) setState(() => _saving = false);
                 }
               },
-              icon: const Icon(Icons.person_add_alt_1_rounded),
-              label: Text(_saving ? a.l('Menyimpan...', 'Saving...')
-                : a.l('Buat Akun', 'Create Account')),
+              icon: _saving?const SizedBox(width:17,height:17,child:CircularProgressIndicator(strokeWidth:2)):const Icon(Icons.arrow_forward_rounded),
+              label: Text(_saving ? a.l('Memproses...', 'Processing...')
+                : a.l('Daftar', 'Sign up')),
             ),
-            const SizedBox(height: 12),
-            Center(child: Text(a.l(
-              'Akun Admin tidak dapat dibuat melalui halaman ini.',
-              'Admin accounts cannot be created on this page.'),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall)),
+            const SizedBox(height:8),
+            Center(child:TextButton(onPressed:_saving?null:()=>Navigator.pop(context),child:Text(a.l('Sudah punya akun? Masuk','Already have an account? Sign in')))),
           ],
         ))),
       ])),
@@ -371,7 +363,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     final a = AppScope.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(a.l('Atur Ulang Kata Sandi', 'Reset Password'))),
-      body: SafeArea(child: PaddedScroll(maxWidth:560,children: [
+      body: SafeArea(child: PaddedScroll(maxWidth:476,children: [
         const Center(child: Flower(size: 85)),
         const SizedBox(height: 12),
         Center(child: Text(a.l('Buat Kata Sandi Baru', 'Create New Password'),
@@ -438,5 +430,55 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
         ))),
       ])),
     );
+  }
+}
+
+
+class _AuthMessage extends StatelessWidget {
+  const _AuthMessage(this.message,{this.error=true});
+  final String message;
+  final bool error;
+  @override Widget build(BuildContext context)=>Container(
+    width:double.infinity,padding:const EdgeInsets.all(12),
+    decoration:BoxDecoration(color:error?const Color(0xFFFFF1F0):MC.mint,borderRadius:BorderRadius.circular(12)),
+    child:Text(message,style:TextStyle(fontSize:13,height:1.45,color:error?const Color(0xFF9C2929):MC.deepTeal)));
+}
+
+class _CheckEmailPage extends StatefulWidget {
+  const _CheckEmailPage({required this.email});
+  final String email;
+  @override State<_CheckEmailPage> createState()=>_CheckEmailPageState();
+}
+class _CheckEmailPageState extends State<_CheckEmailPage>{
+  bool busy=false,failed=false;
+  String? message;
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Scaffold(appBar:AppBar(),body:SafeArea(child:PaddedScroll(maxWidth:476,children:[
+      const SizedBox(height:20),
+      const Center(child:Flower(size:54)),
+      const SizedBox(height:20),
+      MCPanel(child:Column(children:[
+        const CircleAvatar(radius:32,backgroundColor:MC.mint,child:Icon(Icons.mark_email_unread_outlined,color:MC.deepTeal,size:30)),
+        const SizedBox(height:20),
+        Text(a.l('Periksa email Anda','Check your email'),style:Theme.of(context).textTheme.headlineSmall,textAlign:TextAlign.center),
+        const SizedBox(height:12),
+        Text(a.l('Buka tautan verifikasi untuk mengaktifkan akun.','Open the verification link to activate your account.'),textAlign:TextAlign.center),
+        const SizedBox(height:10),
+        SelectableText(widget.email,textAlign:TextAlign.center,style:const TextStyle(fontWeight:FontWeight.w700,color:MC.deepTeal)),
+        const SizedBox(height:20),
+        if(message!=null)...[_AuthMessage(message!,error:failed),const SizedBox(height:12)],
+        FilledButton(onPressed:()=>Navigator.pop(context),child:Text(a.l('Kembali ke Masuk','Back to sign in'))),
+        const SizedBox(height:6),
+        TextButton(onPressed:busy?null:()async{
+          setState(()=>busy=true);
+          try{
+            final error=await a.resendVerification(widget.email);
+            if(mounted)setState((){failed=error!=null;message=error??a.l('Periksa kembali kotak masuk atau folder spam.','Check your inbox or spam folder again.');});
+          }catch(_){if(mounted)setState((){failed=true;message=a.l('Pengiriman belum berhasil. Coba kembali.','Unable to send. Try again.');});}
+          finally{if(mounted)setState(()=>busy=false);}
+        },child:Text(busy?a.l('Mengirim...','Sending...'):a.l('Kirim ulang email','Resend email'))),
+      ])),
+    ])));
   }
 }
