@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class MC {
   static const background = Color(0xFFEAF5FF);
@@ -7,7 +8,7 @@ class MC {
   static const ink = Color(0xFF20324A);
   static const muted = Color(0xFF637991);
   static const line = Color(0xFFD5E8F4);
-  static const mint = Color(0xFFE5FAF5);
+  static const mint = Color(0xFFEAFBF5);
   static const white = Colors.white;
 
   static ThemeData get theme {
@@ -19,11 +20,10 @@ class MC {
       surface: white,
       onSurface: ink,
     );
-    return ThemeData(
+    final theme = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
-      fontFamily: 'Roboto',
       appBarTheme: const AppBarThemeData(
         backgroundColor: background,
         foregroundColor: ink,
@@ -94,6 +94,7 @@ class MC {
       ),
       dividerTheme: const DividerThemeData(color: line),
     );
+    return theme.copyWith(textTheme: GoogleFonts.interTextTheme(theme.textTheme));
   }
 }
 
