@@ -45,13 +45,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds:2));
     expect(find.text('Sisa waktu 00:14'), findsOneWidget);
-    final pause = find.widgetWithText(FilledButton, 'Jeda');
+    final pause = find.ancestor(of:find.text('Jeda'), matching:find.byWidgetPredicate((w)=>w is FilledButton));
     await tester.ensureVisible(pause);
     await tester.tap(pause);
     await tester.pump();
     await tester.pump(const Duration(seconds:8));
     expect(find.text('Sisa waktu 00:14'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton,'Lanjutkan'));
+    await tester.tap(find.text('Lanjutkan'));
     await tester.pump();
     await tester.pump(const Duration(seconds:2));
     expect(find.text('Tahan napas'), findsOneWidget);
