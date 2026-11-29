@@ -159,6 +159,13 @@ class LocalRepository {
     await db.insert('moods', {'email':email, 'label':label, 'created_at':DateTime.now().toIso8601String()});
   }
 
+  Future<void> updateMood(String email,int id,String label) async {
+    await db.update('moods',{'label':label},where:'id = ? AND email = ?',whereArgs:[id,email]);
+  }
+  Future<void> deleteMood(String email,int id) async {
+    await db.delete('moods',where:'id = ? AND email = ?',whereArgs:[id,email]);
+  }
+
   Future<List<Map<String, Object?>>> journals(String email) => db.query('journals',
     where: 'email = ?', whereArgs: [email], orderBy: 'id DESC');
   Future<void> saveJournal(String email, String title, String body, {int? id}) async {
