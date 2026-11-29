@@ -24,6 +24,10 @@ class ProfilePage extends StatelessWidget {
         ])),
       ])),
       const SizedBox(height:19),
+      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama akun.','Update account name.'),
+        onTap:()=>openPage<void>(context,const EditProfilePage())),
+      FeatureTile(title:a.l('Notifikasi','Notifications'), subtitle:a.l('Pembaruan status layanan.','Service status updates.'),
+        onTap:()=>openPage<void>(context,const NotificationsPage())),
       if(!isAdmin)...[
         FeatureTile(title:a.l('Jurnal pribadi','Private journal'),
           subtitle:a.l('Baca, tambah, ubah, dan hapus catatan.','Read, add, edit and delete notes.'),
@@ -99,5 +103,59 @@ class HelpPage extends StatelessWidget {
             'Data is stored locally on this device. Other devices do not automatically receive it.')))]),
       ])),
     ]));
+  }
+}
+
+class EditProfilePage extends StatefulWidget {
+  const EditProfilePage({super.key});
+  @override State<EditProfilePage> createState()=>_EditProfilePageState();
+}
+class _EditProfilePageState extends State<EditProfilePage> {
+  final name = TextEditingController();
+  bool initialized = false;
+  bool busy = false;
+  @override void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!initialized) { name.text = AppScope.of(context).fullName ?? ''; initialized = true; }
+  }
+  @override void dispose() { name.dispose(); super.dispose(); }
+  @override Widget build(BuildContext context) {
+    final a = AppScope.of(context);
+    return ContentPage(title:a.l('Edit Profil','Edit Profile'),body:PaddedScroll(children:[
+      MCPanel(child:Column(children:[
+        TextField(controller:name,decoration:InputDecoration(labelText:a.l('Nama lengkap','Full name'))),
+        const SizedBox(height:12),Text(a.email??''),const SizedBox(height:16),
+        FilledButton(onPressed:busy?null:()async{
+          if(name.text.trim().isEmpty){toast(context,a.l('Nama wajib diisi.','Name is required.'));return;}
+          setState(()=>busy=true);
+          try {await a.updateFullName(name.text); if(context.mounted)Navigator.pop(context);}
+          catch(e){if(context.mounted)toast(context,a.l('Gagal menyimpan profil.','Could not save profile.'));}
+          finally{if(mounted)setState(()=>busy=false);}
+        },child:Text(a.l('Simpan','Save'))),
+      ])),
+    ]));
+  }
+}
+class NotificationsPage extends StatelessWidget {
+  const NotificationsPage({super.key});
+  @override Widget build(BuildContext context) {
+    final a=AppScope.of(context);
+    return ContentPage(title:a.l('Notifikasi','Notifications'),body:FutureBuilder<List<List<Map<String,Object?>>>>(
+      future:Future.wait([a.repo.bookings(email:a.isAdmin?null:a.email),
+        if(!a.isAdmin) a.repo.seminarSignups(a.email!)]),
+      builder:(ctx,s){
+        if(s.hasError)return EmptyView(a.l('Gagal memuat notifikasi.','Could not load notifications.'));
+        if(!s.hasData)return const Center(child:CircularProgressIndicator());
+        final rows=s.data!;
+        return PaddedScroll(children:[
+          for(final r in rows[0]) ListTile(title:Text(txt(r,'counselor_name')),
+            subtitle:Text('${txt(r,'schedule')} · ${txt(r,'status')}'),
+            onTap:a.isAdmin?null:()=>openPage<void>(context,BookingPaymentPage(bookingId:number(r,'id')))),
+          if(!a.isAdmin) for(final r in rows[1]) FeatureTile(title:txt(r,'seminar_title'),
+            subtitle:a.l('Tiket seminar terdaftar.','Seminar registration confirmed.'),
+            onTap:()=>openPage<void>(context,const MySeminarsPage())),
+          if(rows.every((r)=>r.isEmpty)) EmptyView(a.l('Belum ada notifikasi.','No notifications yet.')),
+        ]);
+      }));
   }
 }
