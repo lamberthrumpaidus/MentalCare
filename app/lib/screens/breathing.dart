@@ -151,7 +151,7 @@ class _BreathingTabState extends State<BreathingTab>
             final count = done ? 0 : _phaseSeconds - (elapsed % _phaseSeconds);
             final phaseProgress = done ? 1.0 :
               ((seconds - phase * _phaseSeconds) / _phaseSeconds).clamp(0.0, 1.0).toDouble();
-            final scale = done ? 0.72 : _circleScale(seconds, phase);
+            final scale = MediaQuery.disableAnimationsOf(context) ? 1.0 : (done ? 0.72 : _circleScale(seconds, phase));
             final running = _clock.isAnimating;
 
             return Column(children: [
