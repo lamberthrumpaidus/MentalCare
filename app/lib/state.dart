@@ -57,7 +57,7 @@ class AppState extends ChangeNotifier {
     if (!EmailValidation.validSyntax(normalized) || enteredPassword.isEmpty ||
         enteredPassword.length > 128) return invalid;
     if(selectedRole!='admin' && selectedRole!='user') return invalid;
-    if(selectedRole=='admin' && normalized!=EmailValidation.adminEmail) return invalid;
+    if(selectedRole=='admin' && normalized!=(isCloud?'admin@mentalcare.co.id':EmailValidation.adminEmail)) return invalid;
     if(selectedRole=='user' && EmailValidation.reserved(normalized)) return invalid;
     final cloud=repo;
     if(cloud is CloudRepository) {
