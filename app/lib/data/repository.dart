@@ -213,13 +213,16 @@ class LocalRepository {
     return r.isEmpty?null:r.first;
   }
   Future<void> uploadProof(int bookingId, String email, String photoPath) async {
-    await db.update('bookings', {'status':'Menunggu verifikasi','proof_path':photoPath},
-      where: 'id = ? AND email = ? AND status != ?',whereArgs:[bookingId,email,'Disetujui']);
+    if (photoPath.trim().isEmpty) throw ArgumentError('Bukti foto wajib tersedia');
+    final changed = await db.update('bookings', {'status':'Menunggu verifikasi','proof_path':photoPath},
+      where: 'id = ? AND email = ? AND status IN (?, ?)',whereArgs:[bookingId,email,'Belum dibayar','Ditolak']);
+    if(changed != 1) throw StateError('Pemesanan tidak dapat diperbarui');
   }
   Future<void> reviewBooking(int bookingId, String newStatus) async {
     if (!['Disetujui','Ditolak'].contains(newStatus)) throw ArgumentError('Status tidak valid');
-    await db.update('bookings', {'status':newStatus},
-      where: 'id = ? AND status = ?', whereArgs:[bookingId,'Menunggu verifikasi']);
+    final changed = await db.update('bookings', {'status':newStatus},
+      where: "id = ? AND status = ? AND proof_path IS NOT NULL AND proof_path != ''", whereArgs:[bookingId,'Menunggu verifikasi']);
+    if(changed != 1) throw StateError('Transaksi tidak menunggu verifikasi atau bukti belum tersedia');
   }
 
   Future<List<Map<String, Object?>>> stories() => db.query('stories', orderBy:'id DESC');
