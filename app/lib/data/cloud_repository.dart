@@ -36,6 +36,20 @@ class CloudRepository extends LocalRepository {
   }
   Future<void> signOutCloud() => client.auth.signOut(scope: SignOutScope.local);
 
+  Future<void> resendVerification(String email) => client.auth.resend(
+    type: OtpType.signup,
+    email: EmailValidation.normalize(email),
+    emailRedirectTo: CloudConfig.emailRedirect.isEmpty ? null : CloudConfig.emailRedirect,
+  );
+
+  Future<void> requestPasswordReset(String email) => client.auth.resetPasswordForEmail(
+    EmailValidation.normalize(email),
+    redirectTo: CloudConfig.emailRedirect.isEmpty ? null : CloudConfig.emailRedirect,
+  );
+
+  Future<void> updatePassword(String newPassword) =>
+    client.auth.updateUser(UserAttributes(password: newPassword));
+
   @override
   Future<void> registerUser(String fullName,String email,String password) async {
     if (!EmailValidation.allowedRegistration(email) || fullName.trim().length<3 ||

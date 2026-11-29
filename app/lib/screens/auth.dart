@@ -122,10 +122,81 @@ class _LoginPageState extends State<LoginPage> {
             child:Text(a.l('Belum punya akun? Buat Akun',
               'New here? Create an account')),
           )),
+          if (a.isCloud) ...[
+            Center(child:TextButton(
+              onPressed:_submitting?null:()=>_showEmailActionDialog(context, isReset: true),
+              child:Text(a.l('Lupa kata sandi?','Forgot password?')),
+            )),
+            Center(child:TextButton(
+              onPressed:_submitting?null:()=>_showEmailActionDialog(context, isReset: false),
+              child:Text(a.l('Kirim ulang email verifikasi','Resend verification email')),
+            )),
+          ],
         ],
       ]))),
 
     ])));
+  }
+
+  Future<void> _showEmailActionDialog(BuildContext context, {required bool isReset}) async {
+    final a = AppScope.of(context);
+    final controller = TextEditingController(text: _email.text.trim());
+    final formKey = GlobalKey<FormState>();
+    bool sending = false;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(isReset
+            ? a.l('Atur Ulang Kata Sandi', 'Reset Password')
+            : a.l('Kirim Ulang Verifikasi', 'Resend Verification')),
+          content: Form(
+            key: formKey,
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(isReset
+                ? a.l('Masukkan email akun Anda untuk menerima tautan pengaturan ulang kata sandi.',
+                    'Enter your account email to receive a password reset link.')
+                : a.l('Masukkan email yang didaftarkan untuk menerima ulang tautan verifikasi.',
+                    'Enter your registered email to resend the verification link.')),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: controller,
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(hintText: a.l('Alamat email aktif', 'Active email address')),
+                validator: (v) => !EmailValidation.allowedRegistration(v ?? '')
+                  ? a.l('Masukkan email pengguna yang valid.', 'Enter a valid user email.')
+                  : null,
+              ),
+            ]),
+          ),
+          actions: [
+            TextButton(
+              onPressed: sending ? null : () => Navigator.pop(ctx),
+              child: Text(a.l('Batal', 'Cancel')),
+            ),
+            FilledButton(
+              onPressed: sending ? null : () async {
+                if (!formKey.currentState!.validate()) return;
+                setDialogState(() => sending = true);
+                final err = isReset
+                  ? await a.requestPasswordReset(controller.text)
+                  : await a.resendVerification(controller.text);
+                if (!ctx.mounted) return;
+                Navigator.pop(ctx);
+                if (!context.mounted) return;
+                toast(context, err ?? (isReset
+                  ? a.l('Jika email terdaftar, tautan pengaturan ulang kata sandi telah dikirim.',
+                      'If the email is registered, a password reset link has been sent.')
+                  : a.l('Jika email belum terverifikasi, tautan verifikasi baru telah dikirim.',
+                      'If unverified, a new verification link has been sent.')));
+              },
+              child: Text(sending ? a.l('Mengirim...', 'Sending...') : a.l('Kirim', 'Send')),
+            ),
+          ],
+        ),
+      ),
+    );
+    controller.dispose();
   }
 }
 
@@ -267,6 +338,102 @@ class _RegisterPageState extends State<RegisterPage> {
               'Admin accounts cannot be created on this page.'),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall)),
+          ],
+        ))),
+      ])),
+    );
+  }
+}
+
+class ResetPasswordPage extends StatefulWidget {
+  const ResetPasswordPage({super.key});
+  @override
+  State<ResetPasswordPage> createState() => _ResetPasswordPageState();
+}
+
+class _ResetPasswordPageState extends State<ResetPasswordPage> {
+  final _form = GlobalKey<FormState>();
+  final _password = TextEditingController();
+  final _confirm = TextEditingController();
+  bool _showPassword = false;
+  bool _showConfirm = false;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    _confirm.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final a = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(a.l('Atur Ulang Kata Sandi', 'Reset Password'))),
+      body: SafeArea(child: PaddedScroll(children: [
+        const Center(child: Flower(size: 85)),
+        const SizedBox(height: 12),
+        Center(child: Text(a.l('Buat Kata Sandi Baru', 'Create New Password'),
+          style: Theme.of(context).textTheme.headlineSmall)),
+        const SizedBox(height: 20),
+        MCPanel(child: Form(key: _form, child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(a.l('Kata sandi baru', 'New password'),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+            const SizedBox(height: 8),
+            TextFormField(
+              controller: _password,
+              obscureText: !_showPassword,
+              autocorrect: false,
+              enableSuggestions: false,
+              validator: (v) => (v ?? '').length < 8 || (v ?? '').length > 128
+                ? a.l('Gunakan 8–128 karakter.', 'Use 8–128 characters.') : null,
+              decoration: InputDecoration(
+                hintText: a.l('Minimal 8 karakter', 'At least 8 characters'),
+                suffixIcon: IconButton(
+                  icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                  onPressed: () => setState(() => _showPassword = !_showPassword),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
+            Text(a.l('Konfirmasi kata sandi baru', 'Confirm new password'),
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+            const SizedBox(height: 8),
+            TextFormField(
+              controller: _confirm,
+              obscureText: !_showConfirm,
+              autocorrect: false,
+              enableSuggestions: false,
+              validator: (v) => v != _password.text
+                ? a.l('Konfirmasi sandi belum sama.', 'Passwords do not match.') : null,
+              decoration: InputDecoration(
+                hintText: a.l('Ulangi kata sandi baru', 'Repeat new password'),
+                suffixIcon: IconButton(
+                  icon: Icon(_showConfirm ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                  onPressed: () => setState(() => _showConfirm = !_showConfirm),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            FilledButton(
+              onPressed: _saving ? null : () async {
+                if (!_form.currentState!.validate()) return;
+                setState(() => _saving = true);
+                try {
+                  final err = await a.completePasswordReset(_password.text);
+                  if (!context.mounted) return;
+                  toast(context, err ?? a.l(
+                    'Kata sandi berhasil diperbarui. Silakan masuk kembali.',
+                    'Password updated. Please sign in again.'));
+                } finally {
+                  if (mounted) setState(() => _saving = false);
+                }
+              },
+              child: Text(_saving ? a.l('Menyimpan...', 'Saving...') : a.l('Simpan Kata Sandi', 'Save Password')),
+            ),
           ],
         ))),
       ])),

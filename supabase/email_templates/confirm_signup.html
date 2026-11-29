@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Akun MentalCare</title>
+</head>
+<body style="margin:0;padding:0;background-color:#EAF5FF;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#EAF5FF;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #D5E8F7;">
+          <tr>
+            <td style="background-color:#14B8A6;padding:24px 32px;text-align:center;">
+              <h1 style="margin:0;font-size:24px;line-height:32px;font-weight:700;color:#FFFFFF;letter-spacing:-0.01em;">MentalCare</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px;">
+              <div style="background-color:#EAFBF5;border-left:4px solid #14B8A6;border-radius:8px;padding:14px 16px;margin-bottom:24px;">
+                <p style="margin:0;font-size:16px;line-height:24px;font-weight:600;color:#0F766E;">Verifikasi Akun MentalCare</p>
+              </div>
+              <p style="margin:0 0 16px 0;font-size:15px;line-height:24px;color:#1E293B;">
+                Selamat datang di MentalCare.
+              </p>
+              <p style="margin:0 0 28px 0;font-size:15px;line-height:24px;color:#334155;">
+                Terima kasih telah mendaftarkan akun Anda. Silakan melakukan verifikasi email untuk mengaktifkan akun dan mengakses layanan MentalCare.
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 auto 28px auto;">
+                <tr>
+                  <td align="center" style="border-radius:10px;background-color:#14B8A6;">
+                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:14px 28px;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:10px;">
+                      Verifikasi Email
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 12px 0;font-size:13px;line-height:20px;color:#64748B;">
+                Jika tombol di atas tidak berfungsi, salin dan tempel tautan berikut ke browser Anda:
+              </p>
+              <p style="margin:0 0 24px 0;font-size:12px;line-height:18px;color:#0F766E;word-break:break-all;">
+                {{ .ConfirmationURL }}
+              </p>
+              <hr style="border:none;border-top:1px solid #E2E8F0;margin:24px 0;">
+              <p style="margin:0;font-size:13px;line-height:20px;color:#64748B;">
+                Apabila Anda tidak pernah melakukan pendaftaran akun di MentalCare, silakan abaikan email ini.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#EAFBF5;padding:16px 32px;text-align:center;">
+              <p style="margin:0;font-size:12px;line-height:18px;color:#475569;">
+                &copy; MentalCare &bull; Layanan Pendamping Kesehatan Mental Mahasiswa
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

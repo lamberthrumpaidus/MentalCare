@@ -59,6 +59,7 @@ class MentalCareApp extends StatelessWidget {
       }),
       home: AnimatedBuilder(animation: state,
         builder: (context, _) {
+          if (state.pendingPasswordReset) return const ResetPasswordPage();
           if (state.role == 'user') return const UserShell();
           if (state.role == 'admin') return const AdminShell();
           return const RoleSelectPage();

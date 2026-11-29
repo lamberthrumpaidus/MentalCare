@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'data/cloud_config.dart';
 import 'data/repository.dart';
 import 'data/password_hasher.dart';
 import 'core/email_validation.dart';
@@ -13,6 +14,10 @@ class AppState extends ChangeNotifier {
   String? role;
   String? email;
   String? fullName;
+  bool pendingPasswordReset = false;
+  DateTime? _lastResendAt;
+  DateTime? _lastResetAt;
+  static const resendCooldown = Duration(seconds: 60);
   StreamSubscription<AuthState>? _authSubscription;
   bool get isCloud => repo is CloudRepository;
   void _clearAccount() { role=null; email=null; fullName=null; notifyListeners(); }
@@ -20,6 +25,14 @@ class AppState extends ChangeNotifier {
     role=account['role'] as String; email=account['email'] as String; fullName=account['name'] as String;
     notifyListeners();
   }
+
+  int _remainingCooldown(DateTime? last) {
+    if (last == null) return 0;
+    final left = resendCooldown.inSeconds - DateTime.now().difference(last).inSeconds;
+    return left > 0 ? left : 0;
+  }
+  int get resendCooldownSeconds => _remainingCooldown(_lastResendAt);
+  int get resetCooldownSeconds => _remainingCooldown(_lastResetAt);
 
   bool get isEnglish => language == 'en';
   bool get isAdmin => role == 'admin';
@@ -32,7 +45,13 @@ class AppState extends ChangeNotifier {
     final cloud=repo;
     if(cloud is CloudRepository) {
       _authSubscription=cloud.client.auth.onAuthStateChange.listen((event) {
-        if(event.event==AuthChangeEvent.signedOut) _clearAccount();
+        if(event.event==AuthChangeEvent.signedOut) {
+          pendingPasswordReset=false;
+          _clearAccount();
+        } else if(event.event==AuthChangeEvent.passwordRecovery) {
+          pendingPasswordReset=true;
+          notifyListeners();
+        }
       },onError:(Object _) { /* Network errors do not grant access. */ });
       final account=await cloud.account();
       if(account!=null && !(account['role']=='user' && EmailValidation.reserved(account['email'] as String))) {
@@ -74,6 +93,7 @@ class AppState extends ChangeNotifier {
         return l('Koneksi gagal. Silakan coba kembali.','Connection failed. Please retry.');
       }
     }
+    if (CloudConfig.enabled) return invalid;
     String? nextName;
     if (selectedRole == 'admin') {
       if (normalized != EmailValidation.adminEmail) return invalid;
@@ -141,6 +161,85 @@ class AppState extends ChangeNotifier {
     await prefs.setString('mc_name_$currentEmail', name.trim());
     fullName = name.trim();
     notifyListeners();
+  }
+
+  Future<String?> resendVerification(String enteredEmail) async {
+    final cloud = repo;
+    if (cloud is! CloudRepository) return null;
+    final normalized = EmailValidation.normalize(enteredEmail);
+    if (!EmailValidation.allowedRegistration(normalized)) {
+      return l('Masukkan alamat email pengguna yang valid.',
+        'Enter a valid user email address.');
+    }
+    final wait = resendCooldownSeconds;
+    if (wait > 0) {
+      return l('Tunggu $wait detik sebelum mengirim ulang email verifikasi.',
+        'Wait $wait seconds before resending the verification email.');
+    }
+    try {
+      await cloud.resendVerification(normalized);
+      _lastResendAt = DateTime.now();
+      return null;
+    } on AuthException catch (e) {
+      if (e.code == 'over_email_send_rate_limit' || e.code == 'over_request_rate_limit') {
+        return l('Pengiriman email dibatasi. Silakan coba kembali nanti.',
+          'Email sending is rate limited. Try again later.');
+      }
+      return l('Gagal mengirim ulang email verifikasi. Coba kembali.',
+        'Could not resend verification email. Please retry.');
+    } catch (_) {
+      return l('Koneksi gagal. Silakan coba kembali.', 'Connection failed. Please retry.');
+    }
+  }
+
+  Future<String?> requestPasswordReset(String enteredEmail) async {
+    final cloud = repo;
+    if (cloud is! CloudRepository) return null;
+    final normalized = EmailValidation.normalize(enteredEmail);
+    if (!EmailValidation.allowedRegistration(normalized)) {
+      return l('Masukkan alamat email pengguna yang valid.',
+        'Enter a valid user email address.');
+    }
+    final wait = resetCooldownSeconds;
+    if (wait > 0) {
+      return l('Tunggu $wait detik sebelum meminta pengaturan ulang kata sandi.',
+        'Wait $wait seconds before requesting another password reset.');
+    }
+    try {
+      await cloud.requestPasswordReset(normalized);
+      _lastResetAt = DateTime.now();
+      return null;
+    } on AuthException catch (e) {
+      if (e.code == 'over_email_send_rate_limit' || e.code == 'over_request_rate_limit') {
+        return l('Pengiriman email dibatasi. Silakan coba kembali nanti.',
+          'Email sending is rate limited. Try again later.');
+      }
+      return l('Gagal mengirim email pengaturan ulang kata sandi.',
+        'Could not send password reset email.');
+    } catch (_) {
+      return l('Koneksi gagal. Silakan coba kembali.', 'Connection failed. Please retry.');
+    }
+  }
+
+  Future<String?> completePasswordReset(String newPassword) async {
+    final cloud = repo;
+    if (cloud is! CloudRepository) return null;
+    if (newPassword.length < 8 || newPassword.length > 128) {
+      return l('Gunakan 8–128 karakter.', 'Use 8–128 characters.');
+    }
+    try {
+      await cloud.updatePassword(newPassword);
+      await cloud.signOutCloud();
+      pendingPasswordReset = false;
+      _clearAccount();
+      return null;
+    } on AuthException {
+      return l('Tautan tidak valid atau sudah kedaluwarsa. Minta tautan baru.',
+        'Link is invalid or expired. Request a new one.');
+    } catch (_) {
+      return l('Gagal memperbarui kata sandi. Coba kembali.',
+        'Could not update password. Please retry.');
+    }
   }
 
   Future<void> signOut() async {
