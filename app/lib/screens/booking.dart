@@ -1,10 +1,14 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
+import '../widgets/proof_image_native.dart'
+  if (dart.library.js_interop) '../widgets/proof_image_web.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/ui.dart';
 import '../data/photo_service.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+
+bool get _desktopNative => !kIsWeb && (defaultTargetPlatform == TargetPlatform.windows || defaultTargetPlatform == TargetPlatform.linux);
 
 class CounselorsPage extends StatefulWidget {
   const CounselorsPage({super.key});
@@ -133,13 +137,13 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
     final a=AppScope.of(context);
     await showModalBottomSheet<void>(context:context,builder:(ctx)=>SafeArea(
       child:Wrap(children:[
-        if (!Platform.isWindows && !Platform.isLinux)
+        if (!_desktopNative)
           ListTile(leading:const Icon(Icons.camera_alt_outlined),
             title:Text(a.l('Ambil dengan kamera','Take a photo')),
             onTap:(){Navigator.pop(ctx);takePhoto(ImageSource.camera);}),
-        ListTile(leading:Icon(Platform.isWindows || Platform.isLinux
+        ListTile(leading:Icon(_desktopNative
               ? Icons.folder_open_rounded : Icons.photo_library_outlined),
-          title:Text(Platform.isWindows || Platform.isLinux
+          title:Text(_desktopNative
               ? a.l('Pilih foto dari PC','Choose photo from computer')
               : a.l('Pilih dari galeri','Choose from gallery')),
           onTap:(){Navigator.pop(ctx);takePhoto(ImageSource.gallery);}),
@@ -176,7 +180,7 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
           Text(a.l('Bukti Pembayaran','Payment Proof'),
             style:Theme.of(context).textTheme.titleMedium),
           const SizedBox(height:8),
-          Text(Platform.isWindows || Platform.isLinux
+          Text(_desktopNative
             ? a.l('Pilih berkas foto bukti pembayaran dari komputer.',
                 'Choose a payment proof image from your computer.')
             : a.l('Gunakan kamera atau galeri ponsel untuk melampirkan foto.',
@@ -184,8 +188,7 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
             style:Theme.of(context).textTheme.bodySmall),
           const SizedBox(height:12),
           if(proof.isNotEmpty) ClipRRect(borderRadius:BorderRadius.circular(13),
-            child:Image.file(File(proof),height:190,width:double.infinity,fit:BoxFit.cover,
-              errorBuilder:(ctx,e,stack)=>const EmptyView('Berkas foto tidak dapat dibuka.')))
+            child:proofImage(proof,height:190))
           else Container(height:120,width:double.infinity,
             alignment:Alignment.center,
             decoration:BoxDecoration(color:MC.background,borderRadius:BorderRadius.circular(12)),
@@ -193,11 +196,11 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
           const SizedBox(height:15),
           if(canUpload) ...[
             OutlinedButton.icon(onPressed:choosePhoto,icon:const Icon(Icons.camera_alt_outlined),
-              label:Text(Platform.isWindows || Platform.isLinux
+              label:Text(_desktopNative
               ? a.l('Pilih Foto dari PC','Choose Photo from PC')
               : a.l('Ambil / Pilih Foto','Take / Choose Photo'))),
             const SizedBox(height:6),
-            if (!Platform.isWindows && !Platform.isLinux) TextButton.icon(onPressed:()async{
+            if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) TextButton.icon(onPressed:()async{
               try{
                 final recovered=await PhotoService.recoverLostPhoto();
                 if(recovered!=null&&mounted){setState(()=>selectedPath=recovered);}
