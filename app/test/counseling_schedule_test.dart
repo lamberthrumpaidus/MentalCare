@@ -3,9 +3,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mentalcare/core/counseling_schedule.dart';
 import 'package:mentalcare/data/repository.dart';
 import 'package:mentalcare/screens/breathing.dart';
+import 'package:mentalcare/screens/profile.dart';
+import 'package:mentalcare/screens/user_shell.dart';
 import 'package:mentalcare/state.dart';
 
 void main(){
+  testWidgets('profile exposes enabled photo editor and home has no duplicate journal button',(tester) async {
+    tester.view.devicePixelRatio=1;
+    tester.view.physicalSize=const Size(900,1600);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final state=AppState(LocalRepository.instance)..email='test@example.com'..fullName='Test User'..role='user';
+    await tester.pumpWidget(AppScope(state:state,child:const MaterialApp(home:ProfilePage())));
+    final photoButton=find.ancestor(of:find.text('Ubah foto profil'),matching:find.byWidgetPredicate((w)=>w is OutlinedButton));
+    expect(photoButton,findsOneWidget);
+    expect(tester.widget<OutlinedButton>(photoButton).onPressed,isNotNull);
+    await tester.pumpWidget(AppScope(state:state,child:MaterialApp(home:Scaffold(body:UserHome(openTab:(_){})))));
+    expect(find.text('Perpustakaan jurnal ilmiah'),findsOneWidget);
+    expect(find.text('Jurnal kesehatan mental'),findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
   test('rolling WIB window excludes past and includes exactly fourteen calendar dates',(){
     final slots=counselingSlots(DateTime.utc(2026,12,1,2,30));
     expect(slots.first,'01/12/2026 • 10.00');
