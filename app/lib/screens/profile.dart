@@ -14,18 +14,19 @@ class ProfilePage extends StatelessWidget {
     return ContentPage(title:a.l('Profil Akun','Account Profile'),body:PaddedScroll(children:[
       PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
         a.l('Kelola akun dan preferensi Anda.','Manage account and preferences.')),
-      MCPanel(child:Row(children:[
-        CircleAvatar(radius:25,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),
-          child:a.avatar==null?const Icon(Icons.person_outline_rounded,color:MC.deepTeal,size:28):null),
-        const SizedBox(width:14),
+      MCPanel(child:Column(children:[
+        const ProfilePhotoEditor(),
+        const SizedBox(height:14),
+        Row(children:[
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Text(a.fullName ?? (isAdmin ? 'Admin' : a.l('Pengguna MentalCare', 'MentalCare User')),
             style:Theme.of(context).textTheme.titleMedium),
           const SizedBox(height:5),Text(a.email??'',style:const TextStyle(color:MC.muted)),
         ])),
+      ]),
       ])),
       const SizedBox(height:19),
-      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama dan foto profil.','Update your name and profile photo.'),
+      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama lengkap akun.','Update your account name.'),
         onTap:()=>openPage<void>(context,const EditProfilePage())),
       FeatureTile(title:a.l('Notifikasi','Notifications'), subtitle:a.l('Pembaruan status layanan.','Service status updates.'),
         onTap:()=>openPage<void>(context,const NotificationsPage())),
@@ -122,26 +123,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.didChangeDependencies();
     if (!initialized) { name.text = AppScope.of(context).fullName ?? ''; initialized = true; }
   }
-  Future<void> pickAvatar() async {
-    final a=AppScope.of(context);
-    setState(()=>busy=true);
-    try {
-      final photo=await ImagePicker().pickImage(source:ImageSource.gallery,maxWidth:1024,maxHeight:1024,imageQuality:90);
-      if(photo==null||!mounted)return;
-      await a.updateAvatar(await photo.readAsBytes());
-      if(mounted)toast(context,a.l('Foto profil berhasil diperbarui.','Profile photo updated.'));
-    } catch (_) {
-      if(mounted)toast(context,a.l('Foto belum berhasil disimpan. Pilih gambar lain atau periksa koneksi.','Could not save photo. Choose another image or check your connection.'));
-    } finally {if(mounted)setState(()=>busy=false);}
-  }
   @override void dispose() { name.dispose(); super.dispose(); }
   @override Widget build(BuildContext context) {
     final a = AppScope.of(context);
     return ContentPage(title:a.l('Edit Profil','Edit Profile'),body:PaddedScroll(children:[
       MCPanel(child:Column(children:[
-        CircleAvatar(radius:48,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),child:a.avatar==null?const Icon(Icons.person_outline_rounded,size:42,color:MC.deepTeal):null),
-        const SizedBox(height:12),
-        OutlinedButton.icon(onPressed:busy?null:pickAvatar,icon:const Icon(Icons.photo_library_outlined),label:Text(a.l('Ubah foto profil','Change profile photo'))),
+        const ProfilePhotoEditor(),
         const SizedBox(height:16),
         TextField(controller:name,decoration:InputDecoration(labelText:a.l('Nama lengkap','Full name'))),
         const SizedBox(height:12),Text(a.email??''),const SizedBox(height:16),
@@ -189,5 +176,38 @@ class PrivacyPage extends StatelessWidget {
       MCPanel(child:Text(a.isCloud?a.l('Riwayat bacaan, favorit, dan catatan suasana hati dibatasi berdasarkan akun. Admin mengelola konten bacaan, bukan catatan pribadi. Hindari memasukkan informasi sensitif atau bukti pembayaran asli.','Reading history, favorites and mood are restricted to the account. Admin manages reading content, not private entries. Avoid submitting sensitive information or real payment receipts.'):a.l('Riwayat bacaan, favorit, dan suasana hati ditampilkan berdasarkan akun. Namun penyimpanan lokal bukan batas keamanan produksi; pengguna perangkat dapat mengakses data browser atau berkas lokal. Jangan masukkan catatan sensitif, bukti pembayaran asli, atau identitas nyata.',
       'Mood, reading history and favorites are scoped to the account. Local storage is not a production security boundary; device users may access browser or local files. Do not enter sensitive notes, real payment evidence or real identities.'))),
     ]));
+  }
+}
+
+
+class ProfilePhotoEditor extends StatefulWidget {
+  const ProfilePhotoEditor({super.key});
+  @override State<ProfilePhotoEditor> createState()=>_ProfilePhotoEditorState();
+}
+class _ProfilePhotoEditorState extends State<ProfilePhotoEditor> {
+  bool busy=false;
+  Future<void> pickAvatar() async {
+    final a=AppScope.of(context);
+    setState(()=>busy=true);
+    try {
+      final photo=await ImagePicker().pickImage(source:ImageSource.gallery,maxWidth:1024,maxHeight:1024,imageQuality:90);
+      if(photo==null||!mounted)return;
+      await a.updateAvatar(await photo.readAsBytes());
+      if(mounted)toast(context,a.l('Foto profil berhasil diperbarui.','Profile photo updated.'));
+    } catch (_) {
+      if(mounted)toast(context,a.l('Foto belum berhasil disimpan. Pilih gambar lain atau periksa koneksi.','Could not save photo. Choose another image or check your connection.'));
+    } finally {if(mounted)setState(()=>busy=false);}
+  }
+
+  @override Widget build(BuildContext context){
+    final a=AppScope.of(context);
+    return Column(children:[
+      Semantics(button:true,label:a.l('Ubah foto profil','Change profile photo'),child:InkWell(onTap:busy?null:pickAvatar,borderRadius:BorderRadius.circular(48),child:Stack(alignment:Alignment.bottomRight,children:[
+        CircleAvatar(radius:48,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),child:a.avatar==null?const Icon(Icons.person_outline_rounded,size:42,color:MC.deepTeal):null),
+        const CircleAvatar(radius:15,backgroundColor:MC.deepTeal,child:Icon(Icons.camera_alt_outlined,color:Colors.white,size:17)),
+      ]))),
+      const SizedBox(height:12),
+      OutlinedButton.icon(onPressed:busy?null:pickAvatar,icon:busy?const SizedBox(width:18,height:18,child:CircularProgressIndicator(strokeWidth:2)):const Icon(Icons.photo_library_outlined),label:Text(busy?a.l('Menyimpan foto…','Saving photo…'):a.l('Ubah foto profil','Change profile photo'))),
+    ]);
   }
 }
