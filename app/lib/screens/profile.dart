@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
 import '../core/ui.dart';
 import '../state.dart';
@@ -14,8 +15,8 @@ class ProfilePage extends StatelessWidget {
       PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
         a.l('Kelola akun dan preferensi Anda.','Manage account and preferences.')),
       MCPanel(child:Row(children:[
-        const CircleAvatar(radius:25,backgroundColor:MC.mint,
-          child:Icon(Icons.person_outline_rounded,color:MC.deepTeal,size:28)),
+        CircleAvatar(radius:25,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),
+          child:a.avatar==null?const Icon(Icons.person_outline_rounded,color:MC.deepTeal,size:28):null),
         const SizedBox(width:14),
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Text(a.fullName ?? (isAdmin ? 'Admin' : a.l('Pengguna MentalCare', 'MentalCare User')),
@@ -24,7 +25,7 @@ class ProfilePage extends StatelessWidget {
         ])),
       ])),
       const SizedBox(height:19),
-      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama akun.','Update account name.'),
+      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama dan foto profil.','Update your name and profile photo.'),
         onTap:()=>openPage<void>(context,const EditProfilePage())),
       FeatureTile(title:a.l('Notifikasi','Notifications'), subtitle:a.l('Pembaruan status layanan.','Service status updates.'),
         onTap:()=>openPage<void>(context,const NotificationsPage())),
@@ -121,17 +122,33 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.didChangeDependencies();
     if (!initialized) { name.text = AppScope.of(context).fullName ?? ''; initialized = true; }
   }
+  Future<void> pickAvatar() async {
+    final a=AppScope.of(context);
+    setState(()=>busy=true);
+    try {
+      final photo=await ImagePicker().pickImage(source:ImageSource.gallery,maxWidth:1024,maxHeight:1024,imageQuality:90);
+      if(photo==null||!mounted)return;
+      await a.updateAvatar(await photo.readAsBytes());
+      if(mounted)toast(context,a.l('Foto profil berhasil diperbarui.','Profile photo updated.'));
+    } catch (_) {
+      if(mounted)toast(context,a.l('Foto belum berhasil disimpan. Pilih gambar lain atau periksa koneksi.','Could not save photo. Choose another image or check your connection.'));
+    } finally {if(mounted)setState(()=>busy=false);}
+  }
   @override void dispose() { name.dispose(); super.dispose(); }
   @override Widget build(BuildContext context) {
     final a = AppScope.of(context);
     return ContentPage(title:a.l('Edit Profil','Edit Profile'),body:PaddedScroll(children:[
       MCPanel(child:Column(children:[
+        CircleAvatar(radius:48,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),child:a.avatar==null?const Icon(Icons.person_outline_rounded,size:42,color:MC.deepTeal):null),
+        const SizedBox(height:12),
+        OutlinedButton.icon(onPressed:busy?null:pickAvatar,icon:const Icon(Icons.photo_library_outlined),label:Text(a.l('Ubah foto profil','Change profile photo'))),
+        const SizedBox(height:16),
         TextField(controller:name,decoration:InputDecoration(labelText:a.l('Nama lengkap','Full name'))),
         const SizedBox(height:12),Text(a.email??''),const SizedBox(height:16),
         FilledButton(onPressed:busy?null:()async{
           if(name.text.trim().length<3||name.text.trim().length>80){toast(context,a.l('Nama lengkap harus terdiri dari 3–80 karakter.','Full name must contain 3–80 characters.'));return;}
           setState(()=>busy=true);
-          try {await a.updateFullName(name.text); if(context.mounted)Navigator.pop(context);}
+          try {await a.updateFullName(name.text); if(context.mounted){toast(context,a.l('Profil berhasil diperbarui.','Profile updated.'));Navigator.pop(context);}}
           catch(e){if(context.mounted)toast(context,a.l('Gagal menyimpan profil.','Could not save profile.'));}
           finally{if(mounted)setState(()=>busy=false);}
         },child:Text(a.l('Simpan','Save'))),
