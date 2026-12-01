@@ -3,6 +3,7 @@ import '../widgets/proof_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/ui.dart';
+import '../core/counseling_schedule.dart';
 import '../data/photo_service.dart';
 import '../data/repository.dart';
 import '../state.dart';
@@ -58,24 +59,14 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
         booked=(result as List).map((v)=>v.toString()).toSet();
       }else{
         final rows=await repo.bookings();
-        booked=rows.where((v)=>v['counselor_id']==widget.counselor['id']&&!['Ditolak','Dibatalkan'].contains(v['status'])).map((v)=>v['schedule'].toString().split(' • ').take(2).join(' • ')).toSet();
+        booked=rows.where((v)=>v['counselor_id']==widget.counselor['id']&&v['status']!='Dibatalkan').map((v)=>v['schedule'].toString().split(' • ').take(2).join(' • ')).toSet();
       }
       if(mounted)setState((){reserved=booked;loadingSlots=false;slotsFailed=false;if(reserved.contains(selected))selected=null;});
     }catch(_){if(mounted)setState((){loadingSlots=false;slotsFailed=true;});}
   }
   List<String> slots(){
-    final now=DateTime.now().toUtc().add(const Duration(hours:7));
     final counselor=widget.counselor;
-    final days=(counselor['available_days'] as List?)?.map((v)=>(v as num).toInt()).toSet()??{1,2,3,4,5,6,7};
-    final start=(counselor['start_hour'] as num?)?.toInt()??8;
-    final end=(counselor['end_hour'] as num?)?.toInt()??21;
-    return [
-      for(int i=0;i<14;i++)
-        if(days.contains(DateTime.utc(now.year,now.month,now.day+i).weekday))
-        for(int hour=start;hour<end;hour++)
-          if(DateTime.utc(now.year,now.month,now.day+i,hour).isAfter(DateTime.utc(now.year,now.month,now.day,now.hour,now.minute)))
-            '${DateTime.utc(now.year,now.month,now.day+i).day.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).month.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).year} • ${hour.toString().padLeft(2,'0')}.00'
-    ].where((slot)=>!reserved.contains(slot)).toList();
+    return counselingSlots(DateTime.now(),days:(counselor['available_days'] as List?)?.map((v)=>(v as num).toInt()).toSet()??{1,2,3,4,5,6,7},startHour:(counselor['start_hour'] as num?)?.toInt()??8,endHour:(counselor['end_hour'] as num?)?.toInt()??21,reserved:reserved);
   }
   @override Widget build(BuildContext context){
     final a=AppScope.of(context),c=widget.counselor;
