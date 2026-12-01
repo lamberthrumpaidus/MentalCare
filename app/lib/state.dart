@@ -263,8 +263,8 @@ class AppState extends ChangeNotifier {
     final currentEmail = email;
     if (currentEmail == null || name.trim().length < 3 || name.trim().length > 80) throw ArgumentError('Nama atau sesi akun tidak valid.');
     if (isCloud || role == 'user') await repo.updateUserName(currentEmail, name);
-    final prefs = SharedPreferencesAsync();
-    await prefs.setString('mc_name_$currentEmail', name.trim());
+    if(!isCloud)await SharedPreferencesAsync().setString('mc_name_$currentEmail',name.trim());
+    if(email!=currentEmail)throw StateError('Sesi akun berubah.');
     fullName = name.trim();
     notifyListeners();
   }
@@ -357,7 +357,7 @@ class AppState extends ChangeNotifier {
     _clearAccount();
   }
 
-  @override void dispose() { _authSubscription?.cancel(); super.dispose(); }
+  @override void dispose() { _avatarGeneration++; _authSubscription?.cancel(); super.dispose(); }
 
   void changed() => notifyListeners();
 }
