@@ -6,6 +6,8 @@ import 'breathing.dart';
 import 'booking.dart';
 import 'seminars.dart';
 import 'journal.dart';
+import 'research.dart';
+import '../widgets/install_button.dart';
 
 class UserShell extends StatefulWidget {
   const UserShell({super.key});
@@ -59,6 +61,8 @@ class UserHome extends StatelessWidget {
       FeatureTile(title:a.l('Ruang Aman','Safe Space'),
         subtitle:a.l('Cerita dan saling mendukung secara positif.','Share stories and support one another.'),
         onTap:()=>openTab(3)),
+      FeatureTile(title:a.l('Perpustakaan jurnal ilmiah','Scientific research library'),subtitle:a.l('Baca penelitian Open Access tentang kesehatan mental mahasiswa.','Read open-access research on student mental health.'),onTap:()=>openPage<void>(context,const ResearchLibrary())),
+      const InstallMentalCareButton(),
       FilledButton(onPressed:()=>openTab(2),
         child:Text(a.l('Lihat semua layanan','Explore all services'))),
       const SizedBox(height:13),
