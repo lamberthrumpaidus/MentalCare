@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/ui.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/profile_avatar.dart';
 import 'booking.dart';
 import 'journal.dart';
 import 'seminars.dart';
@@ -13,16 +14,7 @@ class ProfilePage extends StatelessWidget {
     return ContentPage(title:a.l('Profil Akun','Account Profile'),body:PaddedScroll(children:[
       PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
         a.l('Kelola akun dan preferensimu.','Manage account and preferences.')),
-      MCPanel(child:Row(children:[
-        const CircleAvatar(radius:25,backgroundColor:MC.mint,
-          child:Icon(Icons.person_outline_rounded,color:MC.deepTeal,size:28)),
-        const SizedBox(width:14),
-        Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Text(a.fullName ?? (isAdmin ? 'Admin' : a.l('Pengguna MentalCare', 'MentalCare User')),
-            style:Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height:5),Text(a.email??'',style:const TextStyle(color:MC.muted)),
-        ])),
-      ])),
+      const MCPanel(child:ProfileAvatarPanel()),
       const SizedBox(height:19),
       FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama akun.','Update account name.'),
         onTap:()=>openPage<void>(context,const EditProfilePage())),
