@@ -46,7 +46,8 @@ def candidates(topic):
         if r.get("hasFullTextXML")=="N": continue
         if r.get("isRetracted")=="Y": continue
         if any("retract" in str(x).lower() for x in (r.get("pubTypeList",{}),r.get("commentCorrectionList",{}))): continue
-        if not r.get("title") or not r.get("journalTitle"): continue
+        r["journalTitle"]=r.get("journalTitle") or r.get("journalInfo",{}).get("journal",{}).get("title","")
+        if not r.get("title") or not r["journalTitle"]: continue
         yield r
 
 def clean(el):
@@ -93,7 +94,18 @@ def translator():
         pkg.update_package_index()
         model=next(p for p in pkg.get_available_packages() if p.from_code=="en" and p.to_code=="id")
         pkg.install_from_path(model.download())
-    return lambda text: tr.translate(text,"en","id")
+    def translate(text):
+        # Bound input size to reduce neural model truncation. Keep sentence boundaries where possible.
+        chunks=[]; current=""
+        for word in text.split():
+            if current and len(current)+len(word)+1>650:
+                chunks.append(current);current=""
+            current=(current+" "+word).strip()
+        if current: chunks.append(current)
+        output=[tr.translate(chunk,"en","id").strip() for chunk in chunks]
+        if any(not item for item in output): raise ValueError("empty translation segment")
+        return " ".join(output)
+    return translate
 
 def atomic(path,obj):
     temp=path.with_suffix(".tmp")
@@ -124,6 +136,8 @@ def main():
                 except Exception as exc: print(f"Search unavailable {topic[0]}: {exc}");break
                 pmcid=r["pmcid"]
                 if pmcid in seen: continue
+                license_hint=re.sub(r"[^a-z]","",str(r.get("license","")).lower())
+                if license_hint and license_hint not in ("ccby","ccbylicense"): continue
                 seen.add(pmcid)
                 try:
                     data=get(API+pmcid+"/fullTextXML")
