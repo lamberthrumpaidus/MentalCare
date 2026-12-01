@@ -8,17 +8,31 @@ import 'package:mentalcare/screens/user_shell.dart';
 import 'package:mentalcare/state.dart';
 
 void main(){
-  testWidgets('profile exposes enabled photo editor and home has no duplicate journal button',(tester) async {
+  testWidgets('profile is preview-only, edit has one photo action, and home has no duplicate journal button',(tester) async {
     tester.view.devicePixelRatio=1;
     tester.view.physicalSize=const Size(900,1600);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final state=AppState(LocalRepository.instance)..email='test@example.com'..fullName='Test User'..role='user';
     await tester.pumpWidget(AppScope(state:state,child:const MaterialApp(home:ProfilePage())));
+    expect(find.byType(ProfilePhotoEditor),findsNothing);
+    expect(find.text('Ubah foto profil'),findsNothing);
+    expect(find.byKey(const ValueKey('profile-photo-preview')),findsOneWidget);
+    await tester.tap(find.text('Edit Profil'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfilePhotoEditor),findsOneWidget);
+    expect(find.text('Ubah foto profil'),findsOneWidget);
     final photoButton=find.ancestor(of:find.text('Ubah foto profil'),matching:find.byWidgetPredicate((w)=>w is OutlinedButton));
     expect(photoButton,findsOneWidget);
     expect(tester.widget<OutlinedButton>(photoButton).onPressed,isNotNull);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-photo-preview')),findsOneWidget);
+    expect(find.byType(ProfilePhotoEditor),findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
     await tester.pumpWidget(AppScope(state:state,child:MaterialApp(home:Scaffold(body:UserHome(openTab:(_){})))));
+    await tester.pumpAndSettle();
     expect(find.text('Perpustakaan jurnal ilmiah'),findsOneWidget);
     expect(find.text('Jurnal kesehatan mental'),findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
