@@ -15,11 +15,12 @@ void main(){
     addTearDown(tester.view.resetDevicePixelRatio);
     final state=AppState(LocalRepository.instance)..email='test@example.com'..fullName='Test User'..role='user';
     await tester.pumpWidget(AppScope(state:state,child:const MaterialApp(home:ProfilePage())));
-    expect(find.widgetWithText(OutlinedButton,'Ubah foto profil'),findsOneWidget);
-    expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton,'Ubah foto profil')).onPressed,isNotNull);
+    final photoButton=find.ancestor(of:find.text('Ubah foto profil'),matching:find.byWidgetPredicate((w)=>w is OutlinedButton));
+    expect(photoButton,findsOneWidget);
+    expect(tester.widget<OutlinedButton>(photoButton).onPressed,isNotNull);
     await tester.pumpWidget(AppScope(state:state,child:MaterialApp(home:Scaffold(body:UserHome(openTab:(_){})))));
     expect(find.text('Perpustakaan jurnal ilmiah'),findsOneWidget);
-    expect(find.widgetWithText(TextButton,'Jurnal kesehatan mental'),findsNothing);
+    expect(find.text('Jurnal kesehatan mental'),findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
   });
