@@ -45,7 +45,8 @@ class AppState extends ChangeNotifier {
   Future<void> initialize() async {
     await repo.init();
     final prefs = SharedPreferencesAsync();
-    language = await prefs.getString('mc_language') ?? 'id';
+    final savedLanguage = await prefs.getString('mc_language');
+    language = savedLanguage == 'en' ? 'en' : 'id';
     final cloud=repo;
     if(cloud is CloudRepository) {
       _authSubscription=cloud.client.auth.onAuthStateChange.listen((event) {
@@ -205,7 +206,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> updateFullName(String name) async {
     final currentEmail = email;
-    if (currentEmail == null || name.trim().isEmpty) return;
+    if (currentEmail == null || name.trim().length < 3 || name.trim().length > 80) return;
     if (isCloud || role == 'user') await repo.updateUserName(currentEmail, name);
     final prefs = SharedPreferencesAsync();
     await prefs.setString('mc_name_$currentEmail', name.trim());
@@ -215,7 +216,7 @@ class AppState extends ChangeNotifier {
 
   Future<String?> resendVerification(String enteredEmail) async {
     final cloud = repo;
-    if (cloud is! CloudRepository) return null;
+    if (cloud is! CloudRepository) return l('Fitur ini memerlukan koneksi ke layanan akun.','This feature requires a connection to the account service.');
     final normalized = EmailValidation.normalize(enteredEmail);
     if (!EmailValidation.allowedRegistration(normalized)) {
       return l('Masukkan alamat email pengguna yang valid.',
@@ -244,7 +245,7 @@ class AppState extends ChangeNotifier {
 
   Future<String?> requestPasswordReset(String enteredEmail) async {
     final cloud = repo;
-    if (cloud is! CloudRepository) return null;
+    if (cloud is! CloudRepository) return l('Fitur ini memerlukan koneksi ke layanan akun.','This feature requires a connection to the account service.');
     final normalized = EmailValidation.normalize(enteredEmail);
     if (!EmailValidation.allowedRegistration(normalized)) {
       return l('Masukkan alamat email pengguna yang valid.',
@@ -273,7 +274,7 @@ class AppState extends ChangeNotifier {
 
   Future<String?> completePasswordReset(String newPassword) async {
     final cloud = repo;
-    if (cloud is! CloudRepository) return null;
+    if (cloud is! CloudRepository) return l('Fitur ini memerlukan koneksi ke layanan akun.','This feature requires a connection to the account service.');
     if (!pendingPasswordReset || cloud.client.auth.currentSession==null) return l('Sesi pemulihan tidak valid. Minta tautan baru.','Invalid recovery session. Request a new link.');
     if (newPassword.length < 8 || newPassword.length > 128) {
       return l('Gunakan 8–128 karakter.', 'Use 8–128 characters.');
