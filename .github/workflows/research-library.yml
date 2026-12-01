@@ -1,0 +1,49 @@
+name: Prepare MentalCare research library
+on:
+  workflow_dispatch:
+  push:
+    branches: [upgrade-profesional-2026-12-01]
+    paths:
+      - '.github/workflows/research-library.yml'
+      - 'app/scripts/build_research_library.py'
+permissions:
+  contents: write
+concurrency:
+  group: mentalcare-research-library-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/upgrade-profesional-2026-12-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install argostranslate
+      - name: Collect and translate licensed research
+        run: python app/scripts/build_research_library.py --target 120
+      - name: Verify the generated corpus
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('app/assets/research')
+          rows=json.loads((root/'catalog.json').read_text())
+          assert len({r['id'] for r in rows}) >= 120
+          for row in rows:
+              assert row['titleId'].strip()
+              assert (root/(row['id']+'.xml')).stat().st_size>0
+              translation=json.loads((root/(row['id']+'.id.json')).read_text())
+              assert translation['blocks'] and all(b['text'].strip() for b in translation['blocks'])
+          PY
+      - name: Save verified corpus to the development branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/assets/research
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build licensed bilingual research library"
+          git pull --rebase origin upgrade-profesional-2026-12-01
+          git push origin HEAD:upgrade-profesional-2026-12-01
