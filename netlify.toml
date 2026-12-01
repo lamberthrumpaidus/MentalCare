@@ -21,5 +21,4 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "no-referrer"
     Strict-Transport-Security = "max-age=31536000"
-    Permissions-Policy = "geolocation=(), microphone=(), camera=(self), payment=()"
-    X-Robots-Tag = "noindex, nofollow"
+    Permissions-Policy = "geolocation=(), camera=(self), microphone=(self), payment=(self)"
