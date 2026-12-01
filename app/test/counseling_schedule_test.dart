@@ -25,7 +25,14 @@ void main(){
     final photoButton=find.ancestor(of:find.text('Ubah foto profil'),matching:find.byWidgetPredicate((w)=>w is OutlinedButton));
     expect(photoButton,findsOneWidget);
     expect(tester.widget<OutlinedButton>(photoButton).onPressed,isNotNull);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('profile-photo-preview')),findsOneWidget);
+    expect(find.byType(ProfilePhotoEditor),findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
     await tester.pumpWidget(AppScope(state:state,child:MaterialApp(home:Scaffold(body:UserHome(openTab:(_){})))));
+    await tester.pumpAndSettle();
     expect(find.text('Perpustakaan jurnal ilmiah'),findsOneWidget);
     expect(find.text('Jurnal kesehatan mental'),findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
