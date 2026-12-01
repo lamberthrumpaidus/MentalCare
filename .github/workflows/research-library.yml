@@ -79,6 +79,28 @@ jobs:
           (output/'catalog.json').write_text(json.dumps(list(records.values()),ensure_ascii=False),encoding='utf-8')
           PY
           python app/scripts/build_research_library.py --target 120 --verify-only
+      - name: Verify Flutter production build and reader tests
+        working-directory: app
+        run: bash build-netlify.sh
+      - name: Verify production assets for every article
+        working-directory: app
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build/web/assets/assets/research')
+          rows=json.loads((root/'catalog.json').read_text(encoding='utf-8'))
+          assert len(rows)==120
+          for row in rows:
+              for suffix in ('.xml','.id.json'):
+                  original=Path('assets/research')/(row['id']+suffix)
+                  bundled=root/(row['id']+suffix)
+                  assert bundled.read_bytes()==original.read_bytes()
+          manifest=json.loads(Path('build/web/manifest.json').read_text())
+          assert manifest['display']=='standalone'
+          for icon in manifest['icons']:
+              assert (Path('build/web')/icon['src']).stat().st_size>0
+          PY
       - name: Save only verified corpus
         run: |
           git config user.name 'github-actions[bot]'
