@@ -44,7 +44,7 @@ class RoleSelectPage extends StatelessWidget {
         label: Text(a.l('Buat akun Pengguna', 'Create User account')),
       )),
       const InstallMentalCareButton(),
-      Center(child: Text(a.l('Prototipe akademik. Gunakan data fiktif, bukan informasi pribadi atau transaksi nyata.', 'Academic prototype. Use fictional data, not private information or real transactions.'),textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall)),
+      Center(child: Text(a.l('MentalCare merupakan aplikasi akademik. Konselor, sesi, kegiatan, dan transaksi merupakan data demonstrasi, bukan layanan klinis atau pemesanan nyata. Gunakan data non-sensitif.', 'MentalCare is an academic application. Counselors, sessions, events, and transactions are demonstration data, not clinical services or real bookings. Use non-sensitive data.'),textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall)),
       Center(child: TextButton.icon(
         onPressed: () => a.changeLanguage(a.isEnglish?'id':'en'),
         icon: const Icon(Icons.language_rounded),
