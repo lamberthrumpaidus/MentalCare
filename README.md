@@ -39,3 +39,7 @@ MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengemba
 **Lamberth Paulinus Rumpaidus** — Create by LamberthRumpaidus
 
 Profil GitHub utama: [lamberthrumpaidus](https://github.com/lamberthrumpaidus)
+
+## Foto profil privat
+
+Foto akun cloud terverifikasi disimpan di Supabase Storage bucket `mentalcare-avatars`, dengan satu objek `<auth.uid()>/avatar.png` per akun. Aplikasi memotong foto secara interaktif, mengubah ukuran menjadi 512 × 512 piksel PNG tanpa metadata foto asli, dan mengunggah melalui sesi pengguna. Batas bucket 2 MiB, tanpa URL publik. Foto dapat diganti/dihapus; avatar bawaan tersedia jika belum ada foto. Aturan SQL ada di `supabase/avatar_storage.sql` (sudah diterapkan pada proyek MentalCare; jangan jalankan ulang tanpa pemeriksaan). Mode lokal tidak menerima unggahan foto. Pengujian build dan dua akun nyata diperlukan sebelum rilis.
