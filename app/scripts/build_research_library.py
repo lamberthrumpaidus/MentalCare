@@ -39,8 +39,20 @@ def get(url, limit=12_000_000):
             time.sleep(2**attempt)
 
 def candidates(topic):
-    url=API+"search?"+urllib.parse.urlencode({"query":f"({BASE}) AND ({topic[2]})","format":"json","resultType":"core","pageSize":150})
-    rows=json.loads(get(url))["resultList"]["result"]
+    cursor="*"
+    visited=set()
+    for _ in range(5):
+        if cursor in visited: break
+        visited.add(cursor)
+        url=API+"search?"+urllib.parse.urlencode({"query":f"({BASE}) AND ({topic[2]})","format":"json","resultType":"core","pageSize":150,"cursorMark":cursor})
+        response=json.loads(get(url))
+        rows=response["resultList"]["result"]
+        if not rows: break
+        yield from filter_candidates(rows)
+        cursor=response.get("nextCursorMark")
+        if not cursor: break
+
+def filter_candidates(rows):
     for r in rows:
         pmcid=r.get("pmcid","")
         if not re.fullmatch(r"PMC[0-9]+",pmcid) or r.get("isOpenAccess")!="Y": continue
@@ -63,6 +75,7 @@ def document(data):
         if any(word in str(rel.attrib).lower() for word in ("retract","expression-of-concern")): raise ValueError("retracted or concern")
     links=[v.strip() for node in meta.findall(".//license") for e in node.iter() for k,v in e.attrib.items() if k.split("}")[-1]=="href" and LICENSE.fullmatch(v.strip())]
     if not links: raise ValueError("no confirmed CC BY license")
+    # Keep the article-level copyright and attribution in the source XML.
     title=clean(meta.find("./title-group/article-title"))
     if not title: raise ValueError("title absent")
     blocks=[]
@@ -138,8 +151,14 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--target",type=int,default=120)
     parser.add_argument("--verify-only",action="store_true")
+    parser.add_argument("--shard-index",type=int,default=0)
+    parser.add_argument("--shard-count",type=int,default=1)
+    parser.add_argument("--output",type=Path,default=None)
     args=parser.parse_args()
-    if not 101<=args.target<=250: parser.error("target must be 101–250")
+    global ROOT
+    if not 1<=args.target<=250: parser.error("invalid target")
+    if not 1<=args.shard_count<=16 or not 0<=args.shard_index<args.shard_count: parser.error("invalid shard")
+    if args.output is not None: ROOT=args.output.resolve()
     ROOT.mkdir(parents=True,exist_ok=True)
     if args.verify_only:
         verify_catalog(args.target)
@@ -149,7 +168,7 @@ def main():
     if catalog.exists():
         for r in json.loads(catalog.read_text(encoding="utf-8")):
             try:
-                if r["id"] not in seen and verify_record(r):
+                if r["id"] not in seen and int(r["id"][3:])%args.shard_count==args.shard_index and verify_record(r):
                     rows.append(r);seen.add(r["id"])
             except Exception as exc:
                 print(f"Rebuilding incomplete record: {exc}")
@@ -164,9 +183,7 @@ def main():
                 except StopIteration: break
                 except Exception as exc: print(f"Search unavailable {topic[0]}: {exc}");break
                 pmcid=r["pmcid"]
-                if pmcid in seen: continue
-                license_hint=re.sub(r"[^a-z]","",str(r.get("license","")).lower())
-                if license_hint and license_hint not in ("ccby","ccbylicense"): continue
+                if pmcid in seen or int(pmcid[3:])%args.shard_count!=args.shard_index: continue
                 seen.add(pmcid)
                 try:
                     data=get(API+pmcid+"/fullTextXML")
