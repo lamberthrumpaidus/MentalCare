@@ -3,6 +3,7 @@ import 'database_platform_native.dart'
 import 'package:sqflite/sqflite.dart';
 import 'password_hasher.dart';
 import '../core/email_validation.dart';
+import '../core/counseling_schedule.dart';
 import 'dart:convert';
 import 'dart:math';
 import 'package:image_picker/image_picker.dart';
@@ -181,8 +182,8 @@ class LocalRepository {
     await db.delete('journals', where:'id = ? AND email = ?', whereArgs:[id, email]);
   }
 
-  Future<List<Map<String, Object?>>> counselors() => db.query('counselors', orderBy:'id');
-  Future<void> saveCounselor(String name, String specialty, String bio, int price, {int? id}) async {
+  Future<List<Map<String, Object?>>> counselors({bool includeInactive=false}) => db.query('counselors', orderBy:'id');
+  Future<void> saveCounselor(String name,String specialty,String bio,int price,{int? id,bool active=true,List<int> availableDays=const [1,2,3,4,5,6,7],int startHour=8,int endHour=21,bool onlineEnabled=true,bool inPersonEnabled=true}) async {
     final values = {'name':name, 'specialty':specialty, 'bio':bio, 'price':price};
     if (id == null) { await db.insert('counselors',values); }
     else { await db.update('counselors',values, where:'id = ?', whereArgs:[id]); }
@@ -218,12 +219,19 @@ class LocalRepository {
     where: email == null ? null : 'email = ?',
     whereArgs: email == null ? null : [email], orderBy:'id DESC');
   Future<int> createBooking(String email, Map<String, Object?> counselor, String schedule, {String method = 'Transfer Bank'}) async {
-    return db.insert('bookings', {
+    return db.transaction((tx) async {
+      final slot=schedule.split(' • ').take(2).join(' • ');
+      if(!counselingSlots(DateTime.now()).contains(slot))throw ArgumentError('Jadwal tidak tersedia.');
+      if(!['Transfer Bank','QRIS'].contains(method))throw ArgumentError('Metode pembayaran tidak valid.');
+      final existing=await tx.query('bookings',where:"counselor_id = ? AND substr(schedule,1,18) = ? AND status != ?",whereArgs:[counselor['id'],slot,'Dibatalkan'],limit:1);
+      if(existing.isNotEmpty)throw StateError('Jadwal sudah terisi.');
+      return tx.insert('bookings', {
       'email':email,
       'counselor_id':counselor['id'], 'counselor_name':counselor['name'],
       'schedule':schedule, 'amount':counselor['price'], 'payment_method':method,
       'status':'Belum dibayar', 'proof_path':null,
       'created_at':DateTime.now().toIso8601String(),
+      });
     });
   }
   Future<Map<String, Object?>?> booking(int id, {String? email}) async {

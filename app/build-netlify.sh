@@ -36,7 +36,7 @@ python3 scripts/build_research_library.py --target 120 --verify-only
 flutter pub get
 dart run sqflite_common_ffi_web:setup
 flutter analyze --no-fatal-infos --no-fatal-warnings lib
-flutter test test/research_test.dart
+flutter test test/research_test.dart test/counseling_schedule_test.dart
 flutter build web --release --base-href="${MC_BASE_HREF:-/mentalcare/}" \
   --dart-define=MENTALCARE_CLOUD="${MENTALCARE_CLOUD:-true}" \
   --dart-define=MC_CONFIRM_REDIRECT="${MC_CONFIRM_REDIRECT:-https://lamberthrumpaidus.tech/mentalcare/}"

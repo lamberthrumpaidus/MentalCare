@@ -37,8 +37,8 @@ class _SeminarDetailPageState extends State<SeminarDetailPage> {
     return ContentPage(title:a.l('Detail Seminar','Seminar Details'),body:PaddedScroll(children:[
       PageIntro(txt(s,'title'),txt(s,'summary')),
       MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        TagPill(a.l('Seminar demonstrasi','Demo seminar')),const SizedBox(height:16),
-        Text(a.l('Pendaftaran simulasi, bukan kegiatan atau pembayaran nyata.','Demo registration, not a real event or payment.'),style:Theme.of(context).textTheme.bodySmall),const SizedBox(height:12),
+        TagPill(a.l('Informasi kegiatan','Event information')),const SizedBox(height:16),
+        Text(a.l('Pendaftaran ini tidak memerlukan pembayaran nyata. Kegiatan tidak diselenggarakan secara langsung.','No real payment is required. This event is not held live.'),style:Theme.of(context).textTheme.bodySmall),const SizedBox(height:12),
         Text('${a.l('Jadwal','Schedule')}: ${txt(s,'schedule')}'),
         const SizedBox(height:10),
         Text('${a.l('Biaya','Fee')}: ${rupiah(number(s,'price'))}',
@@ -53,7 +53,7 @@ class _SeminarDetailPageState extends State<SeminarDetailPage> {
           try{
             final inserted=await a.repo.registerSeminar(a.email!,s);
             if(context.mounted){toast(context,inserted?a.l('Pendaftaran seminar tersimpan.', 'Seminar registration saved.'):
-              a.l('Kamu sudah mendaftar seminar ini.','You already registered for this seminar.'));
+              a.l('Anda telah terdaftar pada seminar ini.','You already registered for this seminar.'));
               await openPage<void>(context,const MySeminarsPage());
               if(context.mounted)Navigator.pop(context);}
           }catch(e){if(context.mounted)toast(context,'Gagal mendaftar: $e');}
@@ -85,7 +85,7 @@ class _MySeminarsPageState extends State<MySeminarsPage> {
               const SizedBox(height:9),Text('Email: ${txt(r,'email')}'),
               Text(shortDate(txt(r,'created_at')),style:Theme.of(context).textTheme.bodySmall),
               const SizedBox(height:8),Text('MC-S-${number(r,'id').toString().padLeft(5,'0')}',style:Theme.of(context).textTheme.titleMedium),
-              Text(a.l('Tiket demonstrasi, bukan tiket acara nyata.','Demo ticket, not a real event ticket.'),style:Theme.of(context).textTheme.bodySmall),
+              Text(a.l('Tiket ini tidak berlaku untuk kegiatan di luar aplikasi.','This ticket is not valid for events outside the application.'),style:Theme.of(context).textTheme.bodySmall),
             ]))),
         ])),
     );

@@ -1,0 +1,33 @@
+name: Flutter verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/flutter-verification.yml'
+permissions:
+  contents: read
+concurrency:
+  group: flutter-verification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Flutter SDK
+        run: |
+          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Resolve dependencies
+        run: |
+          flutter config --no-analytics
+          flutter pub get
+      - name: Analyze source
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib
+      - name: Regression tests
+        run: flutter test test/research_test.dart test/counseling_schedule_test.dart

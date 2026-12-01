@@ -47,9 +47,9 @@ class UserHome extends StatelessWidget {
       PageIntro(a.l('Beranda','Home'),
         a.l('Selamat datang, '+(a.fullName??'')+'. Luangkan waktu untuk menjaga kesehatan mental Anda.', 'Welcome, '+(a.fullName??'')+'. Take care of yourself today.'),
         tag:a.l('Pengguna','User')),
-      FeatureTile(title:a.l('Cek perasaan hari ini','Check your mood'),
+      FeatureTile(title:a.l('Pemantauan suasana hati','Check your mood'),
         subtitle:a.l('Catat perasaan Anda dalam satu menit.','Record how you feel in one minute.'),
-        tag:a.l('Mulai di sini','Start here'),
+        tag:a.l('Pemantauan harian','Start here'),
         onTap:()=>openPage<void>(context,const MoodPage())),
       FeatureTile(title:a.l('Konseling pribadi','Personal counseling'),
         subtitle:a.l('Temukan konselor dan atur jadwal sesi.','Find a counselor and book a session.'),
@@ -58,7 +58,7 @@ class UserHome extends StatelessWidget {
         subtitle:a.l('Ikuti kelas dan diskusi dengan narasumber.','Join a seminar or discussion.'),
         onTap:()=>openPage<void>(context,const SeminarsPage())),
       FeatureTile(title:a.l('Ruang Aman','Safe Space'),
-        subtitle:a.l('Cerita dan saling mendukung secara positif.','Share stories and support one another.'),
+        subtitle:a.l('Berbagi pengalaman dan memberikan dukungan secara positif.','Share stories and support one another.'),
         onTap:()=>openTab(3)),
       FeatureTile(title:a.l('Perpustakaan jurnal ilmiah','Scientific research library'),subtitle:a.l('Baca penelitian Open Access tentang kesehatan mental mahasiswa.','Read open-access research on student mental health.'),onTap:()=>openPage<void>(context,const ResearchLibrary())),
       FilledButton(onPressed:()=>openTab(2),
@@ -115,7 +115,7 @@ class _MoodPageState extends State<MoodPage> {
       ('Lelah','Tired',Icons.bedtime_outlined),
     ];
     return ContentPage(title:a.l('Perasaan Hari Ini','Today’s Mood'),body:PaddedScroll(children:[
-      PageIntro(a.l('Apa kabarmu hari ini?','How are you feeling today?'),
+      PageIntro(a.l('Bagaimana kondisi emosional Anda hari ini?','How are you feeling today?'),
         a.l('Tidak ada jawaban yang salah. Pilih yang paling sesuai.',
           'There is no wrong answer. Choose what fits best.')),
       MCPanel(child:Column(children:[
@@ -129,7 +129,7 @@ class _MoodPageState extends State<MoodPage> {
           try{
             final id=editing;
             if(id==null){await a.repo.saveMood(email,mood!);}else{await a.repo.updateMood(email,id,mood!);}
-            if(context.mounted){toast(context,a.l('Perasaanmu tersimpan.','Mood saved.'));setState((){mood=null;editing=null;});}
+            if(context.mounted){toast(context,a.l('Catatan suasana hati berhasil disimpan.','Mood saved.'));setState((){mood=null;editing=null;});}
           }catch(_){if(context.mounted)toast(context,a.l('Gagal menyimpan perasaan. Coba kembali.','Could not save mood. Try again.'));}
           finally{if(mounted)setState(()=>saving=false);}
         },child:Text(editing==null?a.l('Simpan perasaan','Save mood'):a.l('Simpan perubahan','Save changes'))),
