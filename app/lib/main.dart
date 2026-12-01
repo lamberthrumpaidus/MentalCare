@@ -18,7 +18,6 @@ Future<void> main() async {
   final callback=readEmailCallback();
   // sqflite's built-in MethodChannel implementation is for Android/iOS.
   // Use its desktop FFI database factory on Windows and Linux.
-  if (!CloudConfig.enabled) await initializeDatabasePlatform();
   if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -29,6 +28,7 @@ Future<void> main() async {
     ));
   }
   try {
+    if (!CloudConfig.enabled) await initializeDatabasePlatform();
     if (CloudConfig.enabled) {
       await Supabase.initialize(url: CloudConfig.url, publishableKey: CloudConfig.publishableKey);
     }
