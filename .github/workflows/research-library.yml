@@ -1,37 +1,89 @@
 name: Prepare MentalCare research library
 on:
   workflow_dispatch:
-  push:
-    branches: [upgrade-profesional-2026-12-01]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
     paths:
       - '.github/workflows/research-library.yml'
       - 'app/scripts/build_research_library.py'
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: mentalcare-research-library-${{ github.ref }}
-  cancel-in-progress: false
+  group: mentalcare-research-library
+  cancel-in-progress: true
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/upgrade-profesional-2026-12-01'
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'upgrade-profesional-2026-12-01')
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install argostranslate
-      - name: Collect and translate licensed research
-        run: python app/scripts/build_research_library.py --target 120
-      - name: Verify the generated corpus
-        run: python app/scripts/build_research_library.py --target 120 --verify-only
-      - name: Save verified corpus to the development branch
+      - run: python -m pip install argostranslate==1.11.1
+      - name: Collect and translate a distinct group of papers
+        run: python app/scripts/build_research_library.py --target 15 --shard-count 8 --shard-index ${{ matrix.shard }} --output research-shard
+      - run: python app/scripts/build_research_library.py --target 15 --verify-only --output research-shard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-shard-${{ matrix.shard }}
+          path: research-shard/
+          if-no-files-found: error
+          retention-days: 7
+  publish-corpus:
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'upgrade-profesional-2026-12-01')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upgrade-profesional-2026-12-01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: research-shard-*
+          path: research-parts
+      - name: Assemble without duplicates
+        run: |
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          output=Path('app/assets/research')
+          output.mkdir(parents=True,exist_ok=True)
+          records={}
+          parts=Path('research-parts')
+          for i in range(8):
+              folder=parts/f'research-shard-{i}'
+              items=json.loads((folder/'catalog.json').read_text())
+              assert len(items)==15
+              for row in items:
+                  key=row['id']
+                  assert key not in records and int(key[3:])%8==i
+                  for suffix in ('.xml','.id.json'):
+                      shutil.copyfile(folder/(key+suffix),output/(key+suffix))
+                  records[key]=row
+          assert len(records)==120
+          (output/'catalog.json').write_text(json.dumps(list(records.values()),ensure_ascii=False),encoding='utf-8')
+          PY
+          python app/scripts/build_research_library.py --target 120 --verify-only
+      - name: Save only verified corpus
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add app/assets/research
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Build licensed bilingual research library"
-          git pull --rebase origin upgrade-profesional-2026-12-01
+          git commit -m "Build verified bilingual research collection"
           git push origin HEAD:upgrade-profesional-2026-12-01
