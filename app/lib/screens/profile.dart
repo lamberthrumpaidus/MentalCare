@@ -12,7 +12,7 @@ class ProfilePage extends StatelessWidget {
     final a=AppScope.of(context),isAdmin=a.isAdmin;
     return ContentPage(title:a.l('Profil Akun','Account Profile'),body:PaddedScroll(children:[
       PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
-        a.l('Kelola akun dan preferensimu.','Manage account and preferences.')),
+        a.l('Kelola akun dan preferensi Anda.','Manage account and preferences.')),
       MCPanel(child:Row(children:[
         const CircleAvatar(radius:25,backgroundColor:MC.mint,
           child:Icon(Icons.person_outline_rounded,color:MC.deepTeal,size:28)),
@@ -53,7 +53,7 @@ class ProfilePage extends StatelessWidget {
         onPressed:()async{try{await a.signOut();if(context.mounted)Navigator.of(context).pop();}catch(_){if(context.mounted)toast(context,a.l('Gagal keluar. Coba kembali.','Could not sign out. Try again.'));}},
         label:Text(a.l('Keluar akun','Log out'))),
       const SizedBox(height:12),
-      Text(a.isCloud?a.l('Data akun tersinkronisasi melalui server. Gunakan data fiktif untuk demonstrasi akademik.','Account data is synchronized through the server. Use fictional data for this academic demonstration.'):a.l('Data aplikasi tersimpan di perangkat ini. Untuk penggunaan nyata, diperlukan autentikasi dan penyimpanan aman.',
+      Text(a.isCloud?a.l('Data akun disinkronkan melalui server.','Account data is synchronized through the server.'):a.l('Data aplikasi tersimpan di perangkat ini. Untuk penggunaan nyata, diperlukan autentikasi dan penyimpanan aman.',
         'App data is stored on this device. Real deployments require secure authentication and data protection.'),
         style:Theme.of(context).textTheme.bodySmall,textAlign:TextAlign.center),
     ]));
@@ -66,7 +66,7 @@ class LanguagePage extends StatelessWidget {
     final a=AppScope.of(context);
     return ContentPage(title:a.l('Bahasa Aplikasi','App Language'),body:PaddedScroll(children:[
       PageIntro(a.l('Pilih Bahasa','Choose Language'),
-        a.l('Gunakan bahasa yang paling nyaman untukmu.','Choose the language you prefer.')),
+        a.l('Pilih bahasa sesuai preferensi Anda.','Choose the language you prefer.')),
       MCPanel(child:Column(children:[
         const CircleAvatar(radius:35,backgroundColor:MC.mint,
           child:Icon(Icons.language_rounded,size:37,color:MC.deepTeal)),
@@ -129,7 +129,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         TextField(controller:name,decoration:InputDecoration(labelText:a.l('Nama lengkap','Full name'))),
         const SizedBox(height:12),Text(a.email??''),const SizedBox(height:16),
         FilledButton(onPressed:busy?null:()async{
-          if(name.text.trim().isEmpty){toast(context,a.l('Nama wajib diisi.','Name is required.'));return;}
+          if(name.text.trim().length<3||name.text.trim().length>80){toast(context,a.l('Nama lengkap harus terdiri dari 3–80 karakter.','Full name must contain 3–80 characters.'));return;}
           setState(()=>busy=true);
           try {await a.updateFullName(name.text); if(context.mounted)Navigator.pop(context);}
           catch(e){if(context.mounted)toast(context,a.l('Gagal menyimpan profil.','Could not save profile.'));}

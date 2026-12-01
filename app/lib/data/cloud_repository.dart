@@ -90,7 +90,7 @@ class CloudRepository extends LocalRepository {
   @override
   Future<void> updateUserName(String email,String name) async {
     _own(email);
-    await client.from('profiles').update({'full_name':name.trim()}).eq('id',_uid);
+    await client.from('profiles').update({'full_name':name.trim()}).eq('id',_uid).select('id').single();
   }
   @override
   Future<List<Map<String,Object?>>> moods(String email) async {

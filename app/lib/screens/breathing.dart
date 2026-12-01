@@ -19,7 +19,6 @@ class _BreathingTabState extends State<BreathingTab>
   static const _phaseSeconds = 4;
   static const _totalSeconds = 16;
   bool _visible = true;
-  int _startGeneration = 0;
 
   @override
   void initState() {
@@ -30,18 +29,6 @@ class _BreathingTabState extends State<BreathingTab>
       duration: const Duration(seconds: _totalSeconds),
       animationBehavior: AnimationBehavior.preserve,
     );
-    if (widget.active) _startAfterLayout();
-  }
-
-  void _startAfterLayout() {
-    final generation = ++_startGeneration;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || generation != _startGeneration || !widget.active || !_visible) return;
-      final lifecycle = WidgetsBinding.instance.lifecycleState;
-      if (lifecycle != null && lifecycle != AppLifecycleState.resumed) return;
-      _clock.forward(from: 0);
-      setState(() {});
-    });
   }
 
   @override
@@ -56,9 +43,7 @@ class _BreathingTabState extends State<BreathingTab>
   void didUpdateWidget(covariant BreathingTab oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.active == oldWidget.active) return;
-    _startGeneration++;
     _clock.reset();
-    if (widget.active) _startAfterLayout();
   }
 
   @override
@@ -67,6 +52,15 @@ class _BreathingTabState extends State<BreathingTab>
       _clock.stop();
       if (mounted) setState(() {});
     }
+  }
+
+  void _selectPhase(int phase) {
+    if (!widget.active || !_visible) return;
+    final running = _clock.isAnimating;
+    _clock.stop();
+    _clock.value = phase / 4;
+    if (running) _clock.forward();
+    setState(() {});
   }
 
   void _restart() {
@@ -91,7 +85,6 @@ class _BreathingTabState extends State<BreathingTab>
 
   @override
   void dispose() {
-    _startGeneration++;
     WidgetsBinding.instance.removeObserver(this);
     _clock.dispose();
     super.dispose();
@@ -140,7 +133,7 @@ class _BreathingTabState extends State<BreathingTab>
         padding: EdgeInsets.fromLTRB(16, 10, 16, compact ? 16 : 24),
         children: [
           PageIntro(a.l('Latihan Napas','Breathing Exercise'),
-            a.l('Ikuti lingkaran yang bergerak secara otomatis.','Follow the gently moving circle.'),
+            a.l('Tekan Mulai untuk mengikuti panduan latihan napas.','Press Start to follow the guided breathing exercise.'),
             tag: a.l('Pengguna','User')),
           AnimatedBuilder(animation: _clock, builder: (context, child) {
             final seconds = (_clock.value * _totalSeconds).clamp(0.0, 16.0).toDouble();
@@ -184,7 +177,7 @@ class _BreathingTabState extends State<BreathingTab>
                   ],
                 )),
                 SizedBox(height: compact ? 6 : 10),
-                Text(done ? a.l('Satu putaran selesai. Ulangi jika kamu merasa nyaman.',
+                Text(done ? a.l('Satu putaran selesai. Ulangi apabila Anda merasa nyaman.',
                   'One cycle is complete. Repeat if you feel comfortable.') :
                   instructions[phase], textAlign: TextAlign.center,
                   style: const TextStyle(color: MC.muted, fontSize: 12.5)),
@@ -203,7 +196,7 @@ class _BreathingTabState extends State<BreathingTab>
               const SizedBox(height: 10),
               Row(children: List.generate(4, (i) {
                 final active = !done && i == phase;
-                return Expanded(child: Container(
+                return Expanded(child: InkWell(onTap: () => _selectPhase(i), borderRadius: BorderRadius.circular(10), child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(color: active ? MC.mint : Colors.white,
@@ -211,7 +204,7 @@ class _BreathingTabState extends State<BreathingTab>
                   child: Text(short[i], textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 11, color: active ? MC.deepTeal : MC.muted,
                       fontWeight: active ? FontWeight.w700 : FontWeight.w500)),
-                ));
+                )));
               })),
               const SizedBox(height: 12),
               FilledButton.icon(

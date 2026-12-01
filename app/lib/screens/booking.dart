@@ -39,13 +39,15 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
   String? selected;
   bool saving=false;
   String method='Transfer Bank';
+  String consultationMode='Online';
   List<String> slots(){
-    final today=DateTime.now();
-    return List.generate(5,(i){
-      final day=today.add(Duration(days:i+1));
-      final label='${day.day.toString().padLeft(2,'0')}/${day.month.toString().padLeft(2,'0')}/${day.year}';
-      return '$label • ${i.isEven?'09.00':'13.00'}';
-    });
+    final now=DateTime.now().toUtc().add(const Duration(hours:7));
+    return [
+      for(int i=0;i<14;i++)
+        for(int hour=8;hour<21;hour++)
+          if(DateTime.utc(now.year,now.month,now.day+i,hour).isAfter(DateTime.utc(now.year,now.month,now.day,now.hour,now.minute)))
+            '${DateTime.utc(now.year,now.month,now.day+i).day.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).month.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).year} • ${hour.toString().padLeft(2,'0')}.00'
+    ];
   }
   @override Widget build(BuildContext context){
     final a=AppScope.of(context),c=widget.counselor;
@@ -58,30 +60,31 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
         const SizedBox(height:13),
         Text('${rupiah(number(c,'price'))} / sesi',style:Theme.of(context).textTheme.titleLarge),
         const SizedBox(height:4),
-        Text(a.l('Durasi 60 menit. Jadwal merupakan pilihan contoh.',
-          '60-minute session. Times are example selections.'),
+        Text(a.l('Durasi 60 menit. Jadwal tersedia untuk 14 hari ke depan (WIB).',
+          '60-minute sessions. Availability covers the next 14 days (WIB).'),
           style:Theme.of(context).textTheme.bodySmall),
       ])),
       const SizedBox(height:18),
       Text(a.l('Pilih Jadwal','Choose Schedule'),style:Theme.of(context).textTheme.titleLarge),
       const SizedBox(height:10),
-      MCPanel(child:Column(children:slots().map((slot)=>RadioListTile<String>(
-        title:Text(slot),value:slot,groupValue:selected,
-        onChanged:(v)=>setState(()=>selected=v),
-      )).toList())),
+      MCPanel(child:Column(children:[
+        DropdownButtonFormField<String>(initialValue:consultationMode,decoration:InputDecoration(labelText:a.l('Metode konsultasi','Consultation mode')),items:['Online','Tatap muka'].map((v)=>DropdownMenuItem(value:v,child:Text(v=='Online'?a.l('Daring','Online'):a.l('Tatap muka','In person')))).toList(),onChanged:(v){if(v!=null)setState(()=>consultationMode=v);}),
+        const SizedBox(height:12),
+        DropdownButtonFormField<String>(isExpanded:true,initialValue:selected,decoration:InputDecoration(labelText:a.l('Tanggal dan waktu (WIB)','Date and time (WIB)')),items:slots().map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>selected=v)),
+      ])),
       const SizedBox(height:16),
       if(selected!=null) MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(a.l('Ringkasan Pemesanan','Booking Summary'),style:Theme.of(context).textTheme.titleMedium),
         const SizedBox(height:8),Text(txt(c,'name')),Text(selected!),Text(rupiah(number(c,'price'))),
         const Divider(),Text(a.l('Metode Pembayaran','Payment Method'),style:Theme.of(context).textTheme.titleMedium),
         for(final value in ['Transfer Bank','QRIS']) RadioListTile<String>(title:Text(value),value:value,groupValue:method,onChanged:(v){if(v!=null)setState(()=>method=v);}),
-        Text(a.l('Metode hanya untuk demonstrasi. Jangan lakukan transfer nyata.','Demo methods only. Do not transfer real money.'),style:Theme.of(context).textTheme.bodySmall),
+        Text(a.l('Jangan melakukan transfer dana nyata.','Do not transfer real money.'),style:Theme.of(context).textTheme.bodySmall),
       ])),
       const SizedBox(height:12),
       FilledButton(onPressed:selected==null||saving?null:()async{
         setState(()=>saving=true);
         try{
-          final id=await a.repo.createBooking(a.email!,c,selected!,method:method);
+          final id=await a.repo.createBooking(a.email!,c,'$selected • $consultationMode',method:method);
           if(context.mounted){
             await openPage<void>(context,BookingPaymentPage(bookingId:id));
             if(context.mounted)Navigator.of(context).pop();
@@ -105,7 +108,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
         empty:a.l('Belum ada pemesanan konseling.','No bookings yet.'),
         builder:(context,rows)=>ListView(padding:const EdgeInsets.all(18),children:[
           PageIntro(a.l('Riwayat pemesanan','Booking history'),
-            a.l('Pantau status dan bukti pembayaranmu.','Track your bookings and payments.')),
+            a.l('Pantau status pemesanan dan bukti pembayaran Anda.','Track your bookings and payments.')),
           for(final row in rows) FeatureTile(title:txt(row,'counselor_name'),
             subtitle:'${txt(row,'schedule')} · ${txt(row,'status')} · ${rupiah(number(row,'amount'))}',
             onTap:()async{await openPage<void>(context,BookingPaymentPage(bookingId:number(row,'id')));
@@ -176,8 +179,8 @@ class _BookingPaymentPageState extends State<BookingPaymentPage> {
           a.l('Periksa rincian dan lampirkan foto bukti pembayaran.',
             'Review your booking and attach a payment photo.')),
         MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          TagPill(a.l('Simulasi konseling','Counseling demo')),const SizedBox(height:14),
-          Text(a.l('Prototipe akademik: jangan mentransfer uang atau mengunggah bukti pembayaran asli.','Academic prototype: do not transfer money or upload real payment receipts.'),style:Theme.of(context).textTheme.bodySmall),const SizedBox(height:10),
+          
+          Text(a.l('Jangan mentransfer dana atau mengunggah bukti pembayaran asli.','Do not transfer money or upload real payment receipts.'),style:Theme.of(context).textTheme.bodySmall),const SizedBox(height:10),
           Text(txt(b,'counselor_name'),style:Theme.of(context).textTheme.titleLarge),
           const SizedBox(height:9),
           Text('${a.l('Jadwal','Schedule')}: ${txt(b,'schedule')}'),
