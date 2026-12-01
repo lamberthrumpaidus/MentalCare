@@ -178,6 +178,76 @@ List<ReadingPage> readingPages(List<ReadingBlock> blocks,{int pageSize=24}){
   return pages;
 }
 
+
+/// Resolve numeric section labels against their adjacent source headings.
+/// Reading ranges and original article blocks are unchanged.
+List<String> readingNavigationTitles(List<ReadingPage> pages,List<ReadingBlock> source,List<ReadingBlock> displayed,{required bool original}){
+  if(source.length!=displayed.length)throw ArgumentError('Mismatched source blocks');
+  final number=RegExp(r'^\s*\d+(?:[.,]\s*\d+)*[.)]?\s*$');
+  final caption=RegExp(r'^(?:fig(?:ure)?\.?|table|gambar|tabel)\s*[A-Z]?\d+\b',caseSensitive:false);
+  const conventional=<String,String>{
+    'abstract':'Abstrak','introduction':'Pendahuluan','background':'Latar belakang',
+    'methods':'Metode','methodology':'Metodologi','materials and methods':'Bahan dan metode',
+    'results':'Hasil','discussion':'Pembahasan','conclusion':'Kesimpulan','conclusions':'Kesimpulan',
+    'results and discussion':'Hasil dan pembahasan','references':'Daftar pustaka',
+    'acknowledgments':'Ucapan terima kasih','acknowledgements':'Ucapan terima kasih',
+    'limitations':'Keterbatasan penelitian','participants':'Peserta penelitian',
+    'participants and procedure':'Peserta dan prosedur','participants and procedures':'Peserta dan prosedur',
+    'measures':'Instrumen pengukuran','measurements':'Pengukuran','statistical analysis':'Analisis statistik',
+    'data analysis':'Analisis data','data availability statement':'Pernyataan ketersediaan data',
+    'ethics statement':'Pernyataan etika','author contributions':'Kontribusi penulis',
+    'conflict of interest':'Konflik kepentingan','funding':'Pendanaan',
+  };
+  String clean(String text)=>ResearchDocument.clean(text);
+  bool numeric(int i)=>source[i].heading&&number.hasMatch(clean(source[i].text));
+  bool meaningful(int i)=>source[i].heading&&clean(source[i].text).isNotEmpty&&!numeric(i)&&!caption.hasMatch(clean(source[i].text));
+  String title(int i){
+    final raw=clean(source[i].text);
+    final translated=clean(displayed[i].text);
+    if(original)return raw;
+    return conventional[raw.toLowerCase()]??(translated.isEmpty||number.hasMatch(translated)?raw:translated);
+  }
+  String prefix(int i)=>clean(source[i].text).replaceAll(',', '.').replaceFirst(RegExp(r'[.)]$'),'');
+  final labels=<String>[];
+  int? previousAnchor;
+  for(final p in pages){
+    int? anchor;
+    for(int i=p.start;i>=0;i--){
+      if(meaningful(i)){
+        anchor=i>0&&numeric(i-1)?i-1:i;
+        break;
+      }
+      if(numeric(i)){
+        anchor=i;
+        break;
+      }
+    }
+    if(anchor==null){
+      for(int i=p.start;i<p.end;i++){
+        if(meaningful(i)||numeric(i)){anchor=i;break;}
+      }
+    }
+    String label=original?'Reading section':'Bagian bacaan';
+    if(anchor!=null){
+      final i=anchor;
+      if(numeric(i)){
+        final n=prefix(i);
+        label=i+1<source.length&&meaningful(i+1)
+          ? n+' '+title(i+1)
+          : (original?'Subsection ':'Subbagian ')+n;
+      }else{
+        label=title(i);
+      }
+    }
+    if(labels.isNotEmpty&&anchor==previousAnchor){
+      label+=original?' (continued)':' (lanjutan)';
+    }
+    labels.add(label);
+    previousAnchor=anchor;
+  }
+  return labels;
+}
+
 class IndonesianText {
   const IndonesianText(this.title,this.blocks);
   final String title;
@@ -239,6 +309,7 @@ class _ResearchReaderState extends State<ResearchReader> {
           final blocks=ready?(originalText?d!.blocks:idText!.blocks):<ReadingBlock>[];
           // Always derive pagination from the same source flags in either language.
           final pages=readingPages(blocks);
+          final sectionTitles=ready?readingNavigationTitles(pages,d!.blocks,blocks,original:originalText):<String>[];
           final current=pages.isEmpty?0:page.clamp(0,pages.length-1).toInt();
           return Column(children:[
             Expanded(child:Scrollbar(controller:scroll,child:SingleChildScrollView(controller:scroll,padding:const EdgeInsets.fromLTRB(18,16,18,28),child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:760),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
@@ -269,9 +340,38 @@ class _ResearchReaderState extends State<ResearchReader> {
                   ]),
                 ])),
                 const SizedBox(height:14),
-                DropdownButtonFormField<int>(key:ValueKey('reading-$current-$originalText'),initialValue:current,isExpanded:true,decoration:InputDecoration(labelText:a.l('Daftar bagian','Sections')),items:[
-                  for(var i=0;i<pages.length;i++)DropdownMenuItem(value:i,child:Text('${i+1}. ${pages[i].title.isEmpty?a.l('Bagian bacaan','Reading section'):pages[i].title}',overflow:TextOverflow.ellipsis)),
-                ],onChanged:(v){if(v!=null)go(v);}),
+                OutlinedButton(
+                  onPressed:()async{
+                    final chosen=await showModalBottomSheet<int>(context:context,isScrollControlled:true,showDragHandle:true,builder:(sheetContext)=>SafeArea(child:FractionallySizedBox(heightFactor:.78,child:Column(children:[
+                      Padding(padding:const EdgeInsets.fromLTRB(20,4,20,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                        Text(a.l('Daftar isi jurnal','Journal contents'),style:Theme.of(sheetContext).textTheme.titleLarge),
+                        const SizedBox(height:4),
+                        Text(a.l('Pilih bagian yang ingin Anda baca.','Choose a section to read.'),style:Theme.of(sheetContext).textTheme.bodySmall),
+                      ])),
+                      const Divider(height:1),
+                      Expanded(child:ListView.builder(itemCount:pages.length,itemBuilder:(ctx,i)=>ListTile(
+                        selected:i==current,
+                        selectedTileColor:MC.mint,
+                        leading:Text('${i+1}',style:Theme.of(ctx).textTheme.titleSmall),
+                        title:Text(sectionTitles[i],softWrap:true),
+                        subtitle:Text(a.l('Bagian ${i+1} dari ${pages.length}','Section ${i+1} of ${pages.length}')),
+                        trailing:i==current?const Icon(Icons.check_circle_outline):const Icon(Icons.chevron_right),
+                        onTap:()=>Navigator.pop(sheetContext,i),
+                      ))),
+                    ]))));
+                    if(mounted&&chosen!=null)go(chosen);
+                  },
+                  child:Row(children:[
+                    const Icon(Icons.list_alt_rounded),
+                    const SizedBox(width:12),
+                    Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                      Text(a.l('Daftar isi jurnal','Journal contents'),style:Theme.of(context).textTheme.bodySmall),
+                      const SizedBox(height:4),
+                      Text(sectionTitles[current],softWrap:true,textAlign:TextAlign.start),
+                    ])),
+                    const Icon(Icons.expand_more),
+                  ]),
+                ),
                 const SizedBox(height:14),
                 MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
                   for(final block in blocks.sublist(pages[current].start,pages[current].end))
