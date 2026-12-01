@@ -3,6 +3,8 @@ import '../core/ui.dart';
 import '../core/email_validation.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/install_button.dart';
+import 'research.dart';
 
 class RoleSelectPage extends StatelessWidget {
   const RoleSelectPage({super.key});
@@ -42,6 +44,8 @@ class RoleSelectPage extends StatelessWidget {
         },
         label: Text(a.l('Buat akun Pengguna', 'Create User account')),
       )),
+      const InstallMentalCareButton(),
+      Center(child: TextButton.icon(icon:const Icon(Icons.menu_book_outlined),onPressed:()=>openPage<void>(context,const ResearchLibrary()),label:Text(a.l('Baca jurnal ilmiah','Read scientific research')))),
       Center(child: Text(a.l('Prototipe akademik. Gunakan data fiktif, bukan informasi pribadi atau transaksi nyata.', 'Academic prototype. Use fictional data, not private information or real transactions.'),textAlign:TextAlign.center,style:Theme.of(context).textTheme.bodySmall)),
       Center(child: TextButton.icon(
         onPressed: () => a.changeLanguage(a.isEnglish?'id':'en'),
