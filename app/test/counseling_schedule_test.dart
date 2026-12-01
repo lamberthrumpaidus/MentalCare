@@ -17,10 +17,11 @@ void main(){
     await tester.pumpWidget(AppScope(state:state,child:const MaterialApp(home:ProfilePage())));
     expect(find.byType(ProfilePhotoEditor),findsNothing);
     expect(find.text('Ubah foto profil'),findsNothing);
-    expect(find.byType(CircleAvatar),findsOneWidget);
+    expect(find.byKey(const ValueKey('profile-photo-preview')),findsOneWidget);
     await tester.tap(find.text('Edit Profil'));
     await tester.pumpAndSettle();
     expect(find.byType(ProfilePhotoEditor),findsOneWidget);
+    expect(find.text('Ubah foto profil'),findsOneWidget);
     final photoButton=find.ancestor(of:find.text('Ubah foto profil'),matching:find.byWidgetPredicate((w)=>w is OutlinedButton));
     expect(photoButton,findsOneWidget);
     expect(tester.widget<OutlinedButton>(photoButton).onPressed,isNotNull);
