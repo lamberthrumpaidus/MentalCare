@@ -40,7 +40,7 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
   String? selected;
   bool saving=false;
   String method='Transfer Bank';
-  String consultationMode='Online';
+  late String consultationMode=widget.counselor['online_enabled']==false?'Tatap muka':'Online';
   Set<String> reserved={};
   bool loadingSlots=true;
   bool slotsFailed=false;
@@ -65,9 +65,14 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
   }
   List<String> slots(){
     final now=DateTime.now().toUtc().add(const Duration(hours:7));
+    final counselor=widget.counselor;
+    final days=(counselor['available_days'] as List?)?.map((v)=>(v as num).toInt()).toSet()??{1,2,3,4,5,6,7};
+    final start=(counselor['start_hour'] as num?)?.toInt()??8;
+    final end=(counselor['end_hour'] as num?)?.toInt()??21;
     return [
       for(int i=0;i<14;i++)
-        for(int hour=8;hour<21;hour++)
+        if(days.contains(DateTime.utc(now.year,now.month,now.day+i).weekday))
+        for(int hour=start;hour<end;hour++)
           if(DateTime.utc(now.year,now.month,now.day+i,hour).isAfter(DateTime.utc(now.year,now.month,now.day,now.hour,now.minute)))
             '${DateTime.utc(now.year,now.month,now.day+i).day.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).month.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).year} • ${hour.toString().padLeft(2,'0')}.00'
     ].where((slot)=>!reserved.contains(slot)).toList();
@@ -93,7 +98,7 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
       Text(a.l('Pilih Jadwal','Choose Schedule'),style:Theme.of(context).textTheme.titleLarge),
       const SizedBox(height:10),
       MCPanel(child:Column(children:[
-        DropdownButtonFormField<String>(initialValue:consultationMode,decoration:InputDecoration(labelText:a.l('Metode konsultasi','Consultation mode')),items:['Online','Tatap muka'].map((v)=>DropdownMenuItem(value:v,child:Text(v=='Online'?a.l('Daring','Online'):a.l('Tatap muka','In person')))).toList(),onChanged:(v){if(v!=null)setState(()=>consultationMode=v);}),
+        DropdownButtonFormField<String>(initialValue:consultationMode,decoration:InputDecoration(labelText:a.l('Metode konsultasi','Consultation mode')),items:[if(c['online_enabled']!=false)'Online',if(c['in_person_enabled']!=false)'Tatap muka'].map((v)=>DropdownMenuItem(value:v,child:Text(v=='Online'?a.l('Daring','Online'):a.l('Tatap muka','In person')))).toList(),onChanged:(v){if(v!=null)setState(()=>consultationMode=v);}),
         const SizedBox(height:12),
         if(loadingSlots)const CircularProgressIndicator()
         else if(slotsFailed)TextButton(onPressed:(){setState(()=>loadingSlots=true);loadSlots();},child:Text(a.l('Jadwal belum dapat dimuat. Muat ulang.','Availability unavailable. Retry.')))
