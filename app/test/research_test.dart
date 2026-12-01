@@ -11,6 +11,25 @@ String article(String license, {bool body=true}) => '''
 ''';
 
 void main(){
+  test('pagination preserves every block in order in long articles',(){
+    final blocks=List<ReadingBlock>.generate(137,(i)=>(heading:i%11==0,text:'Block $i'));
+    final pages=readingPages(blocks,pageSize:24);
+    expect(pages.first.start,0);
+    expect(pages.last.end,blocks.length);
+    expect(pages.every((p)=>p.end>p.start&&p.end-p.start<=24),isTrue);
+    final reconstructed=pages.expand((p)=>blocks.sublist(p.start,p.end)).toList();
+    expect(reconstructed,blocks);
+    for(var i=1;i<pages.length;i++){expect(pages[i-1].end,pages[i].start);}
+  });
+  test('pagination handles empty and single-block articles',(){
+    expect(readingPages([]),isEmpty);
+    expect(readingPages([(heading:false,text:'Only paragraph')]).single.end,1);
+  });
+  test('Indonesian and original section boundaries remain identical',(){
+    final a=List<ReadingBlock>.generate(71,(i)=>(heading:i%7==0,text:'Original $i'));
+    final b=List<ReadingBlock>.generate(71,(i)=>(heading:i%7==0,text:'Terjemahan $i'));
+    expect(readingPages(a).map((p)=>(p.start,p.end)),readingPages(b).map((p)=>(p.start,p.end)));
+  });
   test('CC BY article keeps attribution and original text',(){
     final result=ResearchDocument.parse(article('https://creativecommons.org/licenses/by/4.0/'));
     expect(result.authors,'Test Example');
