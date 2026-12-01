@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a bilingual, licensed research corpus; run independently of web deployment."""
 import argparse
+import hashlib
 import json
 import re
 import time
@@ -73,7 +74,7 @@ def document(data):
         if tag in ("title","label"): add(el,True); return
         if tag in ("p","mixed-citation","element-citation"): add(el,False,tag=="p"); return
         if tag=="tr":
-            t=" | ".join(clean(x) for x in el if clean(x))
+            t=" | ".join(clean(x) for x in el)
             if t: blocks.append({"heading":False,"text":t,"translate":True})
             return
         if tag in ("graphic","inline-graphic","media","supplementary-material","alternatives"): return
@@ -112,18 +113,46 @@ def atomic(path,obj):
     temp.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     temp.replace(path)
 
+def verify_record(row):
+    pmcid=row["id"]
+    if not re.fullmatch(r"PMC[0-9]+",pmcid): raise ValueError("invalid PMCID")
+    data=(ROOT/(pmcid+".xml")).read_bytes()
+    title,license,blocks=document(data)
+    t=json.loads((ROOT/(pmcid+".id.json")).read_text(encoding="utf-8"))
+    if t.get("sourceSha256")!=hashlib.sha256(data).hexdigest(): raise ValueError("source hash differs")
+    if title!=row["title"] or license!=row["license"] or t["title"]!=row["titleId"] or not t["title"].strip(): raise ValueError("metadata mismatch")
+    if len(t["blocks"])!=len(blocks): raise ValueError("missing translated blocks")
+    for src,dst in zip(blocks,t["blocks"],strict=True):
+        if src["heading"]!=dst["heading"] or not dst["text"].strip(): raise ValueError("block mismatch")
+        if not src["translate"] and src["text"]!=dst["text"]: raise ValueError("citation altered")
+    return True
+
+def verify_catalog(target):
+    rows=json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
+    if len(rows)<target or len({r["id"] for r in rows})!=len(rows): raise ValueError("target not met or duplicate IDs")
+    for row in rows: verify_record(row)
+    print(f"Verified {len(rows)} distinct bilingual full-text articles")
+    return rows
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--target",type=int,default=120)
+    parser.add_argument("--verify-only",action="store_true")
     args=parser.parse_args()
     if not 101<=args.target<=250: parser.error("target must be 101–250")
     ROOT.mkdir(parents=True,exist_ok=True)
+    if args.verify_only:
+        verify_catalog(args.target)
+        return
     translate=translator()
     rows=[]; seen=set(); catalog=ROOT/"catalog.json"
     if catalog.exists():
         for r in json.loads(catalog.read_text(encoding="utf-8")):
-            if (ROOT/(r["id"]+".id.json")).exists() and (ROOT/(r["id"]+".xml")).exists() and r["id"] not in seen:
-                rows.append(r);seen.add(r["id"])
+            try:
+                if r["id"] not in seen and verify_record(r):
+                    rows.append(r);seen.add(r["id"])
+            except Exception as exc:
+                print(f"Rebuilding incomplete record: {exc}")
     # Round robin to avoid a catalog dominated by one topic.
     sources=[(topic,iter(candidates(topic))) for topic in TOPICS]
     while len(rows)<args.target and sources:
@@ -153,7 +182,8 @@ def main():
                     if not title_id: raise ValueError("empty translated title")
                     row={"id":pmcid,"title":title,"titleId":title_id,"journal":r["journalTitle"],"year":str(r.get("pubYear","")),"topicId":topic[0],"topicEn":topic[1],"authors":r.get("authorString",""),"license":license}
                     (ROOT/(pmcid+".xml")).write_bytes(data)
-                    atomic(ROOT/(pmcid+".id.json"),{"title":title_id,"engine":"Argos Translate en-id","blocks":translated})
+                    atomic(ROOT/(pmcid+".id.json"),{"title":title_id,"engine":"Argos Translate en-id","sourceSha256":hashlib.sha256(data).hexdigest(),"blocks":translated})
+                    verify_record(row)
                     rows.append(row)
                     atomic(catalog,rows)
                     print(f"Prepared {pmcid} ({len(rows)})",flush=True)
@@ -165,5 +195,6 @@ def main():
         sources=active
     if len(rows)<args.target:
         raise SystemExit(f"Only {len(rows)} complete licensed bilingual records; target {args.target} not met.")
+    verify_catalog(args.target)
     print("Bilingual corpus verified for completeness; translation is machine-generated, not clinically reviewed.")
 if __name__=="__main__": main()
