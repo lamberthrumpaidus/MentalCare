@@ -63,9 +63,6 @@ class UserHome extends StatelessWidget {
       FeatureTile(title:a.l('Perpustakaan jurnal ilmiah','Scientific research library'),subtitle:a.l('Baca penelitian Open Access tentang kesehatan mental mahasiswa.','Read open-access research on student mental health.'),onTap:()=>openPage<void>(context,const ResearchLibrary())),
       FilledButton(onPressed:()=>openTab(2),
         child:Text(a.l('Lihat semua layanan','Explore all services'))),
-      const SizedBox(height:13),
-      TextButton.icon(onPressed:()=>openPage<void>(context,const JournalPage()),
-        icon:const Icon(Icons.book_outlined),label:Text(a.l('Jurnal kesehatan mental','Mental health readings'))),
     ]);
   }
 }
