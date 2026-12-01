@@ -247,7 +247,7 @@ class MCHeader extends StatelessWidget {
           IconButton.outlined(
             tooltip: state.l('Profil', 'Profile'),
             onPressed: () => openPage<void>(context, const ProfilePage()),
-            icon: const Icon(Icons.person_outline_rounded, size: 23),
+            icon: state.avatar==null?const Icon(Icons.person_outline_rounded, size: 23):CircleAvatar(radius:15,foregroundImage:MemoryImage(state.avatar!)),
             style: IconButton.styleFrom(backgroundColor: Colors.white,
               foregroundColor: MC.deepTeal, side: const BorderSide(color: MC.line)),
           ),
