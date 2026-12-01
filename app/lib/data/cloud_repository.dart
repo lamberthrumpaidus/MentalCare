@@ -132,11 +132,11 @@ class CloudRepository extends LocalRepository {
     await client.from('journals').delete().eq('id',id).eq('user_id',_uid);
   }
   @override
-  Future<List<Map<String,Object?>>> counselors() async =>
-    _rows(await client.from('counselors').select().eq('active',true).order('id'));
+  Future<List<Map<String,Object?>>> counselors({bool includeInactive=false}) async =>
+    _rows(await (includeInactive?client.from('counselors').select():client.from('counselors').select().eq('active',true)).order('id'));
   @override
-  Future<void> saveCounselor(String name,String specialty,String bio,int price,{int? id}) async {
-    final data={'name':name,'specialty':specialty,'bio':bio,'price':price};
+  Future<void> saveCounselor(String name,String specialty,String bio,int price,{int? id,bool active=true,List<int> availableDays=const [1,2,3,4,5,6,7],int startHour=8,int endHour=21,bool onlineEnabled=true,bool inPersonEnabled=true}) async {
+    final data={'name':name,'specialty':specialty,'bio':bio,'price':price,'active':active,'available_days':availableDays,'start_hour':startHour,'end_hour':endHour,'online_enabled':onlineEnabled,'in_person_enabled':inPersonEnabled};
     if(id==null) {await client.from('counselors').insert(data);}
     else {await client.from('counselors').update(data).eq('id',id);}
   }
