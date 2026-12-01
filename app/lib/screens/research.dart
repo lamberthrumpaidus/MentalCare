@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:xml/xml.dart';
@@ -35,28 +36,9 @@ Future<List<Paper>> loadResearchCatalog() async {
       final p=paperFromJson(Map<String,dynamic>.from(item as Map));
       if(RegExp(r'^PMC[0-9]+$').hasMatch(p.id)&&p.titleId.trim().isNotEmpty)unique[p.id]=p;
     }
-    if(unique.isNotEmpty)return unique.values.toList()..sort((a,b)=>b.year.compareTo(a.year));
+    if(unique.length>=120)return unique.values.toList()..sort((a,b)=>b.year.compareTo(a.year));
   }catch(_){}
-  // Real discovery fallback: no fabricated or guessed bibliographic records.
-  final unique=<String,Paper>{};
-  await Future.wait(topics.map((topic) async {
-    try{
-      final query='(TITLE_ABS:"university students" OR TITLE_ABS:"college students" OR TITLE_ABS:"medical students") AND TITLE_ABS:"${topic.$3}" AND OPEN_ACCESS:Y AND HAS_FT:Y AND SRC:MED AND LANG:eng AND NOT PUB_TYPE:"retracted publication" AND NOT PUB_TYPE:"retraction of publication"';
-      final uri=Uri.https('www.ebi.ac.uk','/europepmc/webservices/rest/search',{'query':query,'format':'json','resultType':'core','pageSize':'40'});
-      final response=await http.get(uri).timeout(const Duration(seconds:20));
-      if(response.statusCode!=200)return;
-      final result=(jsonDecode(utf8.decode(response.bodyBytes))['resultList']['result'] as List);
-      for(final r in result){
-        final id=r['pmcid']?.toString()??'',title=r['title']?.toString()??'',journal=(r['journalTitle']??r['journalInfo']?['journal']?['title'])?.toString()??'';
-        final license=(r['license']?.toString()??'').toLowerCase().replaceAll(RegExp(r'[^a-z]'),'');
-        if(!RegExp(r'^PMC[0-9]+$').hasMatch(id)||title.isEmpty||journal.isEmpty||r['isOpenAccess']!='Y'||r['hasFullTextXML']=='N'||r['isRetracted']=='Y'||!['ccby','ccbylicense'].contains(license))continue;
-        if('${r['pubTypeList']} ${r['commentCorrectionList']}'.toLowerCase().contains('retract'))continue;
-        unique.putIfAbsent(id,()=>(id:id,title:title,titleId:'',journal:journal,year:r['pubYear']?.toString()??'',topicId:topic.$1,topicEn:topic.$2,authors:r['authorString']?.toString()??''));
-      }
-    }catch(_){}
-  }));
-  if(unique.isEmpty)throw StateError('Catalog unavailable');
-  return unique.values.toList()..sort((a,b)=>b.year.compareTo(a.year));
+  throw StateError('Verified bilingual collection is unavailable');
 }
 
 class ResearchLibrary extends StatefulWidget {
@@ -92,12 +74,12 @@ class _ResearchLibraryState extends State<ResearchLibrary> {
           ],onChanged:(v)=>setState((){year=v??'';limit=20;})),
           SwitchListTile(contentPadding:EdgeInsets.zero,title:Text(a.l('Tampilkan judul asli','Show original titles')),value:showOriginal,onChanged:(v)=>setState(()=>showOriginal=v)),
           if(snapshot.connectionState!=ConnectionState.done)const Center(child:CircularProgressIndicator())
-          else if(snapshot.hasError)MCPanel(child:Column(children:[Text(a.l('Katalog belum dapat dimuat.','Catalog unavailable.')),TextButton(onPressed:()=>setState((){year='';catalog=loadResearchCatalog();}),child:Text(a.l('Coba lagi','Retry')))]))
+          else if(snapshot.hasError)MCPanel(child:Column(children:[Text(a.l('Perpustakaan belum siap. Coba kembali nanti.','The library is not ready. Please try again later.')),TextButton(onPressed:()=>setState((){year='';catalog=loadResearchCatalog();}),child:Text(a.l('Coba lagi','Retry')))]))
           else if(papers.isEmpty)EmptyView(a.l('Tidak ada publikasi yang sesuai.','No matching publications.'))
           else ...[
             for(final p in papers.take(limit))Padding(padding:const EdgeInsets.only(bottom:12),child:FeatureTile(
-              title:a.isEnglish||showOriginal?p.title:p.titleId.isNotEmpty?p.titleId:a.l('Penelitian: ${p.topicId}','Research: ${p.topicEn}'),
-              subtitle:'${p.journal} · ${p.year}\n${p.authors}'+(!a.isEnglish&&!showOriginal&&p.titleId.isEmpty?'\nTerjemahan belum tersedia':''),
+              title:showOriginal?p.title:p.titleId,
+              subtitle:'${p.journal} · ${p.year}\n${p.authors}',
               tag:'Open Access',onTap:()=>openPage<void>(context,ResearchReader(paper:p)))),
             if(papers.length>limit)OutlinedButton(onPressed:()=>setState(()=>limit+=20),child:Text(a.l('Muat lebih banyak','Load more'))),
           ],
@@ -176,6 +158,26 @@ Future<ResearchDocument> fetchResearch(Paper paper) async {
 }
 
 typedef ReadingBlock = ({bool heading,String text});
+typedef ReadingPage = ({int start,int end,String title});
+
+/// Divide the source into contiguous ranges. No text is discarded or summarized.
+List<ReadingPage> readingPages(List<ReadingBlock> blocks,{int pageSize=24}){
+  if(pageSize<1)throw ArgumentError.value(pageSize);
+  final pages=<ReadingPage>[];
+  var start=0;
+  var title=blocks.isNotEmpty&&blocks.first.heading?blocks.first.text:'';
+  for(var i=1;i<blocks.length;i++){
+    final section=blocks[i].heading&&i-start>=4;
+    if(section||i-start>=pageSize){
+      pages.add((start:start,end:i,title:title));
+      start=i;
+      if(blocks[i].heading)title=blocks[i].text;
+    }else if(title.isEmpty&&blocks[i].heading){title=blocks[i].text;}
+  }
+  if(start<blocks.length)pages.add((start:start,end:blocks.length,title:title));
+  return pages;
+}
+
 class IndonesianText {
   const IndonesianText(this.title,this.blocks);
   final String title;
@@ -198,9 +200,27 @@ class ResearchReader extends StatefulWidget {
 class _ResearchReaderState extends State<ResearchReader> {
   late Future<ResearchDocument> document;
   late Future<IndonesianText?> translated;
+  final scroll=ScrollController();
   bool originalText=false;
   double fontSize=16;
-  @override void initState(){super.initState();document=fetchResearch(widget.paper);translated=IndonesianText.load(widget.paper);}
+  int page=0;
+  String get preferenceKey=>'mc_public_research_position_${widget.paper.id}';
+  @override void initState(){super.initState();document=fetchResearch(widget.paper);translated=IndonesianText.load(widget.paper);restorePosition();}
+  Future<void> restorePosition()async{
+    try{
+      final p=await SharedPreferencesAsync().getInt(preferenceKey);
+      if(mounted&&page==0&&p!=null&&p>=0)setState(()=>page=p);
+    }catch(_){}
+  }
+  void go(int next){
+    setState(()=>page=next);
+    if(scroll.hasClients)scroll.jumpTo(0);
+    savePosition(next);
+  }
+  Future<void> savePosition(int value)async{
+    try{await SharedPreferencesAsync().setInt(preferenceKey,value);}catch(_){}
+  }
+  @override void dispose(){scroll.dispose();super.dispose();}
   Future<void> original(BuildContext context)async {
     final a=AppScope.of(context);
     try{
@@ -213,36 +233,63 @@ class _ResearchReaderState extends State<ResearchReader> {
       future:document,builder:(context,snapshot){
         final d=snapshot.data;
         return FutureBuilder<IndonesianText?>(future:translated,builder:(context,translation){
-        final useOriginal=originalText||a.isEnglish;
-        final idText=translation.data;
-        final blocks=useOriginal?d?.blocks:idText?.blocks;
-        return PaddedScroll(children:[
-          PageIntro(useOriginal?p.title:idText?.title??(p.titleId.isNotEmpty?p.titleId:a.l('Penelitian: ${p.topicId}','Research: ${p.topicEn}')),'${p.journal} · ${p.year} · ${p.id}',tag:'Open Access'),
-          if(!a.isEnglish)SwitchListTile(contentPadding:EdgeInsets.zero,title:Text(originalText?'Bahasa asli':'Bahasa Indonesia'),subtitle:Text(originalText?'Naskah sumber':'Terjemahan mesin; bukan versi resmi penerbit'),value:originalText,onChanged:(v)=>setState(()=>originalText=v)),
-          OutlinedButton.icon(onPressed:()=>original(context),icon:const Icon(Icons.open_in_new),label:Text(a.l('Publikasi asli, gambar dan PDF','Original publication, figures and PDF'))),
-          const SizedBox(height:12),
-          if(snapshot.connectionState!=ConnectionState.done)const Center(child:CircularProgressIndicator())
-          else if(snapshot.hasError||d==null)MCPanel(child:Column(children:[
-            Text(a.l('Teks belum dapat dimuat atau lisensi belum dapat dikonfirmasi.','Text could not be loaded or its license could not be confirmed.')),
-            TextButton(onPressed:()=>setState(()=>document=fetchResearch(p)),child:Text(a.l('Coba lagi','Retry'))),
-          ]))
-          else if(!useOriginal&&translation.connectionState!=ConnectionState.done)const Center(child:CircularProgressIndicator())
-          else if(!useOriginal&&idText==null)MCPanel(child:Column(children:[Text('Terjemahan Indonesia belum tersedia untuk publikasi ini.'),TextButton(onPressed:()=>setState(()=>originalText=true),child:const Text('Baca bahasa asli'))]))
-          else ...[
-            MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-              if(d.authors.isNotEmpty)SelectableText(d.authors),
-              if(d.doi.isNotEmpty)SelectableText('DOI: ${d.doi}'),
-              const SizedBox(height:6),SelectableText(d.license),
-              const SizedBox(height:8),
-              Text(useOriginal?a.l('Teks asli diformat ulang. Lihat sumber untuk gambar dan lampiran.','Original text reformatted; see the source for figures and supplements.'):'Terjemahan otomatis dari teks asli, bukan versi resmi penerbit atau hasil tinjauan klinis. Periksa naskah asli untuk angka, istilah klinis, dan keputusan kesehatan. Referensi bibliografi dipertahankan.',style:Theme.of(context).textTheme.bodySmall),
-              Wrap(children:[
-                TextButton(onPressed:fontSize>14?()=>setState(()=>fontSize-=2):null,child:const Text('A−')),
-                TextButton(onPressed:fontSize<24?()=>setState(()=>fontSize+=2):null,child:const Text('A+')),
+          final idText=translation.data;
+          final matched=d!=null&&idText!=null&&d.blocks.length==idText.blocks.length&&List.generate(d.blocks.length,(i)=>d.blocks[i].heading==idText.blocks[i].heading).every((v)=>v);
+          final ready=snapshot.connectionState==ConnectionState.done&&d!=null&&!snapshot.hasError&&translation.connectionState==ConnectionState.done&&matched;
+          final blocks=ready?(originalText?d!.blocks:idText!.blocks):<ReadingBlock>[];
+          // Always derive pagination from the same source flags in either language.
+          final pages=readingPages(blocks);
+          final current=pages.isEmpty?0:page.clamp(0,pages.length-1).toInt();
+          return Column(children:[
+            Expanded(child:Scrollbar(controller:scroll,child:SingleChildScrollView(controller:scroll,padding:const EdgeInsets.fromLTRB(18,16,18,28),child:Center(child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:760),child:Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+              PageIntro(originalText?p.title:p.titleId,'${p.journal} · ${p.year} · ${p.id}',tag:'Open Access'),
+              SegmentedButton<bool>(segments:[
+                ButtonSegment(value:false,label:Text(a.l('Indonesia','Indonesian'))),
+                ButtonSegment(value:true,label:Text(a.l('Bahasa asli','Original'))),
+              ],selected:{originalText},onSelectionChanged:(v)=>setState(()=>originalText=v.first)),
+              const SizedBox(height:12),
+              if(snapshot.connectionState!=ConnectionState.done||translation.connectionState!=ConnectionState.done)
+                const Center(child:Padding(padding:EdgeInsets.all(24),child:CircularProgressIndicator()))
+              else if(!ready) MCPanel(child:Column(children:[
+                Text(a.l('Naskah atau terjemahan belum lengkap. Publikasi tidak dapat ditampilkan sebagai naskah lengkap.','The source or translation is incomplete.')),
+                TextButton(onPressed:()=>setState((){document=fetchResearch(p);translated=IndonesianText.load(p);}),child:Text(a.l('Coba lagi','Retry'))),
+              ]))
+              else ...[
+                MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                  if(d!.authors.isNotEmpty)SelectableText(d!.authors),
+                  if(d!.doi.isNotEmpty)SelectableText('DOI: ${d!.doi}'),
+                  SelectableText(d!.license),
+                  const SizedBox(height:8),
+                  Text(originalText?a.l('Teks sumber diformat ulang untuk layar kecil.','Source text reformatted for small screens.'):'Terjemahan otomatis, bukan versi resmi penerbit atau hasil tinjauan klinis. Periksa istilah klinis dan angka pada sumber asli.',style:Theme.of(context).textTheme.bodySmall),
+                  const SizedBox(height:8),
+                  Wrap(spacing:8,children:[
+                    TextButton(onPressed:fontSize>14?()=>setState(()=>fontSize-=2):null,child:const Text('A−')),
+                    TextButton(onPressed:fontSize<26?()=>setState(()=>fontSize+=2):null,child:const Text('A+')),
+                    TextButton(onPressed:()=>original(context),child:Text(a.l('Sumber, gambar dan PDF','Source, figures and PDF'))),
+                  ]),
+                ])),
+                const SizedBox(height:14),
+                DropdownButtonFormField<int>(key:ValueKey('reading-$current-$originalText'),initialValue:current,isExpanded:true,decoration:InputDecoration(labelText:a.l('Daftar bagian','Sections')),items:[
+                  for(var i=0;i<pages.length;i++)DropdownMenuItem(value:i,child:Text('${i+1}. ${pages[i].title.isEmpty?a.l('Bagian bacaan','Reading section'):pages[i].title}',overflow:TextOverflow.ellipsis)),
+                ],onChanged:(v){if(v!=null)go(v);}),
+                const SizedBox(height:14),
+                MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                  for(final block in blocks.sublist(pages[current].start,pages[current].end))
+                    Padding(padding:EdgeInsets.only(top:block.heading?22:9,bottom:9),child:SelectableText(block.text,style:TextStyle(fontSize:block.heading?fontSize+3:fontSize,fontWeight:block.heading?FontWeight.w700:FontWeight.w400,height:1.75,color:MC.ink))),
+                ])),
+                if(current==pages.length-1)Padding(padding:const EdgeInsets.only(top:12),child:Text(a.l('Akhir naskah. Lihat publikasi asli untuk gambar, tata letak dan lampiran.','End of text. See the original publication for figures, layout and supplements.'),style:Theme.of(context).textTheme.bodySmall)),
+              ],
+              if(!ready)TextButton(onPressed:()=>original(context),child:Text(a.l('Lihat publikasi resmi','View official publication'))),
+            ]))))),
+            if(ready&&pages.isNotEmpty)SafeArea(top:false,child:Container(color:MC.white,padding:const EdgeInsets.fromLTRB(12,8,12,8),child:Column(mainAxisSize:MainAxisSize.min,children:[
+              LinearProgressIndicator(value:(current+1)/pages.length,color:MC.deepTeal,backgroundColor:MC.line),
+              Row(children:[
+                IconButton(tooltip:a.l('Sebelumnya','Previous'),onPressed:current>0?()=>go(current-1):null,icon:const Icon(Icons.chevron_left)),
+                Expanded(child:Text(a.l('Bagian ${current+1} dari ${pages.length}','Section ${current+1} of ${pages.length}'),textAlign:TextAlign.center)),
+                IconButton(tooltip:a.l('Berikutnya','Next'),onPressed:current+1<pages.length?()=>go(current+1):null,icon:const Icon(Icons.chevron_right)),
               ]),
-              for(final b in blocks??<ReadingBlock>[])Padding(padding:EdgeInsets.only(top:b.heading?18:7,bottom:5),child:SelectableText(b.text,style:TextStyle(fontSize:b.heading?fontSize+2:fontSize,fontWeight:b.heading?FontWeight.w700:FontWeight.w400,height:1.65,color:MC.ink))),
-            ])),
-          ],
-        ]);
+            ]))),
+          ]);
         });
       }));
   }
