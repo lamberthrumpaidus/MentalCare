@@ -1,0 +1,1059 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="en" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Alpha Psychiatry</journal-id><journal-id journal-id-type="iso-abbrev">Alpha Psychiatry</journal-id><journal-id journal-id-type="pmc-domain-id">4295</journal-id><journal-id journal-id-type="pmc-domain">alphapsych</journal-id><journal-id journal-id-type="nlm-id">9918284277106676</journal-id><journal-id journal-id-type="publisher-id">AP</journal-id><journal-title-group><journal-title>Alpha Psychiatry</journal-title></journal-title-group><issn pub-type="epub">2757-8038</issn><?publisher_abbrev imrpress?><publisher><publisher-name>IMR Press</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC13540041</article-id><article-id pub-id-type="pmcid-ver">PMC13540041.1</article-id><article-id pub-id-type="pmcaid">13540041</article-id><article-id pub-id-type="pmcaiid">13540041</article-id><article-id pub-id-type="pmid">42694903</article-id><article-id pub-id-type="doi">10.31083/AP46397</article-id><article-id pub-id-type="publisher-id">S2757-8038(25)02136-6</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Original Article</subject></subj-group></article-categories><title-group><article-title>Exploring the Comorbidity Mechanism of Internet Addiction, Insomnia, Depression, and Suicidality Among Chinese College Students Through Network Analysis</article-title></title-group><contrib-group><contrib contrib-type="author"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0002-5666-7897</contrib-id><name name-style="western"><surname>Li</surname><given-names initials="H">Huayu</given-names></name><xref rid="aff1" ref-type="aff"><sup>1</sup>
+</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Lv</surname><given-names initials="H">Hongyuan</given-names></name><xref rid="aff2" ref-type="aff"><sup>2</sup>
+</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Zhang</surname><given-names initials="J">Jiahui</given-names></name><xref rid="aff2" ref-type="aff"><sup>2</sup>
+</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Fu</surname><given-names initials="Y">Yu</given-names></name><xref rid="aff1" ref-type="aff"><sup>1</sup>
+</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Zhang</surname><given-names initials="J">Jianpeng</given-names></name><xref rid="aff2" ref-type="aff"><sup>2</sup>
+</xref><xref rid="cor1" ref-type="corresp"><sup>*</sup>
+</xref><email>tyjianpeng@126.com</email></contrib><contrib contrib-type="author"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0002-7565-9040</contrib-id><name name-style="western"><surname>Wang</surname><given-names initials="H">Hongmei</given-names></name><xref rid="aff1" ref-type="aff"><sup>1</sup>
+</xref><xref rid="cor1" ref-type="corresp"><sup>*</sup>
+</xref><email>rosa@zju.edu.cn</email></contrib></contrib-group><contrib-group><contrib contrib-type="editor"><name name-style="western"><surname>Floros</surname><given-names initials="GD">Georgios D.</given-names></name><role>Academic Editor</role></contrib></contrib-group><aff id="aff1"><sup>1</sup>Department of Social Medicine of School of Public Health and Department of Pharmacy of the First Affiliated Hospital, Zhejiang University School of Medicine, 310058 Hangzhou, Zhejiang, China
+</aff><aff id="aff2"><sup>2</sup>School of Physical Education of Yantai University, 264005 Yantai, Shandong, China
+</aff><author-notes><corresp id="cor1"><sup>*</sup>Correspondence:
+<email>tyjianpeng@126.com</email> (Jianpeng Zhang);
+<email>rosa@zju.edu.cn</email> (Hongmei Wang)
+</corresp></author-notes><pub-date pub-type="epub"><day>6</day><month>8</month><year>2026</year></pub-date><pub-date pub-type="collection"><month>8</month><year>2026</year></pub-date><volume>27</volume><issue>4</issue><issue-id pub-id-type="pmc-issue-id">520874</issue-id><elocation-id>46397</elocation-id><history><date date-type="received"><day>8</day><month>9</month><year>2025</year></date><date date-type="rev-recd"><day>15</day><month>11</month><year>2025</year></date><date date-type="accepted"><day>3</day><month>12</month><year>2025</year></date></history><pub-history><event event-type="pmc-release"><date><day>06</day><month>08</month><year>2026</year></date></event><event event-type="pmc-live"><date><day>04</day><month>09</month><year>2026</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-09-04 15:10:41.637"><day>04</day><month>09</month><year>2026</year></date></event></pub-history><permissions><copyright-statement>Copyright: © 2026 The Author(s). Published by IMR Press.
+</copyright-statement><copyright-year>2026</copyright-year><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+CC BY 4.0 license</ext-link>.
+</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="2757-8038-27-4-46397.pdf"><?pdf-name 2757-8038-27-4-46397.pdf?><?pdf-size 3405584?><?pdf-md5 0a697bf55418bf2c260b233a18f6b197?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:5915/13540041/0a697bf55418/2757-8038-27-4-46397.pdf?></self-uri><abstract><sec><title>Background:</title><p>Internet addiction is prevalent among college students and is linked to adverse mental health outcomes such as insomnia, depression, and suicidality. However, the variability in internet addiction patterns among college students and its connection to mental disorders remains insufficiently explored. This study examined the comorbidity network of internet addiction, insomnia, depression, and suicidality in Chinese college students through latent profile analysis (LPA) and network analysis (NA).</p></sec><sec><title>Methods:</title><p>Data from 3127 Chinese college students were collected using the Internet Addiction Test (IAT), Insomnia Severity Index (ISI), Patient Health Questionnaire-9 (PHQ-9), and Suicidal Behavior Questionnaire-Revised (SBQ-R). LPA was applied to identify subgroups with similar internet addiction profiles. NA was conducted among addicted users to map symptom associations, and network comparison tests (NCT) were used to evaluate subgroup differences.
+</p></sec><sec><title>Results:</title><p>Three distinct user profiles emerged: regular users, moderate users, and addicted users. NA revealed that the central symptom of internet addiction was “lack of self-control when online”. Furthermore, “trouble sleeping”, “frequency of suicidal ideation over the past year” and “sleep maintenance (middle)” were identified as bridge symptoms, connecting insomnia, depression, and suicidality with internet addiction. NCT indicated no significant gender differences in overall network strength.</p></sec><sec><title>Conclusions:</title><p>Interventions focused on improving self-regulation and addressing sleep problems should be prioritized to help reduce internet addiction, insomnia, depression, and suicidality in this population.</p></sec></abstract><kwd-group kwd-group-type="author"><kwd>students</kwd><kwd>internet addiction</kwd><kwd>insomnia</kwd><kwd>depression</kwd><kwd>suicidal ideation</kwd><kwd>network analysis</kwd></kwd-group><funding-group><funding-statement> This research was supported by the Zhejiang University Global Partnership Fund. </funding-statement></funding-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec id="S1"><title>Main Points</title><p id="S1.p1">1. This study identified three distinct profiles of internet use among college 
+students: regular users, moderate users, and addicted users, with the addicted 
+user profile exhibiting the most severe symptoms of insomnia, depression, and 
+suicidality. 
+</p><p id="S1.p2">2. Network analysis revealed that “lack of self-control when being online” is 
+a central symptom of internet addiction, while “trouble sleeping”, “frequency 
+of suicidal ideation in the past year”, and “sleep maintenance (middle)” act 
+as key bridge symptoms connecting internet addiction to mental disorders.</p><p id="S1.p3">3. These findings highlight the need for targeted interventions that address 
+both self-regulation skills and sleep hygiene, and provide psychological support 
+to reduce suicidal risks, in order to effectively prevent and treat internet 
+addiction and its associated mental health comorbidities among college students.</p></sec><sec id="S2"><title>1. Introduction</title><p id="S2.p1">Over the past decade, technological advancements have made the internet an 
+integral part of daily life, with the global number of Internet users reaching 
+4.9 billion in 2021, accounting for more than two-thirds of the world’s 
+population [<xref rid="b1" ref-type="bibr">1</xref>]. Since its inception, the internet has offered numerous 
+advantages, including enhanced social connectivity, active engagement, and 
+expanded access to information. However, excessive internet use has detrimental 
+effects on health, contributing to issues such as social anxiety, depression, low 
+self-esteem, poor sleep quality, and heightened stress levels [<xref rid="b2" ref-type="bibr">2</xref>]. Internet 
+addiction refers to the compulsive and excessive use of the internet, 
+characterized by withdrawal symptoms, a persistent urge to engage in online 
+activities, and other related symptoms [<xref rid="b3" ref-type="bibr">3</xref>,<xref rid="b4" ref-type="bibr">4</xref>]. It is important to note that 
+internet addiction is a multidimensional construct which includes several 
+subtypes, such as internet gaming disorder (IGD), with potentially different 
+neurobiological underpinnings and clinical manifestations [<xref rid="b5" ref-type="bibr">5</xref>]. Adolescents, 
+particularly college students, often find themselves in an environment with 
+relatively few restrictions and may lack the necessary self-control, which makes 
+them more vulnerable to developing internet addiction [<xref rid="b6" ref-type="bibr">6</xref>]. This heightened 
+vulnerability can be linked to a combination of neurobiological and social 
+influences. For example, many parents provide their children with 
+internet-connected devices during their first year of college to help them stay 
+in touch, offering them easy access to online platforms [<xref rid="b7" ref-type="bibr">7</xref>]. Furthermore, the 
+reduced supervision from educators and parents grants university freshmen greater 
+independence in their internet usage. As students transition from a structured 
+academic environment to one that emphasizes self-directed learning, they 
+experience increased flexibility in managing their online time. This stage of 
+life offers more convenient and unrestricted access to the internet, which 
+amplifies the likelihood of developing internet addiction, particularly among 
+those with lower levels of self-control. Additionally, the boarding school 
+setting shifts communication away from familial interactions, placing more 
+emphasis on peer relationships, while daily life demands increased 
+self-sufficiency and collaboration with others. These changes often lead to 
+heightened social interaction needs. Students often avoid face-to-face 
+interactions due to social anxiety [<xref rid="b8" ref-type="bibr">8</xref>]. For these individuals, online 
+communication that does not require direct personal contact provides a more 
+comfortable environment. However, this preference can lead to the development of 
+maladaptive thought patterns, which in turn may increase the risk of internet 
+addiction. The prevalence of internet addiction differs across regions and 
+cultures, largely due to variations in diagnostic criteria and the assessment 
+tools used. A comparative analysis of internet addiction rates in various 
+countries reveals a higher prevalence in certain Asian nations compared to the 
+United States. Data from a study of 8067 college students aged 18–30 across six 
+Asian countries show that the rates of internet addiction were 12.9% in Japan, 
+13.8% in China, and 9.3% in Singapore, in contrast to the 8% observed among 
+students in the United States. Additionally, Asian students diagnosed with 
+internet addiction were found to be more susceptible to depression compared to 
+their American counterparts [<xref rid="b9" ref-type="bibr">9</xref>]. Although internet addiction is not yet 
+recognized by the Diagnostic and Statistical Manual of Mental Disorders (DSM), it 
+has become a major challenge and public health problem in China nowadays and is 
+receiving increasing attention from psychiatrists and educators. A significant 
+amount of research has demonstrated that internet addiction among college 
+students is strongly linked to a range of mental health disorders, including both 
+psychopathological symptoms and personality disorders [<xref rid="b10" ref-type="bibr">10</xref>]. For instance, prior 
+studies have found that internet addiction was associated with conditions such as 
+insomnia [<xref rid="b11" ref-type="bibr">11</xref>] depression [<xref rid="b12" ref-type="bibr">12</xref>], even suicidality [<xref rid="b13" ref-type="bibr">13</xref>]. Of particular relevance, 
+emerging case studies highlight a potential link between severe forms like IGD 
+and early onset psychosis in vulnerable young individuals, underscoring the 
+serious mental health risks associated with problematic internet use [<xref rid="b5" ref-type="bibr">5</xref>]. 
+Specifically, research indicates that college students with internet addiction 
+experience notably poorer sleep quality and reduced sleep duration [<xref rid="b14" ref-type="bibr">14</xref>]. A 
+meta-analysis revealed that individuals with internet addiction were 2.2 times 
+more likely to suffer from insomnia compared to those without internet addiction 
+and experienced significantly shorter sleep durations [<xref rid="b2" ref-type="bibr">2</xref>]. Furthermore, Li 
+et al. [<xref rid="b15" ref-type="bibr">15</xref>] investigated the dose-response relationship between the 
+amount of time spent online and depressive symptoms in children and adolescents, 
+finding a significant association between internet addiction behaviors and an 
+increased risk of depression. Meanwhile, research by Shen et al. [<xref rid="b16" ref-type="bibr">16</xref>] 
+showed that individuals with internet addiction exhibit higher rates of suicidal 
+behaviors, even after adjusting for confounding variables like depression. 
+Prolonged engagement with the internet often occupies substantial time, reducing 
+opportunities for face‑to‑face communication, adequate rest, and participation in 
+daily routines [<xref rid="b17" ref-type="bibr">17</xref>], which may consequently elevate depressive symptoms [<xref rid="b18" ref-type="bibr">18</xref>]. 
+Comorbidity, rather than a single mental health issue, often leads to a worse 
+prognosis, greater dysfunction, and more interference in daily life [<xref rid="b19" ref-type="bibr">19</xref>]. Given 
+that insomnia, depression, and suicidality are frequently associated with 
+internet addiction, and these conditions often overlap, it is crucial to explore 
+the independent relationships between internet addiction and other psychological 
+issues. However, existing studies primarily examined the relationship between 
+internet addiction and psychological problems by employing a variable-centered 
+analytical method. This method assumes that all participants meet criteria for 
+internet addiction, overlooking possible variability within the group. Such 
+symptom heterogeneity may be masked, and individuals whose internet use is within 
+normal limits could be misclassified, thereby diluting the observed associations 
+between internet addiction and mental health outcomes. Moreover, the precise 
+mechanisms linking internet addiction to depression, sleep disturbances, and 
+suicidal behaviors remain insufficiently explored.</p><p id="S2.p2">Latent profile analysis (LPA) is a statistical approach that focuses on 
+identifying unobserved subgroups or latent profiles within data. The goal is to 
+uncover distinct groups that exhibit different patterns or characteristics across 
+the observed variables [<xref rid="b20" ref-type="bibr">20</xref>]. LPA is commonly applied to explore latent types or 
+subgroups within a population, allowing for a deeper understanding of the data 
+and the development of tailored interventions or treatment strategies [<xref rid="b21" ref-type="bibr">21</xref>]. When 
+applied to internet addiction symptoms, this method can help identify various 
+subgroups within the population. Network analysis (NA) is a relatively new 
+technique rooted in dynamic systems modeling, offering novel perspectives on how 
+individual symptoms interact within a broader network of variables [<xref rid="b22" ref-type="bibr">22</xref>]. In 
+contrast to conventional frameworks, the network theory of mental disorders 
+(NTMD) posits that symptoms are not merely consequences of an underlying 
+disorder, but constitute the disorder itself as interconnected elements within 
+the system [<xref rid="b23" ref-type="bibr">23</xref>]. This framework serves two primary functions. First, it 
+identifies core symptoms by evaluating their relative significance within the 
+disorder. Second, it explains comorbid conditions by examining symptoms that act 
+as bridges, connecting different disorders. A symptom from one disorder can 
+trigger symptoms in another, thereby playing a role in both the onset and 
+continuation of comorbid conditions [<xref rid="b23" ref-type="bibr">23</xref>]. The combination of LPA and NA is widely 
+used to explore the relationship between mental disorders and problematic 
+internet use, particularly in the context of social media. For instance, research 
+by Shan et al. [<xref rid="b24" ref-type="bibr">24</xref>] employed LPA to classify WeChat users into three 
+distinct groups, with moderate and problematic users comprising 52.9% of the 
+overall sample. By applying NA to the problematic users, the researchers found 
+that excessive use of WeChat was linked to depressive symptoms through two 
+bridging symptoms: sadness and pessimism. However, this study primarily focused 
+on the connection between problematic WeChat use and depression, limiting its 
+scope to a single platform and a specific mental health outcome. To the best of 
+our knowledge, there is limited research that specifically examines the 
+relationship between internet addiction and mental disorders such as insomnia, 
+depression, and suicidality using a combination of LPA and NA. In this study, we 
+begin by applying LPA to identify college students with internet addiction. 
+Subsequently, NA is used to pinpoint the central symptoms of internet addiction 
+within this group and to investigate how these symptoms influence psychological 
+outcomes, including insomnia, depression, and suicidality.</p></sec><sec id="S3"><title>2. Methods</title><sec id="S3.SS1"><title>2.1 Participants and Procedure</title><p id="S3.SS1.p1">This study received ethical approval from the School of Public Health, Zhejiang 
+University (Approval No. ZGL201312-1). It was conducted in compliance with the 
+Helsinki Declaration. The participants in this study were freshmen, sophomores, 
+and juniors from various academic disciplines at four universities in Shandong 
+Province. We employed a multistage stratified cluster sampling method to maximize 
+sample representativeness. First, four universities in Shandong Province were 
+selected purposefully to cover different scales (small, medium, large) and 
+disciplinary diversity (sciences, engineering, liberal arts, medicine). Within 
+each university, the sample was stratified by academic year (freshman, sophomore, 
+junior) and faculty type (e.g., science, engineering, liberal arts, medicine). 
+For each stratum, intact classes were used as primary sampling units (PSUs), and 
+classes were randomly selected proportionally to their enrollment size in that 
+stratum. Because the sampling design ensured proportional allocation across 
+strata, no sampling weights were applied. Nevertheless, given the hierarchical 
+nature of the data (students nested within classes and universities), we used 
+robust standard errors clustered at the class level in sensitivity analyses; 
+these yielded results consistent with the main analyses, suggesting minimal 
+impact of clustering on parameter estimates. The survey was distributed by class 
+advisors using the Questionnaire Star platform (<uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.wjx.cn/">https://www.wjx.cn/</uri>) and shared 
+within each class’s WeChat group. Students could access and complete the 
+questionnaire by clicking the provided link. To ensure data quality, an 
+attention-check item was embedded in the survey. Prior to participation, 
+respondents were given comprehensive information about the study, informed that 
+it was voluntary, and advised of their right to withdraw at any stage. Informed 
+consent was obtained from all participants before data collection commenced.</p></sec><sec id="S3.SS2"><title>2.2 Materials and Methods</title><sec id="S3.SS2.SSS1"><title>2.2.1 Internet Addiction Test (IAT)</title><p id="S3.SS2.SSS1.p1">The IAT developed by Young in 1998, is a widely used tool for assessing the 
+prevalence and severity of internet addiction. It comprises 20 self-reported 
+items, each rated on a six-point scale from 0 (“not applicable”) to 5 
+(“always”) [<xref rid="b25" ref-type="bibr">25</xref>]. The total score ranges from 0 to 100, with higher scores 
+indicating a greater severity of internet addiction. The IAT evaluates six 
+dimensions, each representing distinct symptom patterns: salience, excessive use, 
+neglect of work, anticipation, lack of control, and neglect of social life [<xref rid="b26" ref-type="bibr">26</xref>]. 
+A previous study has demonstrated that the IAT exhibits strong reliability and 
+validity among college students [<xref rid="b27" ref-type="bibr">27</xref>]. In this study, the internal consistency 
+coefficient was calculated to be 0.955.</p></sec><sec id="S3.SS2.SSS2"><title>2.2.2 Insomnia Severity Index (ISI)</title><p id="S3.SS2.SSS2.p1">The presence and severity of insomnia were assessed using the ISI, a 7-item 
+self-report measure designed to evaluate the nature, severity, and impact of 
+insomnia experienced in the past month. Each item is rated on a 5-point Likert 
+scale, ranging from 0 (no problem) to 4 (very severe problem), with total scores 
+ranging from 0 to 28. The ISI score is categorized as follows: no insomnia 
+(0–7), sub-threshold insomnia (8–14), moderate insomnia (15–21), and severe 
+insomnia (22–28) [<xref rid="b28" ref-type="bibr">28</xref>]. In this study, the Cronbach’s <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w1" alttext="\alpha{}" display="inline" overflow="scroll"><mml:mi>α</mml:mi></mml:math></inline-formula> coefficient for 
+the ISI was found to be 0.881.</p></sec><sec id="S3.SS2.SSS3"><title>2.2.3 Patient Health Questionnaire-9 (PHQ-9)</title><p id="S3.SS2.SSS3.p1">Depressive symptoms were assessed using the PHQ-9 [<xref rid="b29" ref-type="bibr">29</xref>], which is based on the 
+nine criteria for major depressive disorder as outlined in the DSM-IV. 
+Participants responded to each item using a 4-point Likert scale, with options 
+ranging from 0 (not at all) to 3 (most of the time or always), resulting in a 
+total score between 0 and 27. Higher scores reflect more severe depression, with 
+scores <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w2" alttext="\geq" display="inline" overflow="scroll"><mml:mo>≥</mml:mo></mml:math></inline-formula>5 indicating at least mild depressive symptoms; this value is 
+applied as a screening threshold rather than a diagnostic boundary. The PHQ-9 has 
+been extensively validated within the Chinese population and is regarded as a 
+reliable measure for assessing depressive symptoms [<xref rid="b30" ref-type="bibr">30</xref>]. In this study, the 
+internal consistency coefficient was 0.904.</p></sec><sec id="S3.SS2.SSS4"><title>2.2.4 Suicidal Behavior Questionnaire-Revised (SBQ-R)</title><p id="S3.SS2.SSS4.p1">Suicide risk factors were assessed using the Suicidal Behaviors Questionnaire-Revised (SBQ-R) [<xref rid="b31" ref-type="bibr">31</xref>], a self-report 
+instrument designed to evaluate: (1) the history of suicidal thoughts and 
+attempts, (2) the frequency of suicidal ideation in the past year, (3) the 
+communication of suicidal intentions, and (4) the individual’s self-perceived 
+likelihood of future suicidal behavior. The scores across all items are summed, 
+with total scores ranging from 3 to 18. Based on prior research in nonclinical 
+populations, a score <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w3" alttext="\geq" display="inline" overflow="scroll"><mml:mo>≥</mml:mo></mml:math></inline-formula>7 was used as a risk indicator for elevated 
+suicide-related behaviors. This is not equivalent to a clinical diagnosis, but 
+rather reflects increased risk in epidemiological screening. The SBQ-R is a 
+widely used tool, proven to have robust reliability and validity in assessing 
+suicidal ideation and behaviors among students [<xref rid="b32" ref-type="bibr">32</xref>]. In this study, the internal 
+consistency was deemed acceptable, with a Cronbach’s <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w4" alttext="\alpha{}" display="inline" overflow="scroll"><mml:mi>α</mml:mi></mml:math></inline-formula> of 0.767.</p></sec></sec><sec id="S3.SS3"><title>2.3 Data Analysis</title><p id="S3.SS3.p1">Descriptive statistics were generated using IBM SPSS 27.0 (IBM Corp., Armonk, 
+NY, USA). Categorical variables are presented as frequencies (N) and percentages 
+(%), while continuous variables are expressed as means and standard deviations. 
+Associations between variables were assessed using Spearman’s correlation 
+analysis.</p><p id="S3.SS3.p2">To identify distinct subgroups of internet addiction among college students, LPA 
+was performed with Mplus 8.4 (Muthén &amp; Muthén, Los Angeles, CA, USA). 
+This person-centered method classifies individuals into latent profiles based on 
+shared patterns across observed variables, offering an ecologically valid 
+representation of real-world heterogeneity [<xref rid="b33" ref-type="bibr">33</xref>]. The 20 items of the IAT served 
+as indicators. Models with an increasing number of profiles (starting from one) 
+were evaluated. Model selection was guided by the Akaike Information Criterion 
+(AIC), Bayesian Information Criterion (BIC), and sample size-adjusted BIC (aBIC), 
+with lower values indicating better fit. The Lo-Mendell-Rubin likelihood-ratio 
+test (LMRT) and the Bootstrapping likelihood-ratio test (BLRT) were used to 
+determine the optimal number of profiles; a significant <italic toggle="yes">p</italic>-value 
+(<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w5" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.05) suggests that a model with k profiles fits better than a model with k-1 
+profiles. Classification accuracy was assessed via entropy (values closer to 1 
+indicate better separation) and average posterior probabilities (AvePP).</p><p id="S3.SS3.p3">NA was implemented in R 4.4.2 (R Foundation for Statistical Computing, Vienna, 
+Austria). We first visualized partial‑correlation networks using qgraph with a 
+spring layout, treating internet‑addiction items (or dimensions) and 
+mental‑health items as separate communities. To obtain sparse and interpretable 
+graphs, edges were estimated with EBICglasso (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w6" alttext="\gamma{}" display="inline" overflow="scroll"><mml:mi>γ</mml:mi></mml:math></inline-formula> = 0.5) after computing 
+polychoric or Pearson correlations via cor_auto, depending on measurement level 
+[<xref rid="b34" ref-type="bibr">34</xref>]. Traditional centrality indices (especially strength) were derived, while 
+closeness and betweenness were interpreted cautiously due to known instability in 
+psychological networks. Bridge metrics were computed using the networktools 
+package (bridge strength, bridge betweenness, and bridge closeness) to locate 
+nodes linking different symptom communities [<xref rid="b35" ref-type="bibr">35</xref>].</p><p id="S3.SS3.p4">We assessed accuracy and stability with bootnet (Version 1.5.0, <uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://cran.r-project.org/package=bootnet">https://cran.r-project.org/package=bootnet</uri>). Precision of edge estimates was 
+examined via non‑parametric bootstraps (1000 resamples; 8 cores) to obtain 95% 
+CIs. Robustness of centrality estimates was evaluated using case‑dropping subset 
+bootstrap; the correlation‑stability (CS) coefficient was reported, with 
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w7" alttext="\geq" display="inline" overflow="scroll"><mml:mo>≥</mml:mo></mml:math></inline-formula>0.25 considered acceptable and <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w8" alttext="&gt;" display="inline" overflow="scroll"><mml:mo>&gt;</mml:mo></mml:math></inline-formula>0.50 preferred [<xref rid="b36" ref-type="bibr">36</xref>]. We also ran 
+bootstrapped difference tests to compare edges and node strengths. Between‑group 
+differences in network structure and global strength were examined with the 
+Network Comparison Test (NCT) [<xref rid="b37" ref-type="bibr">37</xref>]. Finally, a multivariate generalized 
+estimating equations (GEE) model was fitted with the IAT total score as the 
+dependent variable. Independent variables included latent profile membership, 
+insomnia, depression, and suicidality scores, with adjustments for demographic 
+and health behavior covariates.</p></sec></sec><sec id="S4"><title>3. Results</title><sec id="S4.SS1"><title>3.1 Demographic Characteristics of Participants</title><p id="S4.SS1.p1">A total of 4037 college students were invited to participate in the study. To 
+maintain the quality of responses, one attention check item was included in the 
+survey. Additionally, participants who completed the survey in under 150s were 
+excluded from the analysis. As a result, 910 participants were removed from the 
+dataset, yielding a final response rate of 77.5%. Missing data were handled 
+using a complete-case analysis (listwise deletion). The percentage of missing 
+data for each measure was minimal (less than 2%). As shown in 
+<bold>Supplementary Table 1</bold>, there were no significant demographic differences 
+between participants with complete data and those with missing data. Participants 
+provided demographic information, including age, gender, race, residence, family 
+sibling status, body mass index (BMI), smoking and alcohol use, physical 
+activity, dietary habits, and levels of internet addiction, insomnia, depression, 
+and suicidality. The study ultimately included 3127 valid responses from college 
+students, with a mean age of 19.47 years (ranging from 16 to 24). Among the 
+participants, 45.1% were male and 54.9% were female. Comprehensive demographic 
+data are presented in Table  <xref rid="S4.T1" ref-type="table">1</xref>. The correlation analysis indicated significant 
+positive relationships between internet addiction, insomnia, depression, and 
+suicidality (<bold>Supplementary Fig. 1</bold>).</p><table-wrap position="float" id="S4.T1" orientation="portrait"><label>Table 1.
+</label><caption><p><bold>Depiction of participant demographic information</bold>.</p></caption><table frame="hsides" rules="groups"><thead><tr style="border-top:1px solid #000;border-bottom:1px solid #000;"><th colspan="2" rowspan="1">Variable</th><th rowspan="1" colspan="1">Total (n = 3127)</th><th rowspan="1" colspan="1">Regular users (n = 1577)</th><th rowspan="1" colspan="1">Moderate users (n = 1100)</th><th rowspan="1" colspan="1">Addicted users (n = 450)</th><th rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w9" alttext="\chi" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup>/<italic toggle="yes">F</italic></th><th rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</th></tr></thead><tbody><tr><td colspan="2" rowspan="1">Gender</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">122.531</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w10" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Male</td><td rowspan="1" colspan="1">1410 (45.1)</td><td rowspan="1" colspan="1">865 (54.9)<sup>a</sup></td><td rowspan="1" colspan="1">390 (35.5)<sup>b</sup></td><td rowspan="1" colspan="1">155 (34.4)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Female</td><td rowspan="1" colspan="1">1717 (54.9)</td><td rowspan="1" colspan="1">712 (45.1)<sup>a</sup></td><td rowspan="1" colspan="1">710 (64.5)<sup>b</sup></td><td rowspan="1" colspan="1">295 (65.6)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Race</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">0.601</td><td rowspan="1" colspan="1">0.740</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Han</td><td rowspan="1" colspan="1">2989 (95.6)</td><td rowspan="1" colspan="1">1503 (95.3)<sup>a</sup></td><td rowspan="1" colspan="1">1055 (95.9)<sup>a</sup></td><td rowspan="1" colspan="1">431 (95.8)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Other</td><td rowspan="1" colspan="1">138 (4.4)</td><td rowspan="1" colspan="1">74 (4.7)<sup>a</sup></td><td rowspan="1" colspan="1">45 (4.1)<sup>a</sup></td><td rowspan="1" colspan="1">19 (4.2)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Residence</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">5.076</td><td rowspan="1" colspan="1">0.079</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Urban</td><td rowspan="1" colspan="1">1042 (33.3)</td><td rowspan="1" colspan="1">554 (35.1)<sup>a</sup></td><td rowspan="1" colspan="1">341 (31.0)<sup>a</sup></td><td rowspan="1" colspan="1">147 (32.7)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Rural</td><td rowspan="1" colspan="1">2085 (66.7)</td><td rowspan="1" colspan="1">1023 (64.9)<sup>a</sup></td><td rowspan="1" colspan="1">759 (69.0)<sup>a</sup></td><td rowspan="1" colspan="1">303 (67.3)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Family sibling status</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">15.056</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w11" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Only child</td><td rowspan="1" colspan="1">929 (29.7)</td><td rowspan="1" colspan="1">516 (32.7)<sup>a</sup></td><td rowspan="1" colspan="1">284 (25.8)<sup>b</sup></td><td rowspan="1" colspan="1">129 (28.7)<sup>a,b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Non-only child</td><td rowspan="1" colspan="1">2198 (70.3)</td><td rowspan="1" colspan="1">1061 (67.3)<sup>a</sup></td><td rowspan="1" colspan="1">816 (74.2)<sup>b</sup></td><td rowspan="1" colspan="1">321 (71.3)<sup>a,b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">BMI</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">8.301</td><td rowspan="1" colspan="1">0.081</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Low weight</td><td rowspan="1" colspan="1">471 (15.1)</td><td rowspan="1" colspan="1">210 (13.3)<sup>a</sup></td><td rowspan="1" colspan="1">180 (16.4)<sup>a,b</sup></td><td rowspan="1" colspan="1">81 (18.0)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Normal</td><td rowspan="1" colspan="1">1945 (62.2)</td><td rowspan="1" colspan="1">1000 (63.4)<sup>a</sup></td><td rowspan="1" colspan="1">676 (61.5)<sup>a</sup></td><td rowspan="1" colspan="1">269 (59.8)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Overweight/obesity</td><td rowspan="1" colspan="1">711 (22.7)</td><td rowspan="1" colspan="1">367 (23.3)<sup>a</sup></td><td rowspan="1" colspan="1">244 (22.2)<sup>a</sup></td><td rowspan="1" colspan="1">100 (22.2)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Smoking status</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">13.565</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w12" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Yes</td><td rowspan="1" colspan="1">225 (7.2)</td><td rowspan="1" colspan="1">140 (8.9)<sup>a</sup></td><td rowspan="1" colspan="1">59 (5.4)<sup>b</sup></td><td rowspan="1" colspan="1">26 (5.8)<sup>a,b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">No</td><td rowspan="1" colspan="1">2902 (92.8)</td><td rowspan="1" colspan="1">1437 (91.1)<sup>a</sup></td><td rowspan="1" colspan="1">1041 (94.6)<sup>b</sup></td><td rowspan="1" colspan="1">424 (94.2)<sup>a,b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Alcohol status</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">4.071</td><td rowspan="1" colspan="1">0.131</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Yes</td><td rowspan="1" colspan="1">618 (19.8)</td><td rowspan="1" colspan="1">334 (21.2)<sup>a</sup></td><td rowspan="1" colspan="1">200 (18.2)<sup>a</sup></td><td rowspan="1" colspan="1">84 (18.7)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">No</td><td rowspan="1" colspan="1">2509 (80.2)</td><td rowspan="1" colspan="1">1243 (78.8)<sup>a</sup></td><td rowspan="1" colspan="1">900 (81.8)<sup>a</sup></td><td rowspan="1" colspan="1">366 (81.3)<sup>a</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Physical activity</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">156.770</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w13" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Low</td><td rowspan="1" colspan="1">171 (5.5)</td><td rowspan="1" colspan="1">64 (4.1)<sup>a</sup></td><td rowspan="1" colspan="1">58 (5.3)<sup>a</sup></td><td rowspan="1" colspan="1">49 (10.9)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Moderate</td><td rowspan="1" colspan="1">2037 (65.1)</td><td rowspan="1" colspan="1">905 (57.4)<sup>a</sup></td><td rowspan="1" colspan="1">797 (72.5)<sup>b</sup></td><td rowspan="1" colspan="1">335 (74.4)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">High</td><td rowspan="1" colspan="1">919 (29.4)</td><td rowspan="1" colspan="1">608 (38.6)<sup>a</sup></td><td rowspan="1" colspan="1">245 (22.3)<sup>b</sup></td><td rowspan="1" colspan="1">66 (14.7)<sup>c</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">Regularity of meals</td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">90.965</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w14" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Irregular</td><td rowspan="1" colspan="1">586 (18.7)</td><td rowspan="1" colspan="1">245 (15.5)<sup>a</sup></td><td rowspan="1" colspan="1">197 (17.9)<sup>a</sup></td><td rowspan="1" colspan="1">144 (32.0)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Generally regular</td><td rowspan="1" colspan="1">2165 (69.2)</td><td rowspan="1" colspan="1">1088 (69.0)<sup>a</sup></td><td rowspan="1" colspan="1">799 (72.6)<sup>a</sup></td><td rowspan="1" colspan="1">278 (61.8)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Regular</td><td rowspan="1" colspan="1">376 (12.0)</td><td rowspan="1" colspan="1">244 (15.5)<sup>a</sup></td><td rowspan="1" colspan="1">104 (9.5)<sup>b</sup></td><td rowspan="1" colspan="1">28 (6.2)<sup>b</sup></td><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1"/></tr><tr><td colspan="2" rowspan="1">ISI score</td><td rowspan="1" colspan="1">4.66 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w15" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 4.38</td><td rowspan="1" colspan="1">3.02 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w16" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 3.57<sup>a</sup></td><td rowspan="1" colspan="1">5.58 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w17" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 3.87<sup>b</sup></td><td rowspan="1" colspan="1">8.16 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w18" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 5.31<sup>c</sup></td><td rowspan="1" colspan="1">337.719</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w19" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr><td colspan="2" rowspan="1">PHQ-9 score</td><td rowspan="1" colspan="1">5.56 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w20" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 4.87</td><td rowspan="1" colspan="1">3.39 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w21" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 3.91<sup>a</sup></td><td rowspan="1" colspan="1">6.68 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w22" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 4.04<sup>b</sup></td><td rowspan="1" colspan="1">10.44 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w23" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 5.29<sup>c</sup></td><td rowspan="1" colspan="1">559.697</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w24" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr><tr style="border-bottom:1px solid #000;"><td colspan="2" rowspan="1">SBQ-R score</td><td rowspan="1" colspan="1">4.13 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w25" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 2.06</td><td rowspan="1" colspan="1">3.49 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w26" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 1.32<sup>a</sup></td><td rowspan="1" colspan="1">4.46 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w27" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 2.14<sup>b</sup></td><td rowspan="1" colspan="1">5.58 <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w28" alttext="\pm" display="inline" overflow="scroll"><mml:mo>±</mml:mo></mml:math></inline-formula> 2.89<sup>c</sup></td><td rowspan="1" colspan="1">233.044</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w29" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td></tr></tbody></table><table-wrap-foot><fn><p>Note: BMI, body mass index; ISI, Insomnia severity index; PHQ-9, Patient health 
+questionnaire-9; SBQ-R, Suicidal behavior questionnaire-revised. <sup>a</sup>, <sup>b</sup>, 
+and <sup>c</sup> indicate homogeneous subgroups determined by post-hoc pairwise 
+comparisons after Bonferroni adjustment. Categories sharing the same letter are 
+not significantly different at the 0.05 level (adjusted <italic toggle="yes">p</italic>-value). 
+Unadjusted <italic toggle="yes">p</italic>-values are shown in the <italic toggle="yes">p</italic> column.</p></fn></table-wrap-foot></table-wrap></sec><sec id="S4.SS2"><title>3.2 LPA for College Students</title><p id="S4.SS2.p1">In this study, the 20 items of IAT were used as observed variables, and 
+potential profile models with 1 to 5 profiles were tested. The fit indices for 
+these models are shown in Table <xref rid="S4.T2" ref-type="table">2</xref>. With the addition of more profiles, the fit 
+indices (AIC, BIC, and aBIC) showed a continuous decline, indicating better model fit. Nevertheless, in the 
+four- and five-profile solutions, the smallest group comprised less than 5% of 
+the sample. Balancing statistical fit with practical relevance, the three-profile 
+model was identified as the most suitable representation of the data. This model 
+yields an entropy value of 0.957, which reflects a high level of classification 
+accuracy. Furthermore, we validated the classification quality by calculating the 
+AvePP: the AvePP values for the three classes were 0.971, 0.987, and 0.987, 
+respectively, with corresponding misclassification rates all below 3%, 
+supporting the reliability of the classification. Model stability analysis 
+revealed that under the setting of 200 random starts and 10 final optimizations, 
+the best log-likelihood value (–150,910.870) was consistently replicated across 
+multiple runs, ruling out issues of local maxima.</p><table-wrap position="float" id="S4.T2" orientation="portrait"><label>Table 2.
+</label><caption><p><bold>Model fit indices for profile solutions</bold>.</p></caption><table frame="hsides" rules="groups"><thead><tr style="border-top:1px solid #000;border-bottom:1px solid #000;"><th rowspan="1" colspan="1">Number of profiles</th><th rowspan="1" colspan="1">AIC</th><th rowspan="1" colspan="1">BIC</th><th rowspan="1" colspan="1">aBIC</th><th rowspan="1" colspan="1">Entropy</th><th rowspan="1" colspan="1">LMRT</th><th rowspan="1" colspan="1">BLRT</th><th rowspan="1" colspan="1">Proportion</th></tr></thead><tbody><tr><td rowspan="1" colspan="1">1</td><td rowspan="1" colspan="1">187,022.324</td><td rowspan="1" colspan="1">187,264.237</td><td rowspan="1" colspan="1">187,137.141</td><td rowspan="1" colspan="1">-</td><td rowspan="1" colspan="1">-</td><td rowspan="1" colspan="1">-</td><td rowspan="1" colspan="1">-</td></tr><tr><td rowspan="1" colspan="1">2</td><td rowspan="1" colspan="1">159,831.788</td><td rowspan="1" colspan="1">160,200.705</td><td rowspan="1" colspan="1">160,006.883</td><td rowspan="1" colspan="1">0.963</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w30" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w31" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td><td rowspan="1" colspan="1">2132/995</td></tr><tr><td rowspan="1" colspan="1">3</td><td rowspan="1" colspan="1">150,910.870</td><td rowspan="1" colspan="1">151,406.792</td><td rowspan="1" colspan="1">151,146.244</td><td rowspan="1" colspan="1">0.957</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w32" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w33" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td><td rowspan="1" colspan="1">1577/1100/450</td></tr><tr><td rowspan="1" colspan="1">4</td><td rowspan="1" colspan="1">147,519.687</td><td rowspan="1" colspan="1">148,142.613</td><td rowspan="1" colspan="1">147,815.340</td><td rowspan="1" colspan="1">0.944</td><td rowspan="1" colspan="1">0.176</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w34" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td><td rowspan="1" colspan="1">1406/604/967/150</td></tr><tr style="border-bottom:1px solid #000;"><td rowspan="1" colspan="1">5</td><td rowspan="1" colspan="1">145,728.288</td><td rowspan="1" colspan="1">146,478.218</td><td rowspan="1" colspan="1">146,084.219</td><td rowspan="1" colspan="1">0.930</td><td rowspan="1" colspan="1">0.084</td><td rowspan="1" colspan="1"><inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w35" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula>0.001</td><td rowspan="1" colspan="1">860/1281/566/352/68</td></tr></tbody></table><table-wrap-foot><fn><p>AIC, Akaike Information Criterion; BIC, Bayesian Information Criterion; aBIC, 
+sample size-adjusted BIC; LMRT, Lo-Mendell-Rubin likelihood-ratio test; BLRT, 
+Bootstrapping likelihood-ratio test.</p></fn></table-wrap-foot></table-wrap><p id="S4.SS2.p2">As depicted in Fig. <xref rid="S4.F1" ref-type="fig">1</xref>, the first profile, comprising 50.4% of students, shows 
+the lowest average scores on the 20 items and is termed the “regular users”. 
+The second profile, representing 35.2% of students, is characterized by moderate 
+scores across all 20 items of internet addiction and is labeled the “moderate 
+users”. The third profile, consisting of 14.4% of students, exhibits the 
+highest scores, indicating a higher risk of problematic internet use, and is 
+referred to as the “addicted users”. We provide detailed fit index trend plots 
+(<bold>Supplementary Fig. 2</bold>) and profile mean plots (<bold>Supplementary 
+Fig. 3</bold>) in the supplementary materials.</p><fig position="float" id="S4.F1" orientation="portrait"><label>Fig. 1.
+</label><caption><p>
+<bold>The scoring characteristics of three profiles in 20-item 
+behaviors of internet addiction</bold>.
+</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="S4.F1.g1" position="float" orientation="portrait" xlink:href="2757-8038-27-4-46397-g1.webp"><?image-name 2757-8038-27-4-46397-g1.webp?><?image-size 55134?><?image-md5 0b3cca2890c8d3f57377444137f5977f?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 990?><?image-original-width 1600?><?image-scaled-height 990?><?image-scaled-width 1600?><?image-cloudpmc-urn urn:cdn:blobs/5915/13540041/0b3cca2890c8/2757-8038-27-4-46397-g1.webp?><?thumb-name 2757-8038-27-4-46397-g1.gif?><?thumb-size 5482?><?thumb-md5 6fc2063eed69e71c233c23feea7098a4?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 124?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/5915/13540041/6fc2063eed69/2757-8038-27-4-46397-g1.gif?></graphic></fig></sec><sec id="S4.SS3"><title>3.3 Cross-Class Comparisons</title><p id="S4.SS3.p1">We examined sociodemographic differences among the three groups. Statistically 
+significant variations were found in gender (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w36" alttext="\chi{}" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup> = 122.531, 
+<italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w37" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001), family sibling status (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w38" alttext="\chi{}" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup> = 15.056, 
+<italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w39" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001), smoking status (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w40" alttext="\chi{}" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup> = 13.565, 
+<italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w41" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001), physical activity (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w42" alttext="\chi{}" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup> = 156.770, 
+<italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w43" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001) and regularity of meals (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w44" alttext="\chi{}" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup> = 90.965, 
+<italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w45" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001). To explore differences in insomnia, depression, and 
+suicidality across the groups, we performed ANOVAs on the total scores of the 
+ISI, PHQ-9, and SBQ-R, with the results shown in Table <xref rid="S4.T1" ref-type="table">1</xref>. Significant differences 
+in the total scores of the three scales emerged across three classes. 
+<italic toggle="yes">Post hoc</italic> comparisons revealed that the “addicted users” (class 3) had 
+notably higher scores for insomnia, depression, and suicidality (all <italic toggle="yes">p</italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w46" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001). 
+</p></sec><sec id="S4.SS4"><title>3.4 Network Analysis of Internet Addiction</title><p id="S4.SS4.p1">Fig. <xref rid="S4.F2" ref-type="fig">2</xref> presented the network diagram illustrating the conditional associations 
+among the 20 items of the IAT scale for the “addicted users” group. Each circle 
+in the diagram represents a node corresponding to an item, and the edges indicate 
+the strength of the associations between these nodes. The meaning of each node 
+abbreviation is explained in <bold>Supplementary Table 2</bold>. The edge linking 
+node IAT1 “stay online longer than intended” and node IAT2 “neglect household 
+chores” has the strongest association (edge weight = 0.416). Node IAT16 (“lack 
+of self-control when online”) exhibited the highest strength centrality, 
+indicating a strong positive association with other symptoms and positioning it 
+as a key symptom within the network. Node IAT12 (“life is boring without the 
+internet”) exhibited the highest closeness, indicating its significant role in 
+linking otherwise unrelated symptoms within the network. Additionally, node IAT12 
+ranked highest in betweenness centrality, highlighting its function as a key 
+mediator, connecting different symptoms and acting as a bridge within the 
+network. The strength values for all nodes in the network was displayed in 
+<bold>Supplementary Fig. 4</bold>, and no statistical difference was discovered for 
+strength between the nodes IAT16 and IAT2. The edge stability assessment showed 
+minimal overlap, suggesting that the network demonstrated high stability 
+(<bold>Supplementary Fig. 5</bold>). The centrality stability was preferable in this 
+network, as the CS coefficients for strength was 0.673 (<bold>Supplementary 
+Fig. 6</bold>).</p><fig position="float" id="S4.F2" orientation="portrait"><label>Fig. 2.
+</label><caption><p><bold>Network structure of internet addiction</bold>. Blue edges constitute 
+positive partial correlations between variables. The edge thickness represents 
+the strength of the association between symptom nodes. Centrality (Z score) of 
+network was shown in right panel. IAT, Internet Addiction Test.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="S4.F2.g1" position="float" orientation="portrait" xlink:href="2757-8038-27-4-46397-g2.webp"><?image-name 2757-8038-27-4-46397-g2.webp?><?image-size 71166?><?image-md5 624bc21896a437e191b9046820144e8a?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 789?><?image-original-width 1600?><?image-scaled-height 789?><?image-scaled-width 1600?><?image-cloudpmc-urn urn:cdn:blobs/5915/13540041/624bc21896a4/2757-8038-27-4-46397-g2.webp?><?thumb-name 2757-8038-27-4-46397-g2.gif?><?thumb-size 8233?><?thumb-md5 0096fc67f217167d24a37ec2ab2c7be5?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 99?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/5915/13540041/0096fc67f217/2757-8038-27-4-46397-g2.gif?></graphic></fig></sec><sec id="S4.SS5"><title>3.5 Network Analysis of Internet Addiction and Mental Disorders</title><p id="S4.SS5.p1">Because the comorbidity network combining internet‑addiction and mental‑health 
+symptoms would include around 40 nodes, exceeding typical recommendations for 
+sample sizes near 250–350 for networks of this complexity [<xref rid="b38" ref-type="bibr">38</xref>], and our 
+addicted‑user subgroup comprised 450 participants, we prioritized model 
+parsimony. Specifically, rather than entering all 20 IAT items, we aggregated 
+them into the instrument’s six commonly used dimensions (salience, excessive use, 
+neglect of work, anticipation, lack of control, and neglect of social life) and 
+used these as the internet‑addiction community. The resulting network structure 
+for internet addiction, insomnia, depression, and suicidality was illustrated in 
+Fig. <xref rid="S4.F3" ref-type="fig">3</xref>.</p><fig position="float" id="S4.F3" orientation="portrait"><label>Fig. 3.
+</label><caption><p><bold>Network structure of internet addiction and mental disorders</bold>. 
+Blue edges constitute positive partial correlations between variables. The edge 
+thickness represents the strength of the association between symptom nodes.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="S4.F3.g1" position="float" orientation="portrait" xlink:href="2757-8038-27-4-46397-g3.webp"><?image-name 2757-8038-27-4-46397-g3.webp?><?image-size 146214?><?image-md5 9bbd754d6b629177b38dc4fdf19a0a78?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1322?><?image-original-width 1600?><?image-scaled-height 1322?><?image-scaled-width 1600?><?image-cloudpmc-urn urn:cdn:blobs/5915/13540041/9bbd754d6b62/2757-8038-27-4-46397-g3.webp?><?thumb-name 2757-8038-27-4-46397-g3.gif?><?thumb-size 12857?><?thumb-md5 f713888745d1c33bdd8a2d6358c579a9?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 165?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/5915/13540041/f713888745d1/2757-8038-27-4-46397-g3.gif?></graphic></fig><p id="S4.SS5.p2">Within the insomnia community, the strongest edge connected I6 (“noticeability 
+of impairment”) and I7 (“distress caused by sleep problems”) (edge weight = 
+0.408). In the depression community, the strongest link was between P1 
+(“anhedonia”) and P4 (“fatigue”) (edge weight = 0.288). For suicidality, the 
+strongest connection was between S2 (“frequency of past-year suicidal 
+ideation”) and S4 (“self-perceived likelihood of suicide”) (edge weight = 
+0.273). The strongest cross-community edges were between S2 (suicidality) and P9 
+(“suicidal thoughts”) (edge weight = 0.289), followed by node I1 “severity of 
+sleep–onset (initial)” and node P3 “trouble sleeping” (edge weight = 0.182).</p><p id="S4.SS5.p3">Centrality analysis (<bold>Supplementary Fig. 7</bold>) identified P4 (“fatigue”) 
+and I2 (“sleep maintenance difficulty”) as the most central nodes in the 
+overall network, based on their high rankings across strength, betweenness, and 
+closeness indices. A difference test for strength indicated no significant 
+difference between these two nodes (<bold>Supplementary Fig. 8</bold>). Bridge 
+centrality analysis (Fig. <xref rid="S4.F4" ref-type="fig">4</xref>) pinpointed key symptoms connecting the mental 
+disorder communities to internet addiction. Specifically, P3 (“trouble 
+sleeping”) was the primary bridge node from depression, S2 (“frequency of 
+past-year suicidal ideation”) from suicidality, and I2 (“sleep maintenance 
+difficulty”) from insomnia. Thus, P3, S2, and I2 were identified as critical 
+bridge symptoms linking mental disorders to internet addiction. Difference tests 
+for bridge strength are detailed in <bold>Supplementary Fig. 9</bold>.</p><fig position="float" id="S4.F4" orientation="portrait"><label>Fig. 4.
+</label><caption><p>
+<bold>Bridge centrality indices of the network between internet 
+addiction and mental disorders</bold>.
+</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="S4.F4.g1" position="float" orientation="portrait" xlink:href="2757-8038-27-4-46397-g4.webp"><?image-name 2757-8038-27-4-46397-g4.webp?><?image-size 46452?><?image-md5 6f5c68ee07ef9fc18498b28e0bfbfef8?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1372?><?image-original-width 1600?><?image-scaled-height 1372?><?image-scaled-width 1600?><?image-cloudpmc-urn urn:cdn:blobs/5915/13540041/6f5c68ee07ef/2757-8038-27-4-46397-g4.webp?><?thumb-name 2757-8038-27-4-46397-g4.gif?><?thumb-size 8109?><?thumb-md5 83879205a73e4af60b56212fe18eb6ef?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 171?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/5915/13540041/83879205a73e/2757-8038-27-4-46397-g4.gif?></graphic></fig><p id="S4.SS5.p4"><bold>Supplementary Fig. 10</bold> illustrated that the edge weights in the current 
+sample were consistent with those in the bootstrapped samples and the 
+bootstrapped 95% CIs were narrow, indicating a good accuracy of the network 
+model. Stability was also satisfactory, with CS coefficients for both traditional 
+strength and bridge strength reaching 0.673 (<bold>Supplementary Figs. 11</bold>,<bold>12</bold>), 
+exceeding the recommended threshold of 0.5.</p></sec><sec id="S4.SS6"><title>3.6 Network Comparison</title><p id="S4.SS6.p1">We conducted a NCT to further explore the symptom characteristics of networks 
+among college students with varying profiles of internet addiction. Significant 
+differences in the global strength of the internet addiction networks were 
+observed across the three groups, with values of 10.391 for “regular users” 
+(class 1), 11.627 for “moderate users” (class 2), and 11.148 for “addicted 
+users” (class3) (class 1 vs. class 2, <italic toggle="yes">p</italic> = 0.010; class 2 vs. class 3, 
+<italic toggle="yes">p</italic> = 0.208; class 1 vs. class 3, <italic toggle="yes">p</italic> = 0.010). Additionally, we 
+compared the symptom networks between subgroups of male (n = 155) and female (n = 
+295) students, as well as between only child (n = 129) and non-only child (n = 
+321). No significant differences in global network strength were found between 
+these groups (both <italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w47" alttext="&gt;" display="inline" overflow="scroll"><mml:mo>&gt;</mml:mo></mml:math></inline-formula> 0.05). It is worth noting that only covariates 
+with sample sizes greater than 100 were included in the analysis to ensure 
+sufficient statistical power.</p></sec><sec id="S4.SS7"><title>3.7 Multivariate GEE Analysis</title><p id="S4.SS7.p1">To validate the latent profiles and complement the network analysis from a 
+population-averaged perspective, we performed a GEE analysis with the IAT total 
+score as the dependent variable. As presented in <bold>Supplementary Table 3</bold>, 
+the LPA profile emerged as the strongest predictor of internet addiction severity 
+after adjusting for demographics and health behaviors. Compared to the “Regular 
+Users” profile, the “Moderate Users” had a significantly higher IAT score 
+(<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w48" alttext="\beta{}" display="inline" overflow="scroll"><mml:mi>β</mml:mi></mml:math></inline-formula> = 8.52, 95% CI: 6.89–10.15, <italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w49" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001), and the 
+“Addicted Users” profile demonstrated the largest increase (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w50" alttext="\beta{}" display="inline" overflow="scroll"><mml:mi>β</mml:mi></mml:math></inline-formula> = 21.73, 
+95% CI: 19.24–24.22, <italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w51" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001). The clinical scale scores for 
+insomnia, depression, and suicidality, all showed significant positive 
+associations with the IAT score (all <italic toggle="yes">p</italic>-values <inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w52" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001).</p></sec></sec><sec id="S5"><title>4. Discussion</title><p id="S5.p1">To the best of our knowledge, this study is the first to explore the 
+interrelationships of mental disorders symptoms with internet addiction among 
+college students using a combination of LPA and NA. Based on their patterns of 
+internet use, the students were classified into three distinct profiles including 
+“regular users”, “moderate users”, and “addicted users”. Internet addiction 
+and mental disorders symptoms differed significantly across the subgroups. The 
+“addicted users” group exhibited the most pronounced symptoms of insomnia, 
+depression, and suicidality. Additionally, the NA identified IAT 16 (“lack of 
+self-control when being online”) as the central node of the addicted user 
+profile, and P3 (“trouble sleeping”), S2 (“frequency of suicidal ideation in 
+the past year”), and I2 (“sleep maintenance (middle)”) were bridge nodes 
+linking depression, insomnia and suicidality symptoms with internet addiction. 
+Identifying central and bridging symptoms enhances our understanding of the 
+comorbidity between internet addiction and mental disorders. These symptoms could 
+be recognized as potential critical indicators for early detection and targeted 
+intervention, warranting further investigation in longitudinal and interventional 
+studies.</p><p id="S5.p2">Compared to previous studies, the present study reported a higher prevalence of 
+internet addiction, and this discrepancy can be attributed to the fact that 
+earlier studies predominantly focused on adolescents populations [<xref rid="b39" ref-type="bibr">39</xref>] and social 
+media use [<xref rid="b40" ref-type="bibr">40</xref>] within a broader framework. In contrast, our study specifically 
+targeted college students, which led to variations in the study population, 
+measurement tools, and other influencing factors. The 3-class model of internet 
+addiction observed in the Chinese college student population closely mirrored 
+earlier findings from a large sample of Chinese adolescents [<xref rid="b41" ref-type="bibr">41</xref>], implying itself 
+as an appropriate classification for understanding internet use among young 
+Chinese individuals. In our research, although three profiles showed relatively 
+parallel paths, their characteristics were indeed discriminant. The “regular 
+user” profile, representing 50.4% of the participants, had one peak value in 
+item 9 (“alert when asked about online”) and scored lower than the other two 
+profiles in each item. The “moderate users” profile, comprising 35.2% of the 
+participants, had higher scores on item 1 (“stay online longer than intended”) 
+and item 9. The “addicted users” profile, comprising 14.4% of the 
+participants, scored higher than the other profiles on each item. The differences 
+observed among the three profiles suggest that internet addiction among college 
+students is a heterogeneous phenomenon. Interestingly, we observed that 
+“moderate users” spent considerable time online (item 1) and remained alert 
+during their internet activities (item 9), yet they reported relatively low 
+levels of negative emotions (item 20). This finding suggests that, despite their 
+high levels of internet engagement, these individuals did not experience the 
+usual negative effects commonly linked to excessive use, nor did they display 
+more pronounced symptoms of insomnia, depression, or suicidality. This phenomenon 
+could be explained by the evolving role of the internet as an indispensable part 
+of daily life, leading to an increase in both the frequency and duration of its 
+usage. Recent findings by Fournier and colleagues [<xref rid="b42" ref-type="bibr">42</xref>] align with our research, 
+proposing that extended online hours and concerns about privacy may be secondary 
+factors in internet addiction, rather than core components. Consequently, a 
+greater emphasis should be placed on addressing the negative impacts of internet 
+usage to avoid pathologizing internet engagement.</p><p id="S5.p3">Core symptoms are the most impactful indicators of a disorder, as they have the 
+ability to trigger other symptoms and contribute to the progression of mental 
+health issues [<xref rid="b43" ref-type="bibr">43</xref>]. Overall, identifying these central symptoms is crucial for 
+effectively directing clinical interventions [<xref rid="b44" ref-type="bibr">44</xref>]. Our study identified IAT16 
+(“lack of self-control when being online”) and IAT2 (“neglect household 
+chores”) as central symptoms of internet addiction among college students. This 
+contrasts with previous research on internet addiction in adolescents and young 
+adults, which highlighted IAT6 (“grades or school work suffer”) and IAT8 (“job 
+performance or productivity suffer”) as core symptoms [<xref rid="b45" ref-type="bibr">45</xref>]. This discrepancy may 
+be attributed to developmental differences between populations. Compared to 
+adolescents who are under stricter academic supervision, college students 
+experience greater autonomy and different responsibilities, making 
+self-regulation challenges (rather than direct academic consequences) more 
+salient in manifesting internet addiction. College students generally have 
+greater access to the internet and more free time compared to adolescents, 
+particularly high school students. In some cases, internet use is even encouraged 
+due to online courses and assignments. Furthermore, college students face less 
+stringent supervision and academic pressure than high school students, and they 
+are not burdened by the financial demands of work. Psychologically, the 
+developmental stage of college students—characterized by a search for identity 
+and the formation of meaningful relationships—may additionally distinguishes 
+them from adolescents. Interestingly, lack of self-control and neglect household 
+chores appeared to play a key role in the development of internet addiction of 
+college students. Previous research has shown that individuals with poor time 
+management and self-control skills often find the internet to be a compelling 
+escape from their demanding routines [<xref rid="b46" ref-type="bibr">46</xref>]. Additionally, people suffering from 
+internet addiction tend to exhibit low self-esteem, heightened feelings of 
+loneliness, and inadequate social skills [<xref rid="b47" ref-type="bibr">47</xref>]. The anonymity offered by the 
+internet facilitates easier social interaction, which can be particularly 
+appealing for those with internet addiction, as their social needs are often 
+unmet in real-life situations [<xref rid="b48" ref-type="bibr">48</xref>]. This reliance on the virtual world for social 
+fulfillment can result in individuals neglecting their real-world interactions, 
+leading to excessive internet use and procrastination. In line with the practical 
+implications suggested by our network findings, Cognitive behavioral therapy 
+(CBT) may prove effective for students struggling with internet addiction, as 
+they often hold the belief that life without online activities will feel dull and 
+unfulfilling, which contributes to their difficulty in controlling internet use. 
+Previous research has demonstrated that CBT can help reduce excessive internet 
+usage, enhance time management skills, and promote emotional stability [<xref rid="b49" ref-type="bibr">49</xref>].</p><p id="S5.p4">The network analysis offered symptom-level insights into the link between 
+internet addiction and mental disorders, identifying sleep-related issues 
+(“trouble sleeping” and “sleep maintenance [middle]”) as bridging symptoms 
+between the two. In line with prior findings [<xref rid="b50" ref-type="bibr">50</xref>], students with higher internet 
+addiction scores reported shorter sleep duration. Drawing on the displacement 
+hypothesis [<xref rid="b51" ref-type="bibr">51</xref>], excessive internet use may replace protective real-life 
+activities such as sleep, resulting in reduced sleep time and poorer sleep 
+quality, thereby increasing vulnerability to psychological symptoms. However, 
+improving sleep maintenance can help mitigate the adverse effects of internet 
+addiction. Notably, promoting an earlier bedtime could extend sleep duration by 
+approximately half an hour per night [<xref rid="b52" ref-type="bibr">52</xref>]. This finding suggests that encouraging 
+earlier bedtimes and allowing for longer recovery sleep on weekends might be 
+effective strategies to counteract the negative impacts of excessive internet use 
+[<xref rid="b53" ref-type="bibr">53</xref>]. Consequently, sleep-related issues represent critical and pragmatic 
+intervention points for preventing the comorbidity progression. Practical 
+applications could include integrating sleep hygiene education and 
+cognitive-behavioral techniques for insomnia (CBT-I) into standard intervention 
+programs for students with internet addiction. Improving “sleep maintenance”, 
+for instance, could act as a protective barrier, potentially disrupting the 
+pathway from internet addiction to depression and suicidality. This approach 
+aligns with the principle of parsimony in intervention design, as targeting a few 
+key bridge symptoms may yield broad benefits across the entire comorbidity 
+network. Furthermore, the study identifies a specific symptom of 
+suicidality-frequency of suicidal ideation in the past year, also as bridge 
+between internet addiction and mental disorders. There are several possible 
+explanations for the direct link between internet addiction and suicidal 
+ideation. First, the anonymity provided by the internet increases the likelihood 
+of individuals with internet addiction being exposed to suicidal content or 
+experiences [<xref rid="b54" ref-type="bibr">54</xref>]. Repeated exposure to such material may lead individuals to 
+imitate suicidal ideation in the real world. Second, the phenomenon of 
+de-individuation, which is common in online interactions, can diminish 
+self-awareness, reduce concerns about social judgment, and lower the threshold 
+for engaging in harmful behaviors such as suicide [<xref rid="b55" ref-type="bibr">55</xref>]. In this environment, 
+individuals may be less aware of or less sensitive to the negative consequences 
+of suicidal actions due to changes in cognitive control processes [<xref rid="b56" ref-type="bibr">56</xref>]. Lastly, 
+the factors contributing to pathological behavior often overlap. As mentioned 
+above, poor sleep quality, a common issue in internet addiction, may also 
+exacerbate suicidal ideation among affected students. Our finding highlights the 
+potential role of internet addiction in exacerbating mental disorders by 
+affecting individuals’ sleep quality and emotional states. Specifically, 
+prolonged internet addiction can lead to insufficient or disrupted sleep, which 
+in turn increases the risk of depression. Suicidal ideation, in particular, may 
+reflect the emotional distress and psychological pressure experienced by 
+individuals, suggesting that those with internet addiction may lack effective 
+coping mechanisms when faced with real-life challenges [<xref rid="b57" ref-type="bibr">57</xref>].</p><p id="S5.p5">While demographic analysis revealed significant gender distribution differences 
+across user groups (<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w53" alttext="\chi{}" display="inline" overflow="scroll"><mml:mi>χ</mml:mi></mml:math></inline-formula><sup>2</sup> = 122.531, <italic toggle="yes">p </italic>
+<inline-formula><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" id="w54" alttext="&lt;" display="inline" overflow="scroll"><mml:mo>&lt;</mml:mo></mml:math></inline-formula> 0.001), the 
+network comparison test demonstrated no significant gender differences in global 
+network strength among addicted users. The absence of gender differences in 
+network structure might reflect that once students develop problematic internet 
+use patterns, the core mechanisms (particularly “lack of self-control” as the 
+central symptom) become similar across genders, despite potential differences in 
+initial susceptibility or usage preferences.</p><sec id="S5.SS1"><title>Strengths and Limitations</title><p id="S5.SS1.p1">This study offers several notable strengths. Firstly, stratified random sampling 
+ensured a representative college student sample, enhancing the reliability and 
+generalizability of the findings. Secondly, the survey-based methodology enabled 
+large-scale data collection, encompassing students from a range of academic 
+disciplines. This approach broadens our understanding of the relationship between 
+internet addiction and mental health disorders in this population. Thirdly, and 
+most importantly, this study employs a novel, two-stage analytical approach that 
+integrates LPA and NA. This methodological innovation addresses a key limitation 
+of prior research. We first used LPA to move beyond treating the population as 
+homogeneous, successfully identifying a distinct, high-risk subgroup of students 
+with problematic internet use patterns. Subsequently, applying NA to this precise 
+subgroup allowed us to deconstruct the comorbidity architecture at a symptom 
+level. This unique combination enabled the identification of not only central 
+symptoms within internet addiction but, more critically, the bridge symptoms that 
+directly connect it to insomnia, depression, and suicidality. This provides a 
+mechanistic explanation for comorbidity and highlights precise targets for future 
+interventions. Additionally, the use of the IAT questionnaire, which is 
+well-validated for assessing internet addiction in the daily lives of Chinese 
+college students, proved advantageous. Finally, the study addresses a pressing 
+contemporary issue by exploring the connections between internet addiction and 
+mental health, providing valuable insights that contribute to the ongoing 
+dialogue and inform the development of potential interventions.</p><p id="S5.SS1.p2">Despite the strengths of this study, there are several limitations that should 
+be addressed in future research. First, the cross-sectional design restricts the 
+ability to draw conclusions about causal relationships between internet addiction 
+and mental disorders. Longitudinal studies would be valuable in understanding how 
+internet addiction may affect mental health over time. Additionally, the reliance 
+on self-report data may introduce social desirability bias and common method 
+bias. To reduce these limitations, future studies could incorporate objective 
+measures alongside self-reports. Furthermore, our sample was recruited from four 
+universities in a single city in Eastern China, which may limit the 
+generalizability of the findings to other regions (e.g., Central or Western 
+China) or types of institutions (e.g., vocational colleges). Future studies 
+should include more geographically and institutionally diverse samples to enhance 
+external validity. Lastly, our study examined internet addiction in a general 
+context and did not account for platform-specific heterogeneity. Different online 
+platforms (e.g., short-video, social media, gaming, learning) serve distinct 
+functions and are driven by varied user motivations. Our generalized measure 
+could not capture these nuances. Future research should, therefore, investigate 
+problematic usage by collecting platform-specific metrics (e.g., duration, 
+frequency, engagement patterns on specific apps) and underlying motivations to 
+offer a more nuanced understanding of how different digital environments 
+contribute to comorbidity mechanisms. Based on our findings, we plan to conduct a 
+12-month longitudinal follow-up study with a multi-center sample, employing 
+Ecological Momentary Assessment (EMA) and in-depth interviews to empirically test 
+the causal hypotheses of the network model and explore optimal intervention 
+timing.</p></sec></sec><sec id="S6"><title>5. Conclusions</title><p id="S6.p1">The study identified internet addiction symptoms in 14.4% of college students, 
+with “lack of self-control when online” appearing as the most salient 
+manifestation. To address this, interventions aimed at enhancing self-regulation, 
+improving time management abilities, and offering psychological support could be 
+effective strategies for both preventing and treating internet addiction. 
+Additionally, behaviors associated with sleep and suicidal ideation serve as 
+bridges between internet addiction and mental disorders. Interventions targeting 
+sleep issues may help mitigate the negative effects of internet addiction, while 
+providing psychological support to reduce suicidal risks could effectively break 
+the harmful cycle between addiction and mental disorders. Therefore, future 
+intervention strategies should focus on these bridging symptoms, offering more 
+comprehensive support to address both internet addiction and its associated 
+mental health issues.</p></sec><sec id="S7"><title>Disclosure</title><p id="S7.p1">The paper is listed as, “Exploring the Comorbidity Mechanism of Internet Addiction, 
+Insomnia, Depression, and Suicidality Among Chinese College Students 
+Through Network Analysis” as a preprint on Research Square at: <uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.researchsquare.com/article/rs-7549655/v1">https://www.researchsquare.com/article/rs-7549655/v1</uri>.</p></sec></body><back><ack id="S11"><title>Acknowledgment</title><p id="S11.p1">We thank the students and teachers who participated in this study and the 
+support of the school principals.</p></ack><fn-group><fn><p><bold>Publisher’s Note:</bold>
+IMR Press stays neutral with regard to jurisdictional claims in published maps and institutional
+affiliations.
+</p></fn></fn-group><sec sec-type="data-availability" id="S8"><title>Availability of Data and Materials</title><p id="S8.p1">The data supporting the findings of this study are available from the 
+corresponding authors upon reasonable request.</p></sec><sec id="S9"><title>Author Contributions</title><p id="S9.p1">HYLi: conceptualization, investigation, data curation, writing original draft. 
+HYLv: investigation, data curation, methodology, visualization. JHZ: 
+investigation, data curation, formal analysis, visualization. YF: data curation, 
+methodology, formal analysis. JPZ: conceptualization, project administration, 
+supervision, writing—review &amp; editing. HMW: conceptualization, project 
+administration, supervision, validation, writing—review &amp; editing. All authors 
+contributed to critical revision of the manuscript for important intellectual 
+content. All authors read and approved the final manuscript. All authors have 
+participated sufficiently in the work and agreed to be accountable for all 
+aspects of the work.</p></sec><sec id="S10"><title>Ethics Approval and Consent to Participate</title><p id="S10.p1">This study received ethical approval from the School of Public Health, Zhejiang 
+University (Approval No. ZGL201312-1). All subjects gave their informed consent for inclusion before they participated in the study. The study was conducted in accordance with the Declaration of Helsinki.</p></sec><sec id="S12"><title>Funding</title><p id="S12.p1">This research was supported by the Zhejiang University Global Partnership Fund.</p></sec><sec sec-type="COI-statement" id="S13"><title>Conflicts of Interest</title><p id="S13.p1">The authors declare no conflict of interest.</p></sec><sec sec-type="supplementary-material" id="S14"><title>Supplementary Material</title><p id="S14.p1">Supplementary material associated with this article can be found, in the online version, at <uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://doi.org/10.31083/AP46397">https://doi.org/10.31083/AP46397</uri>.</p><supplementary-material id="suppl1" position="float" content-type="local-data" orientation="portrait"><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="2757-8038-27-4-46397-s1.zip" position="float" orientation="portrait"><?suppdata-name 2757-8038-27-4-46397-s1.zip?><?suppdata-size 2973962?><?suppdata-md5 f5679c032c16266b3ccb6f7c7d978328?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type application?><?suppdata-mime-sub-type zip?><?suppdata-cloudpmc-urn urn:app:5915/13540041/f5679c032c16/2757-8038-27-4-46397-s1.zip?></media></supplementary-material></sec><ref-list><title>References</title><ref id="b1"><label>[1]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Duc</surname><given-names>TQ</given-names></name>
+<name name-style="western"><surname>Chi</surname><given-names>VTQ</given-names></name>
+<name name-style="western"><surname>Huyen</surname><given-names>NTH</given-names></name>
+<name name-style="western"><surname>Quang</surname><given-names>PN</given-names></name>
+<name name-style="western"><surname>Thuy</surname><given-names>BT</given-names></name>
+<name name-style="western"><surname>Nguyen Di</surname><given-names>K</given-names></name>
+</person-group><article-title>Growing propensity of internet addiction among Asian college students: meta-analysis of pooled prevalence from 39 studies with over 50,000 participants</article-title><source>
+<italic toggle="yes">Public Health</italic>
+</source><year>2024</year><volume>227</volume><fpage>250</fpage><lpage>258</lpage><pub-id pub-id-type="doi">10.1016/j.puhe.2023.11.040</pub-id><pub-id pub-id-type="pmid">38262230</pub-id></element-citation></ref><ref id="b2"><label>[2]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Alonzo</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Hussain</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Stranges</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Anderson</surname><given-names>KK</given-names></name>
+</person-group><article-title>Interplay between social media use, sleep quality, and mental health in youth: A systematic review</article-title><source>
+<italic toggle="yes">Sleep Medicine Reviews</italic>
+</source><year>2021</year><volume>56</volume><fpage>101414</fpage><pub-id pub-id-type="doi">10.1016/j.smrv.2020.101414</pub-id><pub-id pub-id-type="pmid">33385767</pub-id></element-citation></ref><ref id="b3"><label>[3]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Jorgenson</surname><given-names>AG</given-names></name>
+<name name-style="western"><surname>Hsiao</surname><given-names>RCJ</given-names></name>
+<name name-style="western"><surname>Yen</surname><given-names>CF</given-names></name>
+</person-group><article-title>Internet Addiction and Other Behavioral Addictions</article-title><source>
+<italic toggle="yes">Child and Adolescent Psychiatric Clinics of North America</italic>
+</source><year>2016</year><volume>25</volume><fpage>509</fpage><lpage>520</lpage><pub-id pub-id-type="doi">10.1016/j.chc.2016.03.004</pub-id><pub-id pub-id-type="pmid">27338971</pub-id></element-citation></ref><ref id="b4"><label>[4]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kuss</surname><given-names>DJ</given-names></name>
+<name name-style="western"><surname>Lopez-Fernandez</surname><given-names>O</given-names></name>
+</person-group><article-title>Internet addiction and problematic Internet use: A systematic review of clinical research</article-title><source>
+<italic toggle="yes">World Journal of Psychiatry</italic>
+</source><year>2016</year><volume>6</volume><fpage>143</fpage><lpage>176</lpage><pub-id pub-id-type="doi">10.5498/wjp.v6.i1.143</pub-id><pub-id pub-id-type="pmid">27014605</pub-id><pub-id pub-id-type="pmcid">PMC4804263</pub-id></element-citation></ref><ref id="b5"><label>[5]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Ricci</surname><given-names>V</given-names></name>
+<name name-style="western"><surname>De Berardis</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Maina</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Martinotti</surname><given-names>G</given-names></name>
+</person-group><article-title>Internet Gaming Disorders and Early Onset Psychosis in Young People: A Case Study and Clinical Observations</article-title><source>
+<italic toggle="yes">International Journal of Environmental Research and Public Health</italic>
+</source><year>2023</year><volume>20</volume><fpage>3920</fpage><pub-id pub-id-type="doi">10.3390/ijerph20053920</pub-id><pub-id pub-id-type="pmid">36900931</pub-id><pub-id pub-id-type="pmcid">PMC10001817</pub-id></element-citation></ref><ref id="b6"><label>[6]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Liu</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Zhou</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Zhu</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Huang</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>M</given-names></name>
+</person-group><article-title>Smartphone addiction and its associated factors among freshmen medical students in China: a cross-sectional study</article-title><source>
+<italic toggle="yes">BMC Psychiatry</italic>
+</source><year>2022</year><volume>22</volume><fpage>308</fpage><pub-id pub-id-type="doi">10.1186/s12888-022-03957-5</pub-id><pub-id pub-id-type="pmid">35501728</pub-id><pub-id pub-id-type="pmcid">PMC9058751</pub-id></element-citation></ref><ref id="b7"><label>[7]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Tian</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Ding</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>Y</given-names></name>
+</person-group><article-title>Characteristic Structure of the Relationships Among Depression, Maladaptive Cognition, and Internet Addiction and Its Temporal Evolution in University Students: A Network Analysis</article-title><source>
+<italic toggle="yes">Stress and Health</italic>
+</source><year>2025</year><volume>41</volume><fpage>e70000</fpage><pub-id pub-id-type="doi">10.1002/smi.70000</pub-id><pub-id pub-id-type="pmid">39888646</pub-id></element-citation></ref><ref id="b8"><label>[8]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Yuan</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Jiang</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Yan</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>J</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>The relationship between depression and social avoidance of college students: A moderated mediation model</article-title><source>
+<italic toggle="yes">Journal of Affective Disorders</italic>
+</source><year>2022</year><volume>300</volume><fpage>249</fpage><lpage>254</lpage><pub-id pub-id-type="doi">10.1016/j.jad.2021.12.119</pub-id><pub-id pub-id-type="pmid">34979184</pub-id></element-citation></ref><ref id="b9"><label>[9]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Tang</surname><given-names>CSK</given-names></name>
+<name name-style="western"><surname>Wu</surname><given-names>AMS</given-names></name>
+<name name-style="western"><surname>Yan</surname><given-names>ECW</given-names></name>
+<name name-style="western"><surname>Ko</surname><given-names>JHC</given-names></name>
+<name name-style="western"><surname>Kwon</surname><given-names>JH</given-names></name>
+<name name-style="western"><surname>Yogo</surname><given-names>M</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Relative risks of Internet-related addictions and mood disturbances among college students: a 7-country/region comparison</article-title><source>
+<italic toggle="yes">Public Health</italic>
+</source><year>2018</year><volume>165</volume><fpage>16</fpage><lpage>25</lpage><pub-id pub-id-type="doi">10.1016/j.puhe.2018.09.010</pub-id><pub-id pub-id-type="pmid">30347314</pub-id></element-citation></ref><ref id="b10"><label>[10]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Cerniglia</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Cimino</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Marzilli</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Pascale</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Tambelli</surname><given-names>R</given-names></name>
+</person-group><article-title>Associations Among Internet Addiction, Genetic Polymorphisms, Family Functioning, and Psychopathological Risk: Cross-Sectional Exploratory Study</article-title><source>
+<italic toggle="yes">JMIR Mental Health</italic>
+</source><year>2020</year><volume>7</volume><fpage>e17341</fpage><pub-id pub-id-type="doi">10.2196/17341</pub-id><pub-id pub-id-type="pmid">33361057</pub-id><pub-id pub-id-type="pmcid">PMC7790611</pub-id></element-citation></ref><ref id="b11"><label>[11]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Zhang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Lu</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Yuan</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>H</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>An updated of meta-analysis on the relationship between mobile phone addiction and sleep disorder</article-title><source>
+<italic toggle="yes">Journal of Affective Disorders</italic>
+</source><year>2022</year><volume>305</volume><fpage>94</fpage><lpage>101</lpage><pub-id pub-id-type="doi">10.1016/j.jad.2022.02.008</pub-id><pub-id pub-id-type="pmid">35149136</pub-id></element-citation></ref><ref id="b12"><label>[12]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Yang</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Guo</surname><given-names>WJ</given-names></name>
+<name name-style="western"><surname>Tao</surname><given-names>YJ</given-names></name>
+<name name-style="western"><surname>Meng</surname><given-names>YJ</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>HY</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>XJ</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>A bidirectional association between internet addiction and depression: A large-sample longitudinal study among Chinese university students</article-title><source>
+<italic toggle="yes">Journal of Affective Disorders</italic>
+</source><year>2022</year><volume>299</volume><fpage>416</fpage><lpage>424</lpage><pub-id pub-id-type="doi">10.1016/j.jad.2021.12.013</pub-id><pub-id pub-id-type="pmid">34906641</pub-id></element-citation></ref><ref id="b13"><label>[13]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Herruzo</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Sánchez-Guarnido</surname><given-names>AJ</given-names></name>
+<name name-style="western"><surname>Pino</surname><given-names>MJ</given-names></name>
+<name name-style="western"><surname>Lucena</surname><given-names>V</given-names></name>
+<name name-style="western"><surname>Raya</surname><given-names>AF</given-names></name>
+<name name-style="western"><surname>Herruzo</surname><given-names>FJ</given-names></name>
+</person-group><article-title>Suicidal Behavior and Problematic Internet Use in College Students</article-title><source>
+<italic toggle="yes">Psicothema</italic>
+</source><year>2023</year><volume>35</volume><fpage>77</fpage><lpage>86</lpage><pub-id pub-id-type="doi">10.7334/psicothema2022.153</pub-id><pub-id pub-id-type="pmid">36695853</pub-id></element-citation></ref><ref id="b14"><label>[14]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Alimoradi</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Lin</surname><given-names>CY</given-names></name>
+<name name-style="western"><surname>Broström</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Bülow</surname><given-names>PH</given-names></name>
+<name name-style="western"><surname>Bajalan</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Griffiths</surname><given-names>MD</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Internet addiction and sleep problems: A systematic review and meta-analysis</article-title><source>
+<italic toggle="yes">Sleep Medicine Reviews</italic>
+</source><year>2019</year><volume>47</volume><fpage>51</fpage><lpage>61</lpage><pub-id pub-id-type="doi">10.1016/j.smrv.2019.06.004</pub-id><pub-id pub-id-type="pmid">31336284</pub-id></element-citation></ref><ref id="b15"><label>[15]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Li</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Sun</surname><given-names>W</given-names></name>
+<name name-style="western"><surname>Luo</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Huang</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Jiang</surname><given-names>D</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Dose-Response Associations of Internet Use Time and Internet Addiction With Depressive Symptoms Among Chinese Children and Adolescents: Cross-Sectional Study</article-title><source>
+<italic toggle="yes">JMIR Public Health and Surveillance</italic>
+</source><year>2024</year><volume>10</volume><fpage>e53101</fpage><pub-id pub-id-type="doi">10.2196/53101</pub-id><pub-id pub-id-type="pmid">39311878</pub-id><pub-id pub-id-type="pmcid">PMC11423272</pub-id></element-citation></ref><ref id="b16"><label>[16]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Shen</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Meng</surname><given-names>F</given-names></name>
+<name name-style="western"><surname>Xu</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Huang</surname><given-names>C</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Internet addiction among college students in a Chinese population: Prevalence, correlates, and its relationship with suicide attempts</article-title><source>
+<italic toggle="yes">Depression and Anxiety</italic>
+</source><year>2020</year><volume>37</volume><fpage>812</fpage><lpage>821</lpage><pub-id pub-id-type="doi">10.1002/da.23036</pub-id><pub-id pub-id-type="pmid">32400075</pub-id></element-citation></ref><ref id="b17"><label>[17]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kumar</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Dash</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Jnaneswar</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Suresan</surname><given-names>V</given-names></name>
+<name name-style="western"><surname>Jha</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Ghosal</surname><given-names>S</given-names></name>
+</person-group><article-title>Impact of internet addiction during COVID-19 on anxiety and sleep quality among college students of Bhubaneswar city</article-title><source>
+<italic toggle="yes">Journal of Education and Health Promotion</italic>
+</source><year>2022</year><volume>11</volume><fpage>156</fpage><pub-id pub-id-type="doi">10.4103/jehp.jehp_396_21</pub-id><pub-id pub-id-type="pmid">35847132</pub-id><pub-id pub-id-type="pmcid">PMC9277761</pub-id></element-citation></ref><ref id="b18"><label>[18]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Hammad</surname><given-names>MA</given-names></name>
+<name name-style="western"><surname>Alyami</surname><given-names>MHF</given-names></name>
+<name name-style="western"><surname>Awed</surname><given-names>HS</given-names></name>
+</person-group><article-title>The association between internet addiction and sleep quality among medical students in Saudi Arabia</article-title><source>
+<italic toggle="yes">Annals of Medicine</italic>
+</source><year>2024</year><volume>56</volume><fpage>2307502</fpage><pub-id pub-id-type="doi">10.1080/07853890.2024.2307502</pub-id><pub-id pub-id-type="pmid">38294763</pub-id><pub-id pub-id-type="pmcid">PMC10833109</pub-id></element-citation></ref><ref id="b19"><label>[19]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>HR</given-names></name>
+<name name-style="western"><surname>Cho</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Kim</surname><given-names>DJ</given-names></name>
+</person-group><article-title>Prevalence and correlates of comorbid depression in a nonclinical online sample with DSM-5 internet gaming disorder</article-title><source>
+<italic toggle="yes">Journal of Affective Disorders</italic>
+</source><year>2018</year><volume>226</volume><fpage>1</fpage><lpage>5</lpage><pub-id pub-id-type="doi">10.1016/j.jad.2017.08.005</pub-id><pub-id pub-id-type="pmid">28938229</pub-id></element-citation></ref><ref id="b20"><label>[20]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Brusco</surname><given-names>MJ</given-names></name>
+<name name-style="western"><surname>Shireman</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Steinley</surname><given-names>D</given-names></name>
+</person-group><article-title>A comparison of latent class, K-means, and K-median methods for clustering dichotomous data</article-title><source>
+<italic toggle="yes">Psychological Methods</italic>
+</source><year>2017</year><volume>22</volume><fpage>563</fpage><lpage>580</lpage><pub-id pub-id-type="doi">10.1037/met0000095</pub-id><pub-id pub-id-type="pmid">27607543</pub-id><pub-id pub-id-type="pmcid">PMC5982597</pub-id></element-citation></ref><ref id="b21"><label>[21]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>Q</given-names></name>
+<name name-style="western"><surname>Lu</surname><given-names>S</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Identifying Internet addiction profiles among adolescents using latent profile analysis: Relations to aggression, depression, and anxiety</article-title><source>
+<italic toggle="yes">Journal of Affective Disorders</italic>
+</source><year>2024</year><volume>359</volume><fpage>78</fpage><lpage>85</lpage><pub-id pub-id-type="doi">10.1016/j.jad.2024.05.082</pub-id><pub-id pub-id-type="pmid">38772506</pub-id></element-citation></ref><ref id="b22"><label>[22]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Borsboom</surname><given-names>D</given-names></name>
+</person-group><article-title>A network theory of mental disorders</article-title><source>
+<italic toggle="yes">World Psychiatry</italic>
+</source><year>2017</year><volume>16</volume><fpage>5</fpage><lpage>13</lpage><pub-id pub-id-type="doi">10.1002/wps.20375</pub-id><pub-id pub-id-type="pmid">28127906</pub-id><pub-id pub-id-type="pmcid">PMC5269502</pub-id></element-citation></ref><ref id="b23"><label>[23]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Cramer</surname><given-names>AOJ</given-names></name>
+<name name-style="western"><surname>Waldorp</surname><given-names>LJ</given-names></name>
+<name name-style="western"><surname>van der Maas</surname><given-names>HLJ</given-names></name>
+<name name-style="western"><surname>Borsboom</surname><given-names>D</given-names></name>
+</person-group><article-title>Comorbidity: a network perspective</article-title><source>
+<italic toggle="yes">The Behavioral and Brain Sciences</italic>
+</source><year>2010</year><volume>33</volume><fpage>137</fpage><lpage>150</lpage><pub-id pub-id-type="doi">10.1017/S0140525X09991567</pub-id><pub-id pub-id-type="pmid">20584369</pub-id></element-citation></ref><ref id="b24"><label>[24]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Shan</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Sun</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Xie</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>K</given-names></name>
+</person-group><article-title>Identification of central symptoms in problematic WeChat use and depression among Chinese college students: a network analysis</article-title><source>
+<italic toggle="yes">BMC Psychiatry</italic>
+</source><year>2024</year><volume>24</volume><fpage>814</fpage><pub-id pub-id-type="doi">10.1186/s12888-024-06235-8</pub-id><pub-id pub-id-type="pmid">39548427</pub-id><pub-id pub-id-type="pmcid">PMC11566438</pub-id></element-citation></ref><ref id="b25"><label>[25]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Young</surname><given-names>KS</given-names></name>
+</person-group><article-title>Internet addiction: the emergence of a new clinical disorder</article-title><source>
+<italic toggle="yes">Cyberpsychology &amp; Behavior</italic>
+</source><year>1998</year><volume>1</volume><fpage>237</fpage><lpage>244</lpage><pub-id pub-id-type="doi">10.1089/cpb.1998.1.237</pub-id></element-citation></ref><ref id="b26"><label>[26]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Vieira Martins</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Gouveia Rodrigues</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Saraiva Carvalho</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Ferreira</surname><given-names>S</given-names></name>
+</person-group><article-title>Profiles on Adolescent Internet Addiction: A Taxonomy with Latent Profiling Analysis</article-title><source>
+<italic toggle="yes">Acta Medica Portuguesa</italic>
+</source><year>2022</year><volume>35</volume><fpage>644</fpage><lpage>651</lpage><pub-id pub-id-type="doi">10.20344/amp.17047</pub-id><pub-id pub-id-type="pmid">35523149</pub-id></element-citation></ref><ref id="b27"><label>[27]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Hussain</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>Cakir</surname><given-names>O</given-names></name>
+<name name-style="western"><surname>Ozdemir</surname><given-names>B</given-names></name>
+</person-group><article-title>Studying internet addiction profile of university students with latent class analysis</article-title><source>
+<italic toggle="yes">Education and Information Technologies</italic>
+</source><year>2020</year><volume>25</volume><fpage>4937</fpage><lpage>4959</lpage><pub-id pub-id-type="doi">10.1007/s10639-020-10203-6</pub-id></element-citation></ref><ref id="b28"><label>[28]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Bastien</surname><given-names>CH</given-names></name>
+<name name-style="western"><surname>Vallières</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Morin</surname><given-names>CM</given-names></name>
+</person-group><article-title>Validation of the Insomnia Severity Index as an outcome measure for insomnia research</article-title><source>
+<italic toggle="yes">Sleep Medicine</italic>
+</source><year>2001</year><volume>2</volume><fpage>297</fpage><lpage>307</lpage><pub-id pub-id-type="doi">10.1016/s1389-9457(00)00065-4</pub-id><pub-id pub-id-type="pmid">11438246</pub-id></element-citation></ref><ref id="b29"><label>[29]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kroenke</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Spitzer</surname><given-names>RL</given-names></name>
+<name name-style="western"><surname>Williams</surname><given-names>JB</given-names></name>
+</person-group><article-title>The PHQ-9: validity of a brief depression severity measure</article-title><source>
+<italic toggle="yes">Journal of General Internal Medicine</italic>
+</source><year>2001</year><volume>16</volume><fpage>606</fpage><lpage>613</lpage><pub-id pub-id-type="doi">10.1046/j.1525-1497.2001.016009606.x</pub-id><pub-id pub-id-type="pmid">11556941</pub-id><pub-id pub-id-type="pmcid">PMC1495268</pub-id></element-citation></ref><ref id="b30"><label>[30]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>W</given-names></name>
+<name name-style="western"><surname>Bian</surname><given-names>Q</given-names></name>
+<name name-style="western"><surname>Zhao</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>W</given-names></name>
+<name name-style="western"><surname>Du</surname><given-names>J</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Reliability and validity of the Chinese version of the Patient Health Questionnaire (PHQ-9) in the general population</article-title><source>
+<italic toggle="yes">General Hospital Psychiatry</italic>
+</source><year>2014</year><volume>36</volume><fpage>539</fpage><lpage>544</lpage><pub-id pub-id-type="doi">10.1016/j.genhosppsych.2014.05.021</pub-id><pub-id pub-id-type="pmid">25023953</pub-id></element-citation></ref><ref id="b31"><label>[31]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Osman</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Bagge</surname><given-names>CL</given-names></name>
+<name name-style="western"><surname>Gutierrez</surname><given-names>PM</given-names></name>
+<name name-style="western"><surname>Konick</surname><given-names>LC</given-names></name>
+<name name-style="western"><surname>Kopper</surname><given-names>BA</given-names></name>
+<name name-style="western"><surname>Barrios</surname><given-names>FX</given-names></name>
+</person-group><article-title>The Suicidal Behaviors Questionnaire-Revised (SBQ-R): validation with clinical and nonclinical samples</article-title><source>
+<italic toggle="yes">Assessment</italic>
+</source><year>2001</year><volume>8</volume><fpage>443</fpage><lpage>454</lpage><pub-id pub-id-type="doi">10.1177/107319110100800409</pub-id><pub-id pub-id-type="pmid">11785588</pub-id></element-citation></ref><ref id="b32"><label>[32]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kirlic</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Akeman</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>DeVille</surname><given-names>DC</given-names></name>
+<name name-style="western"><surname>Yeh</surname><given-names>HW</given-names></name>
+<name name-style="western"><surname>Cosgrove</surname><given-names>KT</given-names></name>
+<name name-style="western"><surname>McDermott</surname><given-names>TJ</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>A machine learning analysis of risk and protective factors of suicidal thoughts and behaviors in college students</article-title><source>
+<italic toggle="yes">Journal of American College Health</italic>
+</source><year>2023</year><volume>71</volume><fpage>1863</fpage><lpage>1872</lpage><pub-id pub-id-type="doi">10.1080/07448481.2021.1947841</pub-id><pub-id pub-id-type="pmid">34292856</pub-id><pub-id pub-id-type="pmcid">PMC8782938</pub-id></element-citation></ref><ref id="b33"><label>[33]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Sinha</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Calfee</surname><given-names>CS</given-names></name>
+<name name-style="western"><surname>Delucchi</surname><given-names>KL</given-names></name>
+</person-group><article-title>Practitioner’s Guide to Latent Class Analysis: Methodological Considerations and Common Pitfalls</article-title><source>
+<italic toggle="yes">Critical Care Medicine</italic>
+</source><year>2021</year><volume>49</volume><fpage>e63</fpage><lpage>e79</lpage><pub-id pub-id-type="doi">10.1097/CCM.0000000000004710</pub-id><pub-id pub-id-type="pmid">33165028</pub-id><pub-id pub-id-type="pmcid">PMC7746621</pub-id></element-citation></ref><ref id="b34"><label>[34]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Epskamp</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Fried</surname><given-names>EI</given-names></name>
+</person-group><article-title>A tutorial on regularized partial correlation networks</article-title><source>
+<italic toggle="yes">Psychological Methods</italic>
+</source><year>2018</year><volume>23</volume><fpage>617</fpage><lpage>634</lpage><pub-id pub-id-type="doi">10.1037/met0000167</pub-id><pub-id pub-id-type="pmid">29595293</pub-id></element-citation></ref><ref id="b35"><label>[35]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Rodebaugh</surname><given-names>TL</given-names></name>
+<name name-style="western"><surname>Tonge</surname><given-names>NA</given-names></name>
+<name name-style="western"><surname>Piccirillo</surname><given-names>ML</given-names></name>
+<name name-style="western"><surname>Fried</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Horenstein</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Morrison</surname><given-names>AS</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Does centrality in a cross-sectional network suggest intervention targets for social anxiety disorder?</article-title><source>
+<italic toggle="yes">Journal of Consulting and Clinical Psychology</italic>
+</source><year>2018</year><volume>86</volume><fpage>831</fpage><lpage>844</lpage><pub-id pub-id-type="doi">10.1037/ccp0000336</pub-id><pub-id pub-id-type="pmid">30265042</pub-id><pub-id pub-id-type="pmcid">PMC6166439</pub-id></element-citation></ref><ref id="b36"><label>[36]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Epskamp</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Borsboom</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Fried</surname><given-names>EI</given-names></name>
+</person-group><article-title>Estimating psychological networks and their accuracy: A tutorial paper</article-title><source>
+<italic toggle="yes">Behavior Research Methods</italic>
+</source><year>2018</year><volume>50</volume><fpage>195</fpage><lpage>212</lpage><pub-id pub-id-type="doi">10.3758/s13428-017-0862-1</pub-id><pub-id pub-id-type="pmid">28342071</pub-id><pub-id pub-id-type="pmcid">PMC5809547</pub-id></element-citation></ref><ref id="b37"><label>[37]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>van Borkulo</surname><given-names>CD</given-names></name>
+<name name-style="western"><surname>van Bork</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Boschloo</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Kossakowski</surname><given-names>JJ</given-names></name>
+<name name-style="western"><surname>Tio</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Schoevers</surname><given-names>RA</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Comparing network structures on three aspects: A permutation test</article-title><source>
+<italic toggle="yes">Psychological Methods</italic>
+</source><year>2023</year><volume>28</volume><fpage>1273</fpage><lpage>1285</lpage><pub-id pub-id-type="doi">10.1037/met0000476</pub-id><pub-id pub-id-type="pmid">35404628</pub-id></element-citation></ref><ref id="b38"><label>[38]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Ma</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Kang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Yu</surname><given-names>T</given-names></name>
+</person-group><article-title>Bayesian functional analysis for untargeted metabolomics data with matching uncertainty and small sample sizes</article-title><source>
+<italic toggle="yes">Brief Bioinform</italic>
+</source><year>2024</year><volume>25</volume><fpage>bbae141</fpage><pub-id pub-id-type="doi">10.1093/bib/bbae141</pub-id><pub-id pub-id-type="pmid">38581417</pub-id><pub-id pub-id-type="pmcid">PMC10998539</pub-id></element-citation></ref><ref id="b39"><label>[39]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Li</surname><given-names>G</given-names></name>
+</person-group><article-title>A latent profile transition analysis and influencing factors of internet addiction for adolescents: A short-term longitudinal study</article-title><source>
+<italic toggle="yes">Heliyon</italic>
+</source><year>2023</year><volume>9</volume><fpage>e14412</fpage><pub-id pub-id-type="doi">10.1016/j.heliyon.2023.e14412</pub-id><pub-id pub-id-type="pmid">36967943</pub-id><pub-id pub-id-type="pmcid">PMC10036669</pub-id></element-citation></ref><ref id="b40"><label>[40]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Peng</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Liao</surname><given-names>Y</given-names></name>
+</person-group><article-title>Six addiction components of problematic social media use in relation to depression, anxiety, and stress symptoms: a latent profile analysis and network analysis</article-title><source>
+<italic toggle="yes">BMC Psychiatry</italic>
+</source><year>2023</year><volume>23</volume><fpage>321</fpage><pub-id pub-id-type="doi">10.1186/s12888-023-04837-2</pub-id><pub-id pub-id-type="pmid">37158854</pub-id><pub-id pub-id-type="pmcid">PMC10166459</pub-id></element-citation></ref><ref id="b41"><label>[41]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Li</surname><given-names>JB</given-names></name>
+<name name-style="western"><surname>Wu</surname><given-names>AMS</given-names></name>
+<name name-style="western"><surname>Feng</surname><given-names>LF</given-names></name>
+<name name-style="western"><surname>Deng</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>JH</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>YX</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Classification of probable online social networking addiction: A latent profile analysis from a large-scale survey among Chinese adolescents</article-title><source>
+<italic toggle="yes">Journal of Behavioral Addictions</italic>
+</source><year>2020</year><volume>9</volume><fpage>698</fpage><lpage>708</lpage><pub-id pub-id-type="doi">10.1556/2006.2020.00047</pub-id><pub-id pub-id-type="pmid">32829311</pub-id><pub-id pub-id-type="pmcid">PMC8943659</pub-id></element-citation></ref><ref id="b42"><label>[42]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Fournier</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Schimmenti</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Musetti</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Boursier</surname><given-names>V</given-names></name>
+<name name-style="western"><surname>Flayelle</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Cataldo</surname><given-names>I</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Deconstructing the components model of addiction: an illustration through “addictive” use of social media</article-title><source>
+<italic toggle="yes">Addictive Behaviors</italic>
+</source><year>2023</year><volume>143</volume><fpage>107694</fpage><pub-id pub-id-type="doi">10.1016/j.addbeh.2023.107694</pub-id><pub-id pub-id-type="pmid">36940658</pub-id></element-citation></ref><ref id="b43"><label>[43]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Borsboom</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Cramer</surname><given-names>AOJ</given-names></name>
+</person-group><article-title>Network analysis: an integrative approach to the structure of psychopathology</article-title><source>
+<italic toggle="yes">Annual Review of Clinical Psychology</italic>
+</source><year>2013</year><volume>9</volume><fpage>91</fpage><lpage>121</lpage><pub-id pub-id-type="doi">10.1146/annurev-clinpsy-050212-185608</pub-id><pub-id pub-id-type="pmid">23537483</pub-id></element-citation></ref><ref id="b44"><label>[44]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>McNally</surname><given-names>RJ</given-names></name>
+</person-group><article-title>Can network analysis transform psychopathology?</article-title><source>
+<italic toggle="yes">Behaviour Research and Therapy</italic>
+</source><year>2016</year><volume>86</volume><fpage>95</fpage><lpage>104</lpage><pub-id pub-id-type="doi">10.1016/j.brat.2016.06.006</pub-id><pub-id pub-id-type="pmid">27424882</pub-id></element-citation></ref><ref id="b45"><label>[45]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Lu</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Q</given-names></name>
+<name name-style="western"><surname>Zhong</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Zhai</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Guo</surname><given-names>L</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Addiction Symptom Network of Young Internet Users: Network Analysis</article-title><source>
+<italic toggle="yes">Journal of Medical Internet Research</italic>
+</source><year>2022</year><volume>24</volume><fpage>e38984</fpage><pub-id pub-id-type="doi">10.2196/38984</pub-id><pub-id pub-id-type="pmid">36355402</pub-id><pub-id pub-id-type="pmcid">PMC9693725</pub-id></element-citation></ref><ref id="b46"><label>[46]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Salarvand</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>N Albatineh</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Dalvand</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Baghban Karimi</surname><given-names>E</given-names></name>
+<name name-style="western"><surname>Ghanei Gheshlagh</surname><given-names>R</given-names></name>
+</person-group><article-title>Prevalence of Internet Addiction Among Iranian University Students: A Systematic Review and Meta-analysis</article-title><source>
+<italic toggle="yes">Cyberpsychology, Behavior and Social Networking</italic>
+</source><year>2022</year><volume>25</volume><fpage>213</fpage><lpage>222</lpage><pub-id pub-id-type="doi">10.1089/cyber.2021.0120</pub-id><pub-id pub-id-type="pmid">35085012</pub-id></element-citation></ref><ref id="b47"><label>[47]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Romero-López</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Pichardo</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>De Hoces</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>García-Berbén</surname><given-names>T</given-names></name>
+</person-group><article-title>Problematic Internet Use among University Students and Its Relationship with Social Skills</article-title><source>
+<italic toggle="yes">Brain Sciences</italic>
+</source><year>2021</year><volume>11</volume><fpage>1301</fpage><pub-id pub-id-type="doi">10.3390/brainsci11101301</pub-id><pub-id pub-id-type="pmid">34679366</pub-id><pub-id pub-id-type="pmcid">PMC8534170</pub-id></element-citation></ref><ref id="b48"><label>[48]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Zsido</surname><given-names>AN</given-names></name>
+<name name-style="western"><surname>Arato</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Lang</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Labadi</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Stecina</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Bandi</surname><given-names>SA</given-names></name>
+</person-group><article-title>The connection and background mechanisms of social fears and problematic social networking site use: A structural equation modeling analysis</article-title><source>
+<italic toggle="yes">Psychiatry Research</italic>
+</source><year>2020</year><volume>292</volume><fpage>113323</fpage><pub-id pub-id-type="doi">10.1016/j.psychres.2020.113323</pub-id><pub-id pub-id-type="pmid">32736268</pub-id><pub-id pub-id-type="pmcid">PMC7380214</pub-id></element-citation></ref><ref id="b49"><label>[49]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Zhu</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Mei</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>W</given-names></name>
+</person-group><article-title>Effects of different interventions on internet addiction: a systematic review and network meta-analysis</article-title><source>
+<italic toggle="yes">BMC Psychiatry</italic>
+</source><year>2023</year><volume>23</volume><fpage>921</fpage><pub-id pub-id-type="doi">10.1186/s12888-023-05400-9</pub-id><pub-id pub-id-type="pmid">38066462</pub-id><pub-id pub-id-type="pmcid">PMC10704804</pub-id></element-citation></ref><ref id="b50"><label>[50]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Lu</surname><given-names>JX</given-names></name>
+<name name-style="western"><surname>Zhai</surname><given-names>YJ</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>QH</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>TZ</given-names></name>
+<name name-style="western"><surname>Lu</surname><given-names>CL</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Network analysis of internet addiction and sleep disturbance symptoms</article-title><source>
+<italic toggle="yes">Progress in Neuro-Psychopharmacology &amp; Biological Psychiatry</italic>
+</source><year>2023</year><volume>125</volume><fpage>110737</fpage><pub-id pub-id-type="doi">10.1016/j.pnpbp.2023.110737</pub-id><pub-id pub-id-type="pmid">36868497</pub-id></element-citation></ref><ref id="b51"><label>[51]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kraut</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Patterson</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Lundmark</surname><given-names>V</given-names></name>
+<name name-style="western"><surname>Kiesler</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Mukopadhyay</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Scherlis</surname><given-names>W</given-names></name>
+</person-group><article-title>Internet paradox. A social technology that reduces social involvement and psychological well-being?</article-title><source>
+<italic toggle="yes">The American Psychologist</italic>
+</source><year>1998</year><volume>53</volume><fpage>1017</fpage><lpage>1031</lpage><pub-id pub-id-type="doi">10.1037//0003-066x.53.9.1017</pub-id><pub-id pub-id-type="pmid">9841579</pub-id></element-citation></ref><ref id="b52"><label>[52]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Wake</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Hiscock</surname><given-names>H</given-names></name>
+</person-group><article-title>Children’s Sleep and Our Power to Improve It</article-title><source>
+<italic toggle="yes">JAMA Pediatrics</italic>
+</source><year>2022</year><volume>176</volume><fpage>1070</fpage><lpage>1071</lpage><pub-id pub-id-type="doi">10.1001/jamapediatrics.2022.3169</pub-id><pub-id pub-id-type="pmid">36094560</pub-id></element-citation></ref><ref id="b53"><label>[53]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Kawabe</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Horiuchi</surname><given-names>F</given-names></name>
+<name name-style="western"><surname>Oka</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Ueno</surname><given-names>SI</given-names></name>
+</person-group><article-title>Association between Sleep Habits and Problems and Internet Addiction in Adolescents</article-title><source>
+<italic toggle="yes">Psychiatry Investigation</italic>
+</source><year>2019</year><volume>16</volume><fpage>581</fpage><lpage>587</lpage><pub-id pub-id-type="doi">10.30773/pi.2019.03.21.2</pub-id><pub-id pub-id-type="pmid">31389226</pub-id><pub-id pub-id-type="pmcid">PMC6710414</pub-id></element-citation></ref><ref id="b54"><label>[54]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Mars</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Heron</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Biddle</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Donovan</surname><given-names>JL</given-names></name>
+<name name-style="western"><surname>Holley</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Piper</surname><given-names>M</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Exposure to, and searching for, information about suicide and self-harm on the Internet: Prevalence and predictors in a population based cohort of young adults</article-title><source>
+<italic toggle="yes">Journal of Affective Disorders</italic>
+</source><year>2015</year><volume>185</volume><fpage>239</fpage><lpage>245</lpage><pub-id pub-id-type="doi">10.1016/j.jad.2015.06.001</pub-id><pub-id pub-id-type="pmid">26150198</pub-id><pub-id pub-id-type="pmcid">PMC4550475</pub-id></element-citation></ref><ref id="b55"><label>[55]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Shen</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Jin</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Huang</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Lu</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Luo</surname><given-names>X</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Insomnia in Chinese College Students With Internet Addiction: Prevalence and Associated Clinical Correlates</article-title><source>
+<italic toggle="yes">Frontiers in Psychiatry</italic>
+</source><year>2020</year><volume>11</volume><fpage>596683</fpage><pub-id pub-id-type="doi">10.3389/fpsyt.2020.596683</pub-id><pub-id pub-id-type="pmid">33329147</pub-id><pub-id pub-id-type="pmcid">PMC7728739</pub-id></element-citation></ref><ref id="b56"><label>[56]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Seok</surname><given-names>JW</given-names></name>
+<name name-style="western"><surname>Lee</surname><given-names>KH</given-names></name>
+<name name-style="western"><surname>Sohn</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Sohn</surname><given-names>JH</given-names></name>
+</person-group><article-title>Neural substrates of risky decision making in individuals with Internet addiction</article-title><source>
+<italic toggle="yes">The Australian and New Zealand Journal of Psychiatry</italic>
+</source><year>2015</year><volume>49</volume><fpage>923</fpage><lpage>932</lpage><pub-id pub-id-type="doi">10.1177/0004867415598009</pub-id><pub-id pub-id-type="pmid">26238384</pub-id></element-citation></ref><ref id="b57"><label>[57]</label><element-citation publication-type="journal"><person-group person-group-type="author">
+<name name-style="western"><surname>Liu</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Tian</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Fan</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>Z</given-names></name>
+<etal>et al</etal>
+</person-group><article-title>Associations between internet addiction and suicidal ideation in depressed adolescents: the mediating effect of insomnia as well as sex differences</article-title><source>
+<italic toggle="yes">BMC Psychiatry</italic>
+</source><year>2024</year><volume>24</volume><fpage>929</fpage><pub-id pub-id-type="doi">10.1186/s12888-024-06357-z</pub-id><pub-id pub-id-type="pmid">39695507</pub-id><pub-id pub-id-type="pmcid">PMC11656905</pub-id></element-citation></ref></ref-list></back></article>
