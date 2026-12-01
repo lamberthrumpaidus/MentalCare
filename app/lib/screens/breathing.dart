@@ -44,7 +44,6 @@ class _BreathingTabState extends State<BreathingTab>
     super.didUpdateWidget(oldWidget);
     if (widget.active == oldWidget.active) return;
     _clock.reset();
-    if (widget.active) _startAfterLayout();
   }
 
   @override
@@ -134,7 +133,7 @@ class _BreathingTabState extends State<BreathingTab>
         padding: EdgeInsets.fromLTRB(16, 10, 16, compact ? 16 : 24),
         children: [
           PageIntro(a.l('Latihan Napas','Breathing Exercise'),
-            a.l('Tekan Mulai untuk mengikuti panduan latihan napas.','Follow the gently moving circle.'),
+            a.l('Tekan Mulai untuk mengikuti panduan latihan napas.','Press Start to follow the guided breathing exercise.'),
             tag: a.l('Pengguna','User')),
           AnimatedBuilder(animation: _clock, builder: (context, child) {
             final seconds = (_clock.value * _totalSeconds).clamp(0.0, 16.0).toDouble();
