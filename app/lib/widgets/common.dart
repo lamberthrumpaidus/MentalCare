@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/ui.dart';
 import '../state.dart';
 import '../screens/profile.dart';
+import 'profile_avatar.dart';
 
 Future<T?> openPage<T>(BuildContext context, Widget page) =>
     Navigator.of(context).push<T>(MaterialPageRoute(builder: (_) => page));
@@ -244,13 +245,7 @@ class MCHeader extends StatelessWidget {
         )),
         if (showAccount) ...[
           const SizedBox(width: 9),
-          IconButton.outlined(
-            tooltip: state.l('Profil', 'Profile'),
-            onPressed: () => openPage<void>(context, const ProfilePage()),
-            icon: const Icon(Icons.person_outline_rounded, size: 23),
-            style: IconButton.styleFrom(backgroundColor: Colors.white,
-              foregroundColor: MC.deepTeal, side: const BorderSide(color: MC.line)),
-          ),
+          HeaderAccountAvatar(openProfile: () async { await openPage<void>(context, const ProfilePage()); }),
         ],
       ]),
     );
