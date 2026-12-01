@@ -35,7 +35,7 @@ Future<List<Paper>> loadResearchCatalog() async {
       final p=paperFromJson(Map<String,dynamic>.from(item as Map));
       if(RegExp(r'^PMC[0-9]+$').hasMatch(p.id)&&p.titleId.trim().isNotEmpty)unique[p.id]=p;
     }
-    if(unique.isNotEmpty)return unique.values.toList();
+    if(unique.isNotEmpty)return unique.values.toList()..sort((a,b)=>b.year.compareTo(a.year));
   }catch(_){}
   // Real discovery fallback: no fabricated or guessed bibliographic records.
   final unique=<String,Paper>{};
@@ -47,9 +47,9 @@ Future<List<Paper>> loadResearchCatalog() async {
       if(response.statusCode!=200)return;
       final result=(jsonDecode(utf8.decode(response.bodyBytes))['resultList']['result'] as List);
       for(final r in result){
-        final id=r['pmcid']?.toString()??'',title=r['title']?.toString()??'',journal=r['journalTitle']?.toString()??'';
+        final id=r['pmcid']?.toString()??'',title=r['title']?.toString()??'',journal=(r['journalTitle']??r['journalInfo']?['journal']?['title'])?.toString()??'';
         final license=(r['license']?.toString()??'').toLowerCase().replaceAll(RegExp(r'[^a-z]'),'');
-        if(!RegExp(r'^PMC[0-9]+$').hasMatch(id)||title.isEmpty||journal.isEmpty||r['isOpenAccess']!='Y'||r['hasFullTextXML']=='N'||r['isRetracted']=='Y'||license!='ccby')continue;
+        if(!RegExp(r'^PMC[0-9]+$').hasMatch(id)||title.isEmpty||journal.isEmpty||r['isOpenAccess']!='Y'||r['hasFullTextXML']=='N'||r['isRetracted']=='Y'||!['ccby','ccbylicense'].contains(license))continue;
         if('${r['pubTypeList']} ${r['commentCorrectionList']}'.toLowerCase().contains('retract'))continue;
         unique.putIfAbsent(id,()=>(id:id,title:title,titleId:'',journal:journal,year:r['pubYear']?.toString()??'',topicId:topic.$1,topicEn:topic.$2,authors:r['authorString']?.toString()??''));
       }
