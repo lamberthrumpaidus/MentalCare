@@ -29,9 +29,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install argostranslate==1.11.1
+      - run: python -m pip install argostranslate==1.11.0
+      - uses: actions/cache/restore@v4
+        with:
+          path: research-shard
+          key: mentalcare-research-v2-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mentalcare-research-v2-${{ matrix.shard }}-
       - name: Collect and translate a distinct group of papers
         run: python app/scripts/build_research_library.py --target 15 --shard-count 8 --shard-index ${{ matrix.shard }} --output research-shard
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: research-shard
+          key: mentalcare-research-v2-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
       - run: python app/scripts/build_research_library.py --target 15 --verify-only --output research-shard
       - uses: actions/upload-artifact@v4
         with:
