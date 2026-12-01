@@ -206,7 +206,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> updateFullName(String name) async {
     final currentEmail = email;
-    if (currentEmail == null || name.trim().length < 3 || name.trim().length > 80) return;
+    if (currentEmail == null || name.trim().length < 3 || name.trim().length > 80) throw ArgumentError('Nama atau sesi akun tidak valid.');
     if (isCloud || role == 'user') await repo.updateUserName(currentEmail, name);
     final prefs = SharedPreferencesAsync();
     await prefs.setString('mc_name_$currentEmail', name.trim());
