@@ -13,6 +13,7 @@ void main(){
     expect(()=>squareCrop(0,800,.5),throwsArgumentError);
   });
   testWidgets('rendered avatar is a bounded square PNG',(tester)async{
+    await tester.runAsync(() async {
     final recorder=ui.PictureRecorder();
     final canvas=ui.Canvas(recorder);
     canvas.drawColor(const ui.Color(0xFF14B8A6),ui.BlendMode.src);
@@ -29,5 +30,6 @@ void main(){
       frame.image.dispose();
       codec.dispose();
     }finally{image.dispose();picture.dispose();}
+    });
   });
 }
