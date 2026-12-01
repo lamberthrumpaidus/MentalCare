@@ -103,14 +103,14 @@ class _AdminCounselorsTabState extends State<AdminCounselorsTab> {
     return Column(children:[
       Padding(padding:const EdgeInsets.fromLTRB(18,11,18,12),child:Column(children:[
         PageIntro(a.l('Manajemen Konselor','Counselor Management'),
-          a.l('Atur konselor dan biaya sesi.','Manage counselors and session fees.'),tag:'Admin'),
+          a.l('Kelola profil, tarif, dan ketersediaan konselor.','Manage counselors and session fees.'),tag:'Admin'),
         FilledButton.icon(onPressed:()async{await openPage<void>(context,const AdminCounselorForm());if(mounted)setState((){});},
           icon:const Icon(Icons.add),label:Text(a.l('Tambah Konselor','Add Counselor'))),
       ])),
-      Expanded(child:LoadingList(future:a.repo.counselors(),empty:'Belum ada konselor.',
+      Expanded(child:LoadingList(future:a.repo.counselors(includeInactive:true),empty:'Belum ada konselor.',
         builder:(context,rows)=>ListView(padding:const EdgeInsets.symmetric(horizontal:18),children:[
           for(final r in rows)FeatureTile(title:txt(r,'name'),
-            subtitle:'${txt(r,'specialty')} · ${rupiah(number(r,'price'))}',
+            subtitle:'${txt(r,'specialty')} · ${rupiah(number(r,'price'))} · ${r['active']==false?a.l('Tidak aktif','Inactive'):a.l('Aktif','Active')}',
             onTap:()async{await openPage<void>(context,AdminCounselorForm(row:r));if(mounted)setState((){});}),
         ]))),
     ]);
@@ -127,6 +127,13 @@ class _AdminCounselorFormState extends State<AdminCounselorForm> {
   late final bio=TextEditingController(text:widget.row==null?'':txt(widget.row!,'bio'));
   late final price=TextEditingController(text:widget.row==null?'150000':number(widget.row!,'price').toString());
   final keyForm=GlobalKey<FormState>();
+  late bool active=widget.row?['active']!=false;
+  late bool online=widget.row?['online_enabled']!=false;
+  late bool inPerson=widget.row?['in_person_enabled']!=false;
+  late int startHour=(widget.row?['start_hour'] as num?)?.toInt()??8;
+  late int endHour=(widget.row?['end_hour'] as num?)?.toInt()??21;
+  late Set<int> days=((widget.row?['available_days'] as List?)?.map((v)=>(v as num).toInt()).toSet())??{1,2,3,4,5,6,7};
+  bool saving=false;
   @override void dispose(){for(final c in [name,specialty,bio,price]){c.dispose();}super.dispose();}
   @override Widget build(BuildContext context){
     final a=AppScope.of(context);
@@ -138,11 +145,24 @@ class _AdminCounselorFormState extends State<AdminCounselorForm> {
         FormText('Deskripsi',controller:bio,maxLines:4,validator:mandatory),
         FormText('Harga sesi (Rp)',controller:price,keyboardType:TextInputType.number,
           validator:(v){final n=int.tryParse(v??'');return n==null||n<=0?'Isi nominal yang valid':null;}),
-        FilledButton(onPressed:()async{
+        if(a.isCloud)...[
+          SwitchListTile(title:Text(a.l('Konselor aktif','Active counselor')),value:active,onChanged:saving?null:(v)=>setState(()=>active=v)),
+          Text(a.l('Hari pelayanan','Working days')),
+          Wrap(spacing:6,children:[for(int d=1;d<=7)FilterChip(label:Text((a.isEnglish?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['Sen','Sel','Rab','Kam','Jum','Sab','Min'])[d-1]),selected:days.contains(d),onSelected:saving?null:(v)=>setState((){if(v){days.add(d);}else{days.remove(d);}}))]),
+          DropdownButtonFormField<int>(initialValue:startHour,decoration:InputDecoration(labelText:a.l('Jam mulai (WIB)','Opening hour (WIB)')),items:[for(int h=8;h<=20;h++)DropdownMenuItem(value:h,child:Text('${h.toString().padLeft(2,'0')}.00'))],onChanged:saving?null:(v){if(v!=null)setState(()=>startHour=v);}),
+          DropdownButtonFormField<int>(initialValue:endHour,decoration:InputDecoration(labelText:a.l('Jam selesai (WIB)','Closing hour (WIB)')),items:[for(int h=9;h<=21;h++)DropdownMenuItem(value:h,child:Text('${h.toString().padLeft(2,'0')}.00'))],onChanged:saving?null:(v){if(v!=null)setState(()=>endHour=v);}),
+          SwitchListTile(title:Text(a.l('Konseling daring','Online counseling')),value:online,onChanged:saving?null:(v)=>setState(()=>online=v)),
+          SwitchListTile(title:Text(a.l('Konseling tatap muka','In-person counseling')),value:inPerson,onChanged:saving?null:(v)=>setState(()=>inPerson=v)),
+        ],
+        FilledButton(onPressed:saving?null:()async{
           if(!keyForm.currentState!.validate())return;
-          await a.repo.saveCounselor(name.text.trim(),specialty.text.trim(),bio.text.trim(),
-            int.parse(price.text),id:widget.row==null?null:number(widget.row!,'id'));
-          if(context.mounted)Navigator.pop(context);
+          if(days.isEmpty||startHour>=endHour||(!online&&!inPerson)){toast(context,a.l('Periksa hari, jam, dan metode pelayanan.','Check working days, hours and consultation modes.'));return;}
+          setState(()=>saving=true);
+          try{
+            await a.repo.saveCounselor(name.text.trim(),specialty.text.trim(),bio.text.trim(),int.parse(price.text),id:widget.row==null?null:number(widget.row!,'id'),active:active,availableDays:days.toList()..sort(),startHour:startHour,endHour:endHour,onlineEnabled:online,inPersonEnabled:inPerson);
+            if(context.mounted)Navigator.pop(context);
+          }catch(_){if(context.mounted)toast(context,a.l('Perubahan konselor belum berhasil disimpan.','Could not save counselor changes.'));}
+          finally{if(mounted)setState(()=>saving=false);}
         },child:Text(a.l('Simpan Konselor','Save Counselor'))),
         if(widget.row!=null)...[
           const SizedBox(height:9),
