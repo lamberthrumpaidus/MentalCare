@@ -1,0 +1,30 @@
+name: Verify MentalCare profile photo
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/lib/widgets/profile_avatar.dart'
+      - 'app/lib/screens/profile.dart'
+      - 'app/lib/widgets/common.dart'
+      - 'app/test/profile_avatar_test.dart'
+      - '.github/workflows/profile-photo.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'feature-profile-photo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings lib
+      - run: flutter test test/profile_avatar_test.dart
+      - run: bash build-netlify.sh
