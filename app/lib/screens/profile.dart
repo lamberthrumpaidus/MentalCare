@@ -15,7 +15,7 @@ class ProfilePage extends StatelessWidget {
       PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
         a.l('Kelola akun dan preferensi Anda.','Manage account and preferences.')),
       MCPanel(child:Column(children:[
-        CircleAvatar(radius:48,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),child:a.avatar==null?const Icon(Icons.person_outline_rounded,size:42,color:MC.deepTeal):null),
+        CircleAvatar(key:const ValueKey('profile-photo-preview'),radius:48,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),child:a.avatar==null?const Icon(Icons.person_outline_rounded,size:42,color:MC.deepTeal):null),
         const SizedBox(height:14),
         Row(children:[
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
