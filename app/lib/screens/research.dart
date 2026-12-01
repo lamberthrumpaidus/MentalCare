@@ -235,7 +235,7 @@ class _ResearchReaderState extends State<ResearchReader> {
         return FutureBuilder<IndonesianText?>(future:translated,builder:(context,translation){
           final idText=translation.data;
           final matched=d!=null&&idText!=null&&d.blocks.length==idText.blocks.length&&List.generate(d.blocks.length,(i)=>d.blocks[i].heading==idText.blocks[i].heading).every((v)=>v);
-          final ready=snapshot.connectionState==ConnectionState.done&&d!=null&&!snapshot.hasError&&translation.connectionState==ConnectionState.done&&matched;
+          final ready=snapshot.connectionState==ConnectionState.done&&d!=null&&!snapshot.hasError&&translation.connectionState==ConnectionState.done&&matched&&d.blocks.isNotEmpty;
           final blocks=ready?(originalText?d!.blocks:idText!.blocks):<ReadingBlock>[];
           // Always derive pagination from the same source flags in either language.
           final pages=readingPages(blocks);
@@ -280,7 +280,7 @@ class _ResearchReaderState extends State<ResearchReader> {
                 if(current==pages.length-1)Padding(padding:const EdgeInsets.only(top:12),child:Text(a.l('Akhir naskah. Lihat publikasi asli untuk gambar, tata letak dan lampiran.','End of text. See the original publication for figures, layout and supplements.'),style:Theme.of(context).textTheme.bodySmall)),
               ],
               if(!ready)TextButton(onPressed:()=>original(context),child:Text(a.l('Lihat publikasi resmi','View official publication'))),
-            ]))))),
+            ])))))),
             if(ready&&pages.isNotEmpty)SafeArea(top:false,child:Container(color:MC.white,padding:const EdgeInsets.fromLTRB(12,8,12,8),child:Column(mainAxisSize:MainAxisSize.min,children:[
               LinearProgressIndicator(value:(current+1)/pages.length,color:MC.deepTeal,backgroundColor:MC.line),
               Row(children:[
