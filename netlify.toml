@@ -12,3 +12,14 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Prevent framing and referrer leakage, including email action tokens.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Strict-Transport-Security = "max-age=31536000"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(self), payment=()"
+    X-Robots-Tag = "noindex, nofollow"
