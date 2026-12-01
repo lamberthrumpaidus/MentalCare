@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'dart:convert';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/cloud_config.dart';
@@ -18,15 +21,19 @@ class AppState extends ChangeNotifier {
   String? role;
   String? email;
   String? fullName;
+  Uint8List? avatar;
+  int _avatarGeneration=0;
   bool pendingPasswordReset = false;
   DateTime? _lastResendAt;
   DateTime? _lastResetAt;
   static const resendCooldown = Duration(seconds: 60);
   StreamSubscription<AuthState>? _authSubscription;
   bool get isCloud => repo is CloudRepository;
-  void _clearAccount() { role=null; email=null; fullName=null; notifyListeners(); }
+  void _clearAccount() { role=null; email=null; fullName=null; avatar=null; _avatarGeneration++; notifyListeners(); }
   void _applyAccount(Map<String,Object?> account) {
     role=account['role'] as String; email=account['email'] as String; fullName=account['name'] as String;
+    avatar=null;
+    unawaited(_loadAvatar());
     notifyListeners();
   }
 
@@ -167,6 +174,8 @@ class AppState extends ChangeNotifier {
     role = selectedRole;
     email = normalized;
     fullName = savedName ?? nextName;
+    avatar=null;
+    unawaited(_loadAvatar());
     notifyListeners();
     return null;
   }
@@ -202,6 +211,52 @@ class AppState extends ChangeNotifier {
       return l('Email sudah terdaftar. Silakan masuk.',
         'Email already exists. Please sign in.');
     }
+  }
+
+  Future<void> _loadAvatar() async {
+    final currentEmail=email;
+    if(currentEmail==null)return;
+    final generation=++_avatarGeneration;
+    try {
+      final cloud=repo;
+      Uint8List? bytes;
+      if(cloud is CloudRepository) {
+        final uid=cloud.client.auth.currentUser?.id;
+        if(uid==null)return;
+        bytes=await cloud.client.storage.from('mentalcare-avatars').download('$uid/avatar.png');
+      } else {
+        final encoded=await SharedPreferencesAsync().getString('mc_avatar_$currentEmail');
+        if(encoded!=null)bytes=base64Decode(encoded);
+      }
+      if(generation==_avatarGeneration&&email==currentEmail){avatar=bytes;notifyListeners();}
+    } catch (_) { /* A missing picture does not prevent sign-in. */ }
+  }
+
+  Future<void> updateAvatar(Uint8List source) async {
+    final currentEmail=email;
+    if(currentEmail==null||source.isEmpty||source.length>15*1024*1024)throw ArgumentError('Foto tidak valid.');
+    final generation=++_avatarGeneration;
+    final codec=await ui.instantiateImageCodec(source,targetWidth:512,targetHeight:512,allowUpscaling:false);
+    Uint8List bytes;
+    try {
+      final frame=await codec.getNextFrame();
+      try {
+        final png=await frame.image.toByteData(format:ui.ImageByteFormat.png);
+        if(png==null)throw StateError('Foto tidak dapat diproses.');
+        bytes=png.buffer.asUint8List(png.offsetInBytes,png.lengthInBytes);
+      } finally {frame.image.dispose();}
+    } finally {codec.dispose();}
+    if(bytes.length>2*1024*1024)throw StateError('Ukuran foto maksimal 2 MB.');
+    if(email!=currentEmail||generation!=_avatarGeneration)throw StateError('Sesi akun berubah.');
+    final cloud=repo;
+    if(cloud is CloudRepository) {
+      final uid=cloud.client.auth.currentUser?.id;
+      if(uid==null)throw StateError('Silakan masuk kembali.');
+      await cloud.client.storage.from('mentalcare-avatars').uploadBinary('$uid/avatar.png',bytes,fileOptions:const FileOptions(contentType:'image/png',upsert:true,cacheControl:'0'));
+    } else {
+      await SharedPreferencesAsync().setString('mc_avatar_$currentEmail',base64Encode(bytes));
+    }
+    if(email==currentEmail&&generation==_avatarGeneration){avatar=bytes;notifyListeners();}
   }
 
   Future<void> updateFullName(String name) async {
