@@ -15,7 +15,7 @@ class ProfilePage extends StatelessWidget {
       PageIntro(isAdmin?a.l('Profil Admin','Admin Profile'):a.l('Profil Saya','My Profile'),
         a.l('Kelola akun dan preferensi Anda.','Manage account and preferences.')),
       MCPanel(child:Column(children:[
-        const ProfilePhotoEditor(),
+        CircleAvatar(radius:48,backgroundColor:MC.mint,foregroundImage:a.avatar==null?null:MemoryImage(a.avatar!),child:a.avatar==null?const Icon(Icons.person_outline_rounded,size:42,color:MC.deepTeal):null),
         const SizedBox(height:14),
         Row(children:[
         Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -26,7 +26,7 @@ class ProfilePage extends StatelessWidget {
       ]),
       ])),
       const SizedBox(height:19),
-      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama lengkap akun.','Update your account name.'),
+      FeatureTile(title:a.l('Edit Profil','Edit Profile'), subtitle:a.l('Perbarui nama dan foto profil.','Update your name and profile photo.'),
         onTap:()=>openPage<void>(context,const EditProfilePage())),
       FeatureTile(title:a.l('Notifikasi','Notifications'), subtitle:a.l('Pembaruan status layanan.','Service status updates.'),
         onTap:()=>openPage<void>(context,const NotificationsPage())),
