@@ -42,3 +42,9 @@ Sebelum menerima pengguna nyata, verifikasi kebijakan akses database dan penyimp
 **Lamberth Paulinus Rumpaidus** — Create by LamberthRumpaidus
 
 Profil GitHub utama: [lamberthrumpaidus](https://github.com/lamberthrumpaidus)
+
+## Perpustakaan jurnal ilmiah dan instalasi web
+
+Perpustakaan penelitian dapat dibuka dari halaman awal, beranda, dan menu Jurnal. Koleksi awal memakai publikasi CC BY dari PubMed Central (PMC10553303, PMC9944037, PMC12827587). Teks sumber diambil melalui Europe PMC, lisensi diperiksa sebelum ditampilkan, dan pembaca menampilkan atribusi penulis, DOI, serta tautan publikasi asli. Gambar dan tata letak PDF tetap tersedia di sumber asli, bukan diklaim sebagai salinan PDF di aplikasi. Jika layanan sumber tidak dapat diakses, pembaca memberi opsi coba lagi dan tautan resmi.
+
+Build Netlify menyiapkan manifest PWA dengan scope relatif, mode standalone, ikon bunga vektor asli dalam PNG 192/512 px dan maskable, serta ikon Apple 180 px. Tombol Instal MentalCare menawarkan prompt browser jika tersedia atau petunjuk Android/iOS. Instalasi tidak berarti layanan cloud tersedia offline. Verifikasi manifest, ikon, instalasi fisik, dan pembaca pada deployment sebelum merilis.
