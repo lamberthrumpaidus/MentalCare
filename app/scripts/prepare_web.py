@@ -76,8 +76,8 @@ def main():
     }
     (WEB / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     RESEARCH.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        list(executor.map(snapshot, IDS))
+    if not (RESEARCH / "catalog.json").exists():
+        print("Bilingual corpus not generated yet; the app will discover live publications.")
 
 if __name__ == "__main__":
     main()
