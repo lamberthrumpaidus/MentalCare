@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Build a bilingual, licensed research corpus; run independently of web deployment."""
+import argparse
+import json
+import re
+import time
+import urllib.request
+import urllib.parse
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "assets" / "research"
+API = "https://www.ebi.ac.uk/europepmc/webservices/rest/"
+LICENSE = re.compile(r"^https?://(?:www\.)?creativecommons\.org/licenses/by/[0-9.]+/?$", re.I)
+TOPICS = [
+    ("Stres akademik", "Academic stress", 'TITLE_ABS:"academic stress"'),
+    ("Kecemasan", "Anxiety", 'TITLE_ABS:anxiety'),
+    ("Depresi", "Depression", 'TITLE_ABS:depression'),
+    ("Tidur", "Sleep", 'TITLE_ABS:sleep'),
+    ("Mindfulness", "Mindfulness", 'TITLE_ABS:mindfulness'),
+    ("Dukungan sosial", "Social support", 'TITLE_ABS:"social support"'),
+    ("Aktivitas fisik", "Physical activity", 'TITLE_ABS:"physical activity"'),
+    ("Kesejahteraan mental", "Mental wellbeing", 'TITLE_ABS:wellbeing OR TITLE_ABS:"well-being"'),
+    ("Kelelahan akademik", "Academic burnout", 'TITLE_ABS:burnout'),
+    ("Ketahanan psikologis", "Psychological resilience", 'TITLE_ABS:resilience'),
+]
+BASE = '(TITLE_ABS:"university students" OR TITLE_ABS:"college students" OR TITLE_ABS:"medical students") AND OPEN_ACCESS:Y AND HAS_FT:Y AND SRC:MED AND LANG:eng AND NOT PUB_TYPE:"retracted publication" AND NOT PUB_TYPE:"retraction of publication"'
+def get(url, limit=12_000_000):
+    for attempt in range(3):
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"MentalCareResearchLibrary/2.0"})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                data=response.read(limit+1)
+            if len(data)>limit: raise ValueError("response too large")
+            return data
+        except Exception:
+            if attempt==2: raise
+            time.sleep(2**attempt)
+
+def candidates(topic):
+    url=API+"search?"+urllib.parse.urlencode({"query":f"({BASE}) AND ({topic[2]})","format":"json","resultType":"core","pageSize":150})
+    rows=json.loads(get(url))["resultList"]["result"]
+    for r in rows:
+        pmcid=r.get("pmcid","")
+        if not re.fullmatch(r"PMC[0-9]+",pmcid) or r.get("isOpenAccess")!="Y": continue
+        if r.get("hasFullTextXML")=="N": continue
+        if r.get("isRetracted")=="Y": continue
+        if any("retract" in str(x).lower() for x in (r.get("pubTypeList",{}),r.get("commentCorrectionList",{}))): continue
+        if not r.get("title") or not r.get("journalTitle"): continue
+        yield r
+
+def clean(el):
+    return re.sub(r"\s+"," ","".join(el.itertext())).strip() if el is not None else ""
+def document(data):
+    root=ET.fromstring(data)
+    meta=root.find(".//article-meta")
+    body=root.find(".//body")
+    if meta is None or body is None: raise ValueError("missing full text")
+    if root.get("article-type") not in ("research-article","review-article","systematic-review"): raise ValueError("not research/review")
+    for rel in root.findall(".//related-article"):
+        if any(word in str(rel.attrib).lower() for word in ("retract","expression-of-concern")): raise ValueError("retracted or concern")
+    links=[v.strip() for node in meta.findall(".//license") for e in node.iter() for k,v in e.attrib.items() if k.split("}")[-1]=="href" and LICENSE.fullmatch(v.strip())]
+    if not links: raise ValueError("no confirmed CC BY license")
+    title=clean(meta.find("./title-group/article-title"))
+    if not title: raise ValueError("title absent")
+    blocks=[]
+    def add(el,heading=False,translate=True):
+        t=clean(el)
+        if t: blocks.append({"heading":heading,"text":t,"translate":translate})
+    def walk(el):
+        tag=el.tag.split("}")[-1]
+        if tag in ("title","label"): add(el,True); return
+        if tag in ("p","mixed-citation","element-citation"): add(el,False,tag=="p"); return
+        if tag=="tr":
+            t=" | ".join(clean(x) for x in el if clean(x))
+            if t: blocks.append({"heading":False,"text":t,"translate":True})
+            return
+        if tag in ("graphic","inline-graphic","media","supplementary-material","alternatives"): return
+        for child in el: walk(child)
+    abstract=meta.find("./abstract")
+    if abstract is not None:
+        blocks.append({"heading":True,"text":"Abstract","translate":True}); walk(abstract)
+    before=len(blocks);walk(body)
+    if len(blocks)==before: raise ValueError("empty body")
+    back=root.find("./back")
+    if back is not None: walk(back)
+    return title,links[0],blocks
+
+def translator():
+    import argostranslate.package as pkg
+    import argostranslate.translate as tr
+    if not any(p.from_code=="en" and p.to_code=="id" for p in pkg.get_installed_packages()):
+        pkg.update_package_index()
+        model=next(p for p in pkg.get_available_packages() if p.from_code=="en" and p.to_code=="id")
+        pkg.install_from_path(model.download())
+    return lambda text: tr.translate(text,"en","id")
+
+def atomic(path,obj):
+    temp=path.with_suffix(".tmp")
+    temp.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    temp.replace(path)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--target",type=int,default=120)
+    args=parser.parse_args()
+    if not 101<=args.target<=250: parser.error("target must be 101–250")
+    ROOT.mkdir(parents=True,exist_ok=True)
+    translate=translator()
+    rows=[]; seen=set(); catalog=ROOT/"catalog.json"
+    if catalog.exists():
+        for r in json.loads(catalog.read_text(encoding="utf-8")):
+            if (ROOT/(r["id"]+".id.json")).exists() and (ROOT/(r["id"]+".xml")).exists() and r["id"] not in seen:
+                rows.append(r);seen.add(r["id"])
+    # Round robin to avoid a catalog dominated by one topic.
+    sources=[(topic,iter(candidates(topic))) for topic in TOPICS]
+    while len(rows)<args.target and sources:
+        active=[]
+        for topic,source in sources:
+            if len(rows)>=args.target: break
+            while True:
+                try: r=next(source)
+                except StopIteration: break
+                except Exception as exc: print(f"Search unavailable {topic[0]}: {exc}");break
+                pmcid=r["pmcid"]
+                if pmcid in seen: continue
+                seen.add(pmcid)
+                try:
+                    data=get(API+pmcid+"/fullTextXML")
+                    title,license,blocks=document(data)
+                    translated=[]
+                    for b in blocks:
+                        t=b["text"]
+                        # Bibliographic citations remain in the publication language.
+                        value=translate(t).strip() if b["translate"] else t
+                        if not value: raise ValueError("empty translation")
+                        translated.append({"heading":b["heading"],"text":value})
+                    title_id=translate(title).strip()
+                    if not title_id: raise ValueError("empty translated title")
+                    row={"id":pmcid,"title":title,"titleId":title_id,"journal":r["journalTitle"],"year":str(r.get("pubYear","")),"topicId":topic[0],"topicEn":topic[1],"authors":r.get("authorString",""),"license":license}
+                    (ROOT/(pmcid+".xml")).write_bytes(data)
+                    atomic(ROOT/(pmcid+".id.json"),{"title":title_id,"engine":"Argos Translate en-id","blocks":translated})
+                    rows.append(row)
+                    atomic(catalog,rows)
+                    print(f"Prepared {pmcid} ({len(rows)})",flush=True)
+                    active.append((topic,source))
+                    time.sleep(.25)
+                    break
+                except Exception as exc:
+                    print(f"Skipped {pmcid}: {exc}",flush=True)
+        sources=active
+    if len(rows)<args.target:
+        raise SystemExit(f"Only {len(rows)} complete licensed bilingual records; target {args.target} not met.")
+    print("Bilingual corpus verified for completeness; translation is machine-generated, not clinically reviewed.")
+if __name__=="__main__": main()
