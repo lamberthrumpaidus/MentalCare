@@ -13,7 +13,8 @@ Pengembangan MentalCare bertujuan menyediakan sarana digital untuk pencatatan su
 | Teknologi | Fungsi |
 | --- | --- |
 | Flutter dan Dart | Pengembangan antarmuka dan logika aplikasi lintas platform. |
-| SQLite (`sqflite`, `sqflite_common_ffi_web`) | Penyimpanan data lokal pada perangkat mobile dan browser. |
+| SQLite (`sqflite`, `sqflite_common_ffi_web`) | Penyimpanan lokal untuk demonstrasi dan pengembangan. |
+| Supabase | Mode cloud: autentikasi, verifikasi email, dan pemulihan kata sandi melalui layanan akun. |
 | `image_picker` | Pemanfaatan kamera dan galeri untuk dokumentasi bukti pembayaran. |
 | `path_provider` | Pengelolaan lokasi penyimpanan berkas aplikasi. |
 | `shared_preferences` | Penyimpanan preferensi bahasa pengguna. |
@@ -27,7 +28,9 @@ Sumber utama implementasi berada di `app/` dan digunakan untuk Flutter Mobile ma
 
 ## Batasan Pengembangan
 
-MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengembangan prototipe aplikasi. Versi Web dirancang menggunakan SQLite WebAssembly dengan penyimpanan browser lokal. Bukti pembayaran disimpan sebagai data gambar lokal, sementara implementasi mobile menyimpan berkas pada direktori aplikasi. Autentikasi Admin bersifat lokal, tanpa verifikasi sisi server. Registrasi Pengguna memeriksa struktur email dan DNS MX domain, bukan kepemilikan kotak surat melalui OTP. Data layanan hanya untuk demonstrasi akademik; gunakan data fiktif, bukan informasi kesehatan pribadi atau transaksi nyata. Pengujian lintas platform, integrasi backend, sinkronisasi data, serta validasi keamanan dan privasi diperlukan sebelum penerapan dalam lingkungan produksi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
+MentalCare adalah proyek aplikasi akademik dengan implementasi Flutter dan dua mode operasional. Mode cloud diaktifkan secara default oleh skrip build Netlify (`MENTALCARE_CLOUD=true`), menggunakan Supabase untuk layanan akun. Mode lokal adalah demonstrasi; autentikasi admin lokal bukan batas keamanan produksi. Jangan gunakan mode lokal untuk data kesehatan pribadi atau transaksi nyata.
+
+Sebelum menerima pengguna nyata, verifikasi kebijakan akses database dan penyimpanan, isolasi data setiap pengguna, otorisasi admin pada server, pengiriman email, serta alur pemesanan dan pembatalan. Keberhasilan upload bukti bukan konfirmasi bahwa uang telah diterima. Jangan gunakan data konselor atau seminar contoh sebagai layanan profesional terverifikasi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
 
 ## Akses Produksi & Deployment
 
