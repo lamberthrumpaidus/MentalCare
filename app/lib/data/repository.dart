@@ -181,8 +181,8 @@ class LocalRepository {
     await db.delete('journals', where:'id = ? AND email = ?', whereArgs:[id, email]);
   }
 
-  Future<List<Map<String, Object?>>> counselors() => db.query('counselors', orderBy:'id');
-  Future<void> saveCounselor(String name, String specialty, String bio, int price, {int? id}) async {
+  Future<List<Map<String, Object?>>> counselors({bool includeInactive=false}) => db.query('counselors', orderBy:'id');
+  Future<void> saveCounselor(String name,String specialty,String bio,int price,{int? id,bool active=true,List<int> availableDays=const [1,2,3,4,5,6,7],int startHour=8,int endHour=21,bool onlineEnabled=true,bool inPersonEnabled=true}) async {
     final values = {'name':name, 'specialty':specialty, 'bio':bio, 'price':price};
     if (id == null) { await db.insert('counselors',values); }
     else { await db.update('counselors',values, where:'id = ?', whereArgs:[id]); }
