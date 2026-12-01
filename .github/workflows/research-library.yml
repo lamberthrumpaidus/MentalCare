@@ -1,0 +1,121 @@
+name: Prepare MentalCare research library
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths:
+      - '.github/workflows/research-library.yml'
+      - 'app/scripts/build_research_library.py'
+permissions:
+  contents: read
+concurrency:
+  group: mentalcare-research-library
+  cancel-in-progress: true
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'upgrade-profesional-2026-12-01')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install argostranslate==1.11.0
+      - uses: actions/cache/restore@v4
+        with:
+          path: research-shard
+          key: mentalcare-research-v2-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mentalcare-research-v2-${{ matrix.shard }}-
+      - name: Collect and translate a distinct group of papers
+        run: python app/scripts/build_research_library.py --target 15 --shard-count 8 --shard-index ${{ matrix.shard }} --output research-shard
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: research-shard
+          key: mentalcare-research-v2-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: python app/scripts/build_research_library.py --target 15 --verify-only --output research-shard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-shard-${{ matrix.shard }}
+          path: research-shard/
+          if-no-files-found: error
+          retention-days: 7
+  publish-corpus:
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'upgrade-profesional-2026-12-01')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upgrade-profesional-2026-12-01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: research-shard-*
+          path: research-parts
+      - name: Assemble without duplicates
+        run: |
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          output=Path('app/assets/research')
+          output.mkdir(parents=True,exist_ok=True)
+          records={}
+          parts=Path('research-parts')
+          for i in range(8):
+              folder=parts/f'research-shard-{i}'
+              items=json.loads((folder/'catalog.json').read_text())
+              assert len(items)==15
+              for row in items:
+                  key=row['id']
+                  assert key not in records and int(key[3:])%8==i
+                  for suffix in ('.xml','.id.json'):
+                      shutil.copyfile(folder/(key+suffix),output/(key+suffix))
+                  records[key]=row
+          assert len(records)==120
+          (output/'catalog.json').write_text(json.dumps(list(records.values()),ensure_ascii=False),encoding='utf-8')
+          PY
+          python app/scripts/build_research_library.py --target 120 --verify-only
+      - name: Verify Flutter production build and reader tests
+        working-directory: app
+        run: bash build-netlify.sh
+      - name: Verify production assets for every article
+        working-directory: app
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build/web/assets/assets/research')
+          rows=json.loads((root/'catalog.json').read_text(encoding='utf-8'))
+          assert len(rows)==120
+          for row in rows:
+              for suffix in ('.xml','.id.json'):
+                  original=Path('assets/research')/(row['id']+suffix)
+                  bundled=root/(row['id']+suffix)
+                  assert bundled.read_bytes()==original.read_bytes()
+          manifest=json.loads(Path('build/web/manifest.json').read_text())
+          assert manifest['display']=='standalone'
+          for icon in manifest['icons']:
+              assert (Path('build/web')/icon['src']).stat().st_size>0
+          PY
+      - name: Save only verified corpus
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/assets/research
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build verified bilingual research collection"
+          git push origin HEAD:upgrade-profesional-2026-12-01

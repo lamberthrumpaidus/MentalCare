@@ -1,0 +1,738 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="en" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Front Psychiatry</journal-id><journal-id journal-id-type="iso-abbrev">Front Psychiatry</journal-id><journal-id journal-id-type="pmc-domain-id">1463</journal-id><journal-id journal-id-type="pmc-domain">frontpsychiat</journal-id><journal-id journal-id-type="nlm-id">101545006</journal-id><journal-id journal-id-type="publisher-id">Front. Psychiatry</journal-id><journal-title-group><journal-title>Frontiers in Psychiatry</journal-title></journal-title-group><issn pub-type="epub">1664-0640</issn><?publisher_abbrev frontiers?><publisher><publisher-name>Frontiers Media SA</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC12819800</article-id><article-id pub-id-type="pmcid-ver">PMC12819800.1</article-id><article-id pub-id-type="pmcaid">12819800</article-id><article-id pub-id-type="pmcaiid">12819800</article-id><article-id pub-id-type="pmid">41573047</article-id><article-id pub-id-type="doi">10.3389/fpsyt.2025.1667736</article-id><article-version-alternatives><article-version article-version-type="pmc-version">1</article-version><article-version article-version-type="Version of Record" vocab="NISO-RP-8-2008"/></article-version-alternatives><article-categories><subj-group subj-group-type="heading"><subject>Original Research</subject></subj-group></article-categories><title-group><article-title>The relationship between anxiety and parent-child attachment and psychological resilience among Chinese college students: take 100 thousand college students as sample</article-title></title-group><contrib-group><contrib contrib-type="author"><name name-style="western"><surname>Li</surname><given-names initials="Z">Zhe</given-names></name><xref rid="aff1" ref-type="aff">
+<sup>1</sup>
+</xref><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Data curation" vocab-term-identifier="https://credit.niso.org/contributor-roles/data-curation/">Data curation</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Formal analysis" vocab-term-identifier="https://credit.niso.org/contributor-roles/formal-analysis/">Formal analysis</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="investigation" vocab-term-identifier="https://credit.niso.org/contributor-roles/investigation/">Investigation</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="methodology" vocab-term-identifier="https://credit.niso.org/contributor-roles/methodology/">Methodology</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Project-administration" vocab-term-identifier="https://credit.niso.org/contributor-roles/project-administration/">Project administration</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – original draft" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-original-draft/">Writing – original draft</role></contrib><contrib contrib-type="author"><name name-style="western"><surname>Zhao</surname><given-names initials="YY">Yu-Yu</given-names></name><xref rid="aff2" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="aff3" ref-type="aff">
+<sup>3</sup>
+</xref><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="investigation" vocab-term-identifier="https://credit.niso.org/contributor-roles/investigation/">Investigation</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="methodology" vocab-term-identifier="https://credit.niso.org/contributor-roles/methodology/">Methodology</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Project-administration" vocab-term-identifier="https://credit.niso.org/contributor-roles/project-administration/">Project administration</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – original draft" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-original-draft/">Writing – original draft</role></contrib><contrib contrib-type="author"><name name-style="western"><surname>Li</surname><given-names initials="X">Xin</given-names></name><xref rid="aff2" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="aff3" ref-type="aff">
+<sup>3</sup>
+</xref><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="investigation" vocab-term-identifier="https://credit.niso.org/contributor-roles/investigation/">Investigation</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="methodology" vocab-term-identifier="https://credit.niso.org/contributor-roles/methodology/">Methodology</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Project-administration" vocab-term-identifier="https://credit.niso.org/contributor-roles/project-administration/">Project administration</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – original draft" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-original-draft/">Writing – original draft</role></contrib><contrib contrib-type="author"><name name-style="western"><surname>Liu</surname><given-names initials="K">Ke</given-names></name><xref rid="aff2" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="aff4" ref-type="aff">
+<sup>4</sup>
+</xref><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="investigation" vocab-term-identifier="https://credit.niso.org/contributor-roles/investigation/">Investigation</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="methodology" vocab-term-identifier="https://credit.niso.org/contributor-roles/methodology/">Methodology</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Project-administration" vocab-term-identifier="https://credit.niso.org/contributor-roles/project-administration/">Project administration</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – original draft" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-original-draft/">Writing – original draft</role></contrib><contrib contrib-type="author" corresp="yes"><name name-style="western"><surname>Tian</surname><given-names initials="DH">Dong-Hua</given-names></name><xref rid="aff5" ref-type="aff">
+<sup>5</sup>
+</xref><xref rid="c001" ref-type="corresp">
+<sup>*</sup>
+</xref><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="supervision" vocab-term-identifier="https://credit.niso.org/contributor-roles/supervision/">Supervision</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – review &amp; editing" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-review-editing/">Writing – review &amp; editing</role></contrib><contrib contrib-type="author" corresp="yes"><name name-style="western"><surname>Li</surname><given-names initials="SX">Su-Xia</given-names></name><xref rid="aff2" ref-type="aff">
+<sup>2</sup>
+</xref><xref rid="c001" ref-type="corresp">
+<sup>*</sup>
+</xref><uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://loop.frontiersin.org/people/596556/overview"/><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Funding acquisition" vocab-term-identifier="https://credit.niso.org/contributor-roles/funding-acquisition/">Funding acquisition</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="supervision" vocab-term-identifier="https://credit.niso.org/contributor-roles/supervision/">Supervision</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – review &amp; editing" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-review-editing/">Writing – review &amp; editing</role></contrib><contrib contrib-type="author" corresp="yes"><name name-style="western"><surname>Zhang</surname><given-names initials="XY">Xiang-Yang</given-names></name><xref rid="aff6" ref-type="aff">
+<sup>6</sup>
+</xref><xref rid="c001" ref-type="corresp">
+<sup>*</sup>
+</xref><uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://loop.frontiersin.org/people/993136/overview"/><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="supervision" vocab-term-identifier="https://credit.niso.org/contributor-roles/supervision/">Supervision</role><role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing – review &amp; editing" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-review-editing/">Writing – review &amp; editing</role></contrib></contrib-group><aff id="aff1"><label>1</label><institution>School of Government, Beijing Normal University</institution>, <city>Beijing</city>, <country country="cn">China</country></aff><aff id="aff2"><label>2</label><institution>National Institute on Drug Dependence and Beijing Key laboratory of Drug Dependence Research, Peking University</institution>, <city>Beijing</city>, <country country="cn">China</country></aff><aff id="aff3"><label>3</label><institution>Department of Neurobiology, Peking University Health Science Center</institution>, <city>Beijing</city>, <country country="cn">China</country></aff><aff id="aff4"><label>4</label><institution>School of Chemistry and Biological Engineering, University of Science and Technology</institution>, <city>Beijing</city>, <state>Beijing</state>, <country country="cn">China</country></aff><aff id="aff5"><label>5</label><institution>School of Sociology, Beijing Normal University</institution>, <city>Beijing</city>, <country country="cn">China</country></aff><aff id="aff6"><label>6</label><institution>Hefei Fourth People's Hospital, Anhui Mental Health Center, Affiliated Psychological Hospital of Anhui Medical University</institution>, <city>Hefei</city>, <country country="cn">China</country></aff><author-notes><corresp id="c001"><label>*</label>Correspondence: Xiang-Yang Zhang, <email xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mailto:zhangxy99@tsinghua.edu.cn">zhangxy99@tsinghua.edu.cn</email>; Su-Xia Li, <email xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mailto:li313@bjmu.edu.cn">li313@bjmu.edu.cn</email>; Dong-Hua Tian, <email xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mailto:tian65216@hotmail.com">tian65216@hotmail.com</email></corresp></author-notes><pub-date publication-format="electronic" date-type="pub" iso-8601-date="2026-01-07"><day>07</day><month>1</month><year>2026</year></pub-date><pub-date publication-format="electronic" date-type="collection"><year>2025</year></pub-date><volume>16</volume><issue-id pub-id-type="pmc-issue-id">480913</issue-id><elocation-id>1667736</elocation-id><history><date date-type="received"><day>17</day><month>7</month><year>2025</year></date><date date-type="accepted"><day>24</day><month>11</month><year>2025</year></date><date date-type="rev-recd"><day>23</day><month>11</month><year>2025</year></date></history><pub-history><event event-type="pmc-release"><date><day>07</day><month>01</month><year>2026</year></date></event><event event-type="pmc-live"><date><day>22</day><month>01</month><year>2026</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-01-23 09:25:13.157"><day>23</day><month>01</month><year>2026</year></date></event></pub-history><permissions><copyright-statement>Copyright © 2026 Li, Zhao, Li, Liu, Tian, Li and Zhang.</copyright-statement><copyright-year>2026</copyright-year><copyright-holder>Li, Zhao, Li, Liu, Tian, Li and Zhang</copyright-holder><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense" start_date="2026-01-07">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open-access article distributed under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution License (CC BY)</ext-link>. The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="fpsyt-16-1667736.pdf"><?pdf-name fpsyt-16-1667736.pdf?><?pdf-size 620211?><?pdf-md5 a24b6272bea7f137cf8ed6e910d58676?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:a277/12819800/a24b6272bea7/fpsyt-16-1667736.pdf?></self-uri><abstract><sec><title>Background</title><p>Previous studies on the relationship between good parent-child attachment, psychological resilience with mental health, have limitations such as small sample sizes and specific regions or universities, which lack universality. This study aims to survey a total of 100,253 college students across China to clarify the correlation between parent-child attachment, psychological resilience and mental health among college students.</p></sec><sec><title>Methods</title><p>Online questionnaires were performed from April 13 to 23, 2020 in China, used 10-item Depression Self-Rating Scale, Generalized Anxiety Disorder Scale (GAD-7), Resilience Scale-Simplified (CD-RISC-10), and Parental Attachment Items in the Parent-Peer Attachment Scale (IPPA).</p></sec><sec><title>Results</title><p>In total, 100,253 university students completed this survey. The detection rate of anxiety symptoms and depression symptoms were 42.74% and 44.25%, respectively. The parent-child attachment and psychological resilience among them were in a medium level. Anxiety symptoms, rather than depression symptoms were closely related to the quality of parent-child attachment and psychological resilience. However, there was no correlation between depression scores and parent-child attachment, as well as psychological resilience.</p></sec><sec><title>Conclusion</title><p>Our findings indicate that both depression and anxiety symptoms in college students’ population are high, and suggest that college students may have different etiology and pathogenesis of depression and anxiety. The treatment strategies for these two different types of symptoms for college students’ population, especially the psychological treatment strategies, should be differentiated accordingly.</p></sec></abstract><kwd-group><kwd>anxiety</kwd><kwd>depression</kwd><kwd>parent-child attachment</kwd><kwd>psychological resilience</kwd><kwd>college student</kwd></kwd-group><funding-group><funding-statement>The author(s) declared that financial support was received for this work and/or its publication. This work was supported in part by the capital Health development of major brain diseases research project (CFH-brain 2024-1-5011), the National Natural Science Foundation of China (no. 81871071), Beijing Municipal Natural Science Foundation (no. 7222109).</funding-statement></funding-group><counts><fig-count count="0"/><table-count count="5"/><equation-count count="0"/><ref-count count="77"/><page-count count="11"/><word-count count="6208"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>section-at-acceptance</meta-name><meta-value>Adolescent and Young Adult Psychiatry</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec id="s1"><label>1</label><title>Background</title><p>Depression and anxiety disorders are two of the most prevalent mental health disorders globally, with significant impacts on an individual’s health and social functioning (<xref rid="B1" ref-type="bibr">1</xref>). According to the Chinese Centre for Disease Control and Prevention (CDC) (<xref rid="B2" ref-type="bibr">2</xref>) and the National Blue Book on Depression 2022 (<xref rid="B3" ref-type="bibr">3</xref>), the number of people suffering from depression in China is as high as 95 million, accounting for about one-third of the global population of depressed individuals. A survey of China’s mental health showed that the prevalence of anxiety disorders is the highest among all major mental disorders in China, even surpassing depression, with a lifetime prevalence of about 7.6% and an annual prevalence of about 4.98% among Chinese adults (<xref rid="B4" ref-type="bibr">4</xref>), and approximately 40 million Chinese people suffering from anxiety disorders each year. Clinical experience and empirical data suggest that depression and anxiety symptoms are highly co-morbid with the median of the pooled estimates (OR) was 6.1 (range 1.5-18.7) (<xref rid="B5" ref-type="bibr">5</xref>), severely affecting people’s social functioning and causing economic burdens (<xref rid="B6" ref-type="bibr">6</xref>).</p><p>Chinese college students face challenges such as academic pressure, interpersonal relationships, and career choices, as well as a growing sense of independence, sometimes they face mood swings, coupled with a lack of cognitive level and experience, which may make them more susceptible to depression and anxiety, negatively affecting their academic performance, interpersonal relationships, physical health, sleep quality, and even increase the risk of suicide (<xref rid="B7" ref-type="bibr">7</xref>). A meta-analysis showed that the incidence of depression among Chinese college students has been increasing year by year, with prevalence rates ranging from 15% to 40%, which is higher than the general population of 5%~6% (<xref rid="B8" ref-type="bibr">8</xref>). Another meta-analysis indicated the overall prevalence of depression among Chinese college students in the last ten years of 31.38% (<xref rid="B9" ref-type="bibr">9</xref>). A prospective follow-up study conducted by Huang Yueqin’s team at Peking University showed that the cumulative prevalence of depressive symptoms, assessed by the Centre for Epidemiological Study-Depression Scale (CES-D), among undergraduate freshmen (including 391 males with an average age of 18.4 ± 0.90 years and 367 females with an average age of 18.1 ± 0.78 years) within two years after enrolment was 42% (<xref rid="B10" ref-type="bibr">10</xref>). The COVID-19 pandemic emerged at the end of 2019, prompting many countries to implement measures such as lockdowns, home quarantines, self-isolation, and social distancing (<xref rid="B11" ref-type="bibr">11</xref>), which resulted in significant public health challenges (<xref rid="B12" ref-type="bibr">12</xref>, <xref rid="B13" ref-type="bibr">13</xref>). A survey of 12,922 undergraduates at a university in eastern China in 2022 showed that the prevalence of anxiety and depression among university students was 22.7% and 46.8%, respectively (<xref rid="B14" ref-type="bibr">14</xref>). Meanwhile, a meta-analysis showed that the pooled detection rate of anxiety symptoms among Chinese university students was 21.51% (<xref rid="B15" ref-type="bibr">15</xref>). In general, the incidence of depression and anxiety among Chinese college students is relatively high, and it has shown an upward trend in recent years. Therefore, universities and society need to strengthen their attention and support for the mental health of college students to cope with this increasingly serious problem. For instance, establishing monitoring mechanisms in university campuses and providing convenient channels for psychological counseling and therapy, etc.</p><p>The concept of attachment was first proposed by Bowlby (<xref rid="B16" ref-type="bibr">16</xref>). With the development of the time, the definition of attachment has also been constantly updated. This study refers to Ju Xiaoyan’s definition of attachment: “Attachment refers to the deep, stable, and continuously developing emotional connection formed with a person who has played an important role in the development of his or her life” (<xref rid="B17" ref-type="bibr">17</xref>). Parent-child attachment refers to the deep-seated emotional relationship that is established by the continuous interaction between the child and the parents in their daily lives, and this connection is not easily changed (<xref rid="B18" ref-type="bibr">18</xref>). Studies have shown that the anxiety level of college students is closely related to the quality of their parent-child attachment. For example, those undergraduate students (Mean age = 19.27, SD = 0.97) with higher quality of parent-child attachment tend to be better able to cope with academic and social stresses and exhibit lower levels of anxiety (<xref rid="B19" ref-type="bibr">19</xref>). Parental marital conflict decreases the quality of parent-child attachment and increases anxiety in college students, while high-quality attachment helps reduce social anxiety symptoms (<xref rid="B20" ref-type="bibr">20</xref>). In addition, the quality of parent-child attachment has a significant predictive effect on the emotional stability of college students (<xref rid="B21" ref-type="bibr">21</xref>). High-quality attachment contributes to the emotional stability of college students, while poor emotional stability are more likely to develop their anxiety (<xref rid="B22" ref-type="bibr">22</xref>). College students with secure attachment typically exhibit higher levels of self-identity and lower levels of anxiety (<xref rid="B23" ref-type="bibr">23</xref>). While, college students with insecure attachment may face more social anxiety and adjustment problems (<xref rid="B24" ref-type="bibr">24</xref>). It is reported that the inconsistent paternal and maternal attachments were not significantly associated with depressive symptoms in sons, whereas insecure maternal attachment was more closely related to daughters’ depressive symptoms (<xref rid="B25" ref-type="bibr">25</xref>). The attachment to father emerged as significant protective factors of anxiety and the attachment to father and/or mother was significantly associated with decreased depressive symptoms (<xref rid="B26" ref-type="bibr">26</xref>). Based on these pieces of evidence, a good attachment relationship is helpful for emotional regulation.</p><p>Resilience refers to the individual’s ability to bounce back in the face of setbacks (<xref rid="B27" ref-type="bibr">27</xref>). Studies have found that resilience plays an important mediating role in the relationship between parent-child attachment and college students’ mental health. A good parent-child attachment relationship can reduce college students’ anxiety by improving resilience (<xref rid="B28" ref-type="bibr">28</xref>). At the same time, the psychological resilience model and the social construct model found that “acceptance and positive attachment relationships promote the construction of resilience” (<xref rid="B29" ref-type="bibr">29</xref>, <xref rid="B30" ref-type="bibr">30</xref>), indicating that good attachment is an important protective factor for the development of individual resilience. Previous studies also suggested that resilience played a moderating role, that is students with higher psychological resilience manifested a significantly lower correlation between stress and depression, highlighting its protective function (<xref rid="B31" ref-type="bibr">31</xref>, <xref rid="B32" ref-type="bibr">32</xref>). A previous longitudinal study (<xref rid="B30" ref-type="bibr">30</xref>) found that children with high levels of resilience had more ecosystem factors that contribute to physical and mental development, such as better quality care, higher sense of self-worth, and more support from family and friends, so resilience has a positive predictive effect on mental health (<xref rid="B33" ref-type="bibr">33</xref>). A cross-sectional study involved undergraduate medical colleges students revealed that resilience was negatively correlated with both stress and depression (<xref rid="B34" ref-type="bibr">34</xref>). Previous studies have also revealed that adolescent resilience has a significant impact on academic achievement (<xref rid="B35" ref-type="bibr">35</xref>), and there is a significant negative correlation between resilience and students’ learning burnout (<xref rid="B36" ref-type="bibr">36</xref>). At the same time, the quality of resilience affects individuals to mobilize their own resources to cope with stress and adapt to change, and individuals with high levels of resilience are more likely to maintain good mental health when coping with stress (<xref rid="B37" ref-type="bibr">37</xref>).</p><p>Although studies have explored the relationship between parent-child attachment, resilience, depression and anxiety, current research still has some limitations. For example, most of the existing research samples are selected from specific regions, populations or universities, and the research methods are mostly meta-analyses or cross-sectional surveys with small sample sizes, which lack universality. Therefore, this study surveyed a sample of 100,253 college students in China, first to clarify the incidence of depression and anxiety in college students. Second, to clarify the correlation between parent-child attachment, resilience, anxiety and depression among college students.</p></sec><sec sec-type="materials|methods" id="s2"><label>2</label><title>Materials and methods</title><sec id="s2_1"><label>2.1</label><title>Participants</title><p>All the participants were from 23 provinces, 4 municipalities directly under the Central Government, 5 autonomous regions and 1 special administrative region across the China. They covered all types of universities and colleges in China, totaling 816 higher education institutions in China, including 460 colleges and 356 universities.</p></sec><sec id="s2_2"><label>2.2</label><title>Measurement</title><sec id="s2_2_1"><label>2.2.1</label><title>Demographics</title><p>We collected demographic characteristics such as age, school and region from all participants.</p></sec><sec id="s2_2_2"><label>2.2.2</label><title>The 10-item of center for epidemiological survey, Depression scale (CES-D-10)</title><p>Depression was assessed using the Chinese version of CES-D-10 (<xref rid="B38" ref-type="bibr">38</xref>). The scale was developed by Andresen and his colleagues (<xref rid="B39" ref-type="bibr">39</xref>). There is a total of 10 items, such as ‘I’m troubled by some trivial matters’, using a Likert 4-point score ranging from 0 [little or nothing (&lt;1 days)] to 3 [most of the time (5–7 days)] to assess the frequency of symptoms in the past two weeks. CES-D-10 includes 2 items on positive impact, which are scored backwards. A score of 10 or more on CES-D-10 was considered to have depressive symptoms (<xref rid="B39" ref-type="bibr">39</xref>). The scale has a Cronbach’s alpha value of 0.752 in this study.</p></sec><sec id="s2_2_3"><label>2.2.3</label><title>The 7-item of generalized anxiety disorder scale (GAD-7)</title><p>Anxiety was assessed using the Chinese version of GAD-7 (<xref rid="B40" ref-type="bibr">40</xref>). The scale has a total of 7 items, such as ‘Feeling nervous, anxious or eager’, with a Likert 4-point score ranging from 0 (not at all) to 3 (almost daily) and is used to assess how often patients have experienced anxiety symptoms over the past two weeks. A score of 5 or over on GAD-7 was considered to have anxious symptoms (<xref rid="B41" ref-type="bibr">41</xref>). The scale has a Cronbach’s alpha value of 0.920 in the present research.</p></sec><sec id="s2_2_4"><label>2.2.4</label><title>The 10-item of connor-davidson resilience scale (CD-RISC-10)</title><p>The CD-RISC-10 was simplified by Campbell-sills et al. on a 25-item of CD-RISC (<xref rid="B42" ref-type="bibr">42</xref>), the Chinese version was revised by Zhang Danmei et al. (<xref rid="B43" ref-type="bibr">43</xref>). This scale consisting of 10 items, such as ‘When changes occur, I can adapt’, which is scored on a Likert 5 scale, ranging from 0 (never) to 4 (always), and is used to assess the subjects’ psychological resilience. The total score is added by each of the item, the higher the total score, the stronger the psychological resilience. The scale has a Cronbach’s alpha value of 0.910 in this study.</p><p>Those who scored 15% or less of and scored 85% or higher of the total scores on psychological resilience (total score of 40 points) respectively, was set as a low score or a high score.</p></sec><sec id="s2_2_5"><label>2.2.5</label><title>The inventory of parent and peer attachment</title><p>The IPPA scale was developed by Armsden et al. (<xref rid="B44" ref-type="bibr">44</xref>), the Chinese version was revised by Wang Shuqing (<xref rid="B45" ref-type="bibr">45</xref>). It including three subscales of maternal attachment, paternal attachment and peer attachment. The scale is scored on a 5-point scale, from “very consistent” to “strongly non-compliant”, divided into three dimensions: trust (for example, ‘Father/mother accepts me as I am now’), communication (for example, ‘I told my father/mother about the problems and difficulties I was facing’), and estrangement (for example, ‘Discussing my problems with my father/mother made me feel ashamed or foolish’) (reverse scoring). The total score is added by each of the item, with higher total scores representing higher attachment levels. The Cronbach’s alpha value of the maternal attachment and paternal attachment sub-scales was 0. 87, 0. 89. In this study, we just used the maternal attachment and paternal attachment sub-scales.</p><p>Those who scored 15% or less of and scored 85% or higher of the total scores on parent-child attachment (total score of 50 points) respectively, was set as a low score or a high score.</p></sec></sec><sec id="s2_3"><label>2.3</label><title>Procedure</title><p>The survey was conducted from April 13 to 23, 2020, in collaboration with the Chinese Psychological Association. The Chinese Psychological Association is an academic society affiliated with the Institute of Psychology, Chinese Academy of Sciences. Under the Psychological Crisis Intervention Committee of the Chinese Psychological Association, there is a National University Psychology Committee Collaborative Group, including 177 colleges and universities in China. Each class in each university was set up 1–2 psychological monitors responsible for contacting the whole class and concentrating the mental health states of students. Every university has aggregate hundreds or even thousands psychological monitors, who are led and trained by the National University Psychology Committee Collaborative Group. This questionnaire survey was sent by the National University Psychology Committee Collaborative Group to the psychological monitors, and then introduced to the students by the psychological monitors. All participants signed informed consent forms to participate in the survey after the beginning of school, and participation was voluntarily. College students who volunteered to participate in the survey could click a link to enter the online questionnaire system. The participants were notified that online and in-person psychological counselling services were available if needed after the survey.</p><p>All authors assert that all procedures contributing to this work comply with the ethical standards of the relevant national and institutional committees on human experimentation and with the Helsinki Declaration of 1975, as revised in 2013. All procedures involving human subjects were approved by the ethics review committee of the Institute of Psychology, Chinese Academy of Sciences and approval number was <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmc:entrez-nucleotide" xlink:href="H19068">H19068</ext-link>.</p></sec><sec id="s2_4"><label>2.4</label><title>Statistical analysis</title><p>The SPSS 26 software was used for statistical analysis. Continuous variables are presented as the means ± standard deviations (SDs) and categorical variables are presented as percentages with 95% confidence intervals (CIs). The Pearson correlation method was applied to assess the relationships among various variables. The correlation <italic toggle="yes">P</italic> values was significant at the 0.01 level (two-tailed).</p></sec></sec><sec sec-type="results" id="s3"><label>3</label><title>Results</title><sec id="s3_1"><label>3.1</label><title>Descriptive statistics</title><p>A total of 100,257 college students participated in the online survey, 4 participants were excluded due to incomplete scale data, and the final number of participants was 100,253. <xref rid="T1" ref-type="table"><bold>Table 1</bold></xref> showed that the mean age of participants was 20.09 ± 1.37, ranging from 16 to 27 years. The mean score on CES-D-10 was 7.56 ± 5.27, with the number of subjects with depressive symptoms was 44359, and the detection rate was 44.25% (95% CI [41.11%, 47.39%]). The mean score on GAD-7 was 2.50 ± 3.56, with the number of subjects with anxiety symptoms was 42853, and the detection rate was 42.74% (95% CI [40.58%, 44.90%]). The mean score on the Parent-Child Attachment was 29.94 ± 4.41, and on the psychological resilience was 26.68 ± 7.32. According to the predefined criteria the average quality of parent-child attachment and psychological resilience of college students was in the medium level.</p><table-wrap position="float" id="T1" orientation="portrait"><label>Table 1</label><caption><p>Demographic and clinical characteristics of participants.</p></caption><table frame="hsides" rules="groups"><thead><tr><th valign="middle" align="left" rowspan="1" colspan="1">Characteristics</th><th valign="middle" align="center" rowspan="1" colspan="1">Mean ± SD</th><th valign="middle" align="left" rowspan="1" colspan="1">Number of Cases</th><th valign="middle" align="center" rowspan="1" colspan="1">Incidence Rate (%, [95%CI])</th></tr></thead><tbody><tr><td valign="middle" align="center" rowspan="1" colspan="1">Age</td><td valign="middle" align="center" rowspan="1" colspan="1">20.90 ± 1.37</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1"/></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">CES-D-10</td><td valign="middle" align="center" rowspan="1" colspan="1">7.56 ± 5.27</td><td valign="middle" align="center" rowspan="1" colspan="1">44359.00</td><td valign="middle" align="center" rowspan="1" colspan="1">44.25% <break/>[41.11%, 47.39%]</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">GAD-7</td><td valign="middle" align="center" rowspan="1" colspan="1">2.50 ± 3.56</td><td valign="middle" align="center" rowspan="1" colspan="1">42853.00</td><td valign="middle" align="center" rowspan="1" colspan="1">42.74% <break/>[40.58%, 44.90%]</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">CD-RISC-10</td><td valign="middle" align="center" rowspan="1" colspan="1">26.68 ± 7.32</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1"/></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">IPPA</td><td valign="middle" align="center" rowspan="1" colspan="1">29.94 ± 4.41</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1"/></tr></tbody></table><table-wrap-foot><fn><p>CES-D-10, 10-item Center for Epidemiological Studies Depression Scale; GAD-7, Generalized Anxiety Disorder Scale; CD-RISC-10, 10- item Connor- Davidson resilience scale; IPPA, Inventory of Parent and Peer Attachment; SD, Standard deviation.</p></fn></table-wrap-foot></table-wrap></sec><sec id="s3_2"><label>3.2</label><title>Correlation of scores on four scales among all participants</title><p><xref rid="T2" ref-type="table"><bold>Table 2</bold></xref> showed that among all participants, scores on GAD-7 were negatively correlated with scores on parent-child attachment (r = -0.048, <italic toggle="yes">p</italic> &lt; 0.001) and on psychological resilience (r = -0.284, <italic toggle="yes">p</italic> &lt; 0.001), respectively. The scores on parent-child attachment was positively correlated with scores on psychological resilience (r = 0.274, <italic toggle="yes">p</italic> &lt; 0.001).</p><table-wrap position="float" id="T2" orientation="portrait"><label>Table 2</label><caption><p>Correlation between total GAD-7 scores with IPPA and CD-RISC-10 scores.</p></caption><table frame="hsides" rules="groups"><thead><tr><th valign="middle" colspan="2" align="center" rowspan="1"/><th valign="middle" align="center" rowspan="1" colspan="1">GAD-7</th><th valign="middle" align="center" rowspan="1" colspan="1">IPPA</th><th valign="middle" align="center" rowspan="1" colspan="1">CD-RISC-10</th></tr></thead><tbody><tr><td valign="middle" rowspan="2" align="center" colspan="1">GAD-7</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">-.048**</td><td valign="middle" align="center" rowspan="1" colspan="1">-.284**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">IPPA</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">-.048**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">.274**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">CD-RISC-10</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">-.284**</td><td valign="middle" align="center" rowspan="1" colspan="1">.274**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/></tr></tbody></table><table-wrap-foot><fn><p>**At the 0.01 scale (two-tailed), the correlation is significant. GAD-7, Generalized Anxiety Disorder Scale; IPPA, Inventory of Parent and Peer Attachment; CD-RISC-10, 10- item Connor- Davidson resilience scale.</p></fn></table-wrap-foot></table-wrap><p>Contrary to our expectations, <xref rid="T3" ref-type="table"><bold>Table 3</bold></xref> showed that scores on CES-D-10 did not correlate with scores on parent-child attachment (r = 0.004, <italic toggle="yes">p</italic> = 0.17), nor did with scores on psychological resilience (r = 0.004, <italic toggle="yes">p</italic> = 0.203). The scores on parent-child attachment was still positively correlated with scores on psychological resilience (r = 0.274, <italic toggle="yes">p</italic> &lt; 0.001).</p><table-wrap position="float" id="T3" orientation="portrait"><label>Table 3</label><caption><p>Correlation between total CES-D-10 scores with IPPA and CD-RISC-10 scores.</p></caption><table frame="hsides" rules="groups"><thead><tr><th valign="middle" colspan="2" align="center" rowspan="1"/><th valign="middle" align="center" rowspan="1" colspan="1">CES-D-10</th><th valign="middle" align="center" rowspan="1" colspan="1">IPPA</th><th valign="middle" align="center" rowspan="1" colspan="1">CD-RISC-10</th></tr></thead><tbody><tr><td valign="middle" rowspan="2" align="center" colspan="1">CES-D-10</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">.004</td><td valign="middle" align="center" rowspan="1" colspan="1">.004</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.170</td><td valign="middle" align="center" rowspan="1" colspan="1">.203</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">IPPA</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.004</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">.274**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.170</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">CD-RISC-10</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.004</td><td valign="middle" align="center" rowspan="1" colspan="1">.274**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.203</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/></tr></tbody></table><table-wrap-foot><fn><p>**At the 0.01 scale (two-tailed), the correlation is significant. CES-D-10, 10-item Center for Epidemiological Studies Depression Scale; IPPA, Inventory of Parent and Peer Attachment; CD-RISC-10, 10- item Connor- Davidson resilience scale.</p></fn></table-wrap-foot></table-wrap></sec><sec id="s3_3"><label>3.3</label><title>Correlation between anxiety scores, parent-child attachment and psychological resilience scores in anxious populations</title><p>In the population with anxiety symptoms, we further analyzed the correlation between scores on GAD-7 and scores on parent-child attachment and psychological resilience, respectively. <xref rid="T4" ref-type="table"><bold>Table 4</bold></xref> indicated that scores on GAD-7 were negatively correlated with scores on parent-child attachment (r = -0.024, <italic toggle="yes">p</italic> &lt; 0.001) and on psychological resilience (r = -0.218, <italic toggle="yes">p</italic> &lt; 0.001), respectively. Scores on the parent-child attachment were also positively correlated with scores on the psychological resilience (r = 0.231, <italic toggle="yes">p</italic> &lt; 0.001). This is consistent with the correlation found in the overall population.</p><table-wrap position="float" id="T4" orientation="portrait"><label>Table 4</label><caption><p>Correlation of GAD-7 scores, IPPA scores, and CD-RISC-10 scores in participants with anxiety symptoms.</p></caption><table frame="hsides" rules="groups"><thead><tr><th valign="middle" colspan="2" align="center" rowspan="1"/><th valign="middle" align="center" rowspan="1" colspan="1">GAD-7</th><th valign="middle" align="center" rowspan="1" colspan="1">IPPA</th><th valign="middle" align="center" rowspan="1" colspan="1">CD-RISC-10</th></tr></thead><tbody><tr><td valign="middle" rowspan="2" align="center" colspan="1">GAD-7</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">-.024**</td><td valign="middle" align="center" rowspan="1" colspan="1">-.218**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">IPPA</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">-.024*</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">.231**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">CD-RISC-10</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">-.218**</td><td valign="middle" align="center" rowspan="1" colspan="1">.231**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/></tr></tbody></table><table-wrap-foot><fn><p>**At the 0.01 scale (two-tailed), the correlation is significant. GAD-7, Generalized Anxiety Disorder Scale; CD-RISC-10, 10- item Connor-Davidson resilience scale; IPPA, Inventory of Parent and Peer Attachment.</p></fn></table-wrap-foot></table-wrap></sec><sec id="s3_4"><label>3.4</label><title>Correlation between anxiety scores and subscales of parent-child attachment in anxious populations</title><p>We further explored the correlation between scores on GAD-7 and scores on subscales of parent-child attachment in people with anxiety symptoms. <xref rid="T5" ref-type="table"><bold>Table 5</bold></xref> showed that scores on GAD-7 negatively correlated with scores on communication subscale (r = -0.149, <italic toggle="yes">p</italic> &lt; 0.001) and scores on trust subscale (r = -0.187, <italic toggle="yes">p</italic> &lt; 0.001), respectively. While scores on GAD-7 positively correlated with scores on alienation subscale (r = 0.242, <italic toggle="yes">p</italic> &lt; 0.001). Among the three dimensions of parent-child attachment, scores on trust subscale and communication subscale were positively correlated (r = 0.624, <italic toggle="yes">p</italic> &lt; 0.01). Scores on alienation subscale were negatively correlated with scores on trust subscale (r = -0.442, <italic toggle="yes">p</italic> &lt; 0.01) and on communication subscale (r = -0.384, <italic toggle="yes">p</italic> &lt; 0.01), respectively.</p><table-wrap position="float" id="T5" orientation="portrait"><label>Table 5</label><caption><p>Correlations between GAD-7 scores and three dimensions of IPPA in participants with anxiety symptoms.</p></caption><table frame="hsides" rules="groups"><thead><tr><th valign="middle" colspan="2" align="center" rowspan="1"/><th valign="middle" align="center" rowspan="1" colspan="1">GAD-7</th><th valign="middle" align="center" rowspan="1" colspan="1">Communication</th><th valign="middle" align="center" rowspan="1" colspan="1">Trust</th><th valign="middle" align="center" rowspan="1" colspan="1">Alienation</th></tr></thead><tbody><tr><td valign="middle" rowspan="2" align="center" colspan="1">GAD-7</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">-.149**</td><td valign="middle" align="center" rowspan="1" colspan="1">-.187**</td><td valign="middle" align="center" rowspan="1" colspan="1">.242**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">Communication</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">-.149**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">.624*</td><td valign="middle" align="center" rowspan="1" colspan="1">-.384**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">Trust</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">-.187**</td><td valign="middle" align="center" rowspan="1" colspan="1">.624**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td><td valign="middle" align="center" rowspan="1" colspan="1">-.442**</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/><td valign="middle" align="center" rowspan="1" colspan="1">.000</td></tr><tr><td valign="middle" rowspan="2" align="center" colspan="1">Alienation</td><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">r</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.242**</td><td valign="middle" align="center" rowspan="1" colspan="1">-.384**</td><td valign="middle" align="center" rowspan="1" colspan="1">-.442**</td><td valign="middle" align="center" rowspan="1" colspan="1">1</td></tr><tr><td valign="middle" align="center" rowspan="1" colspan="1">
+<italic toggle="yes">p</italic>
+</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1">.000</td><td valign="middle" align="center" rowspan="1" colspan="1"/></tr></tbody></table><table-wrap-foot><fn><p>**At the 0.01 scale (two-tailed), the correlation is significant. GAD-7, Generalized Anxiety Disorder Scale.</p></fn></table-wrap-foot></table-wrap></sec></sec><sec sec-type="discussion" id="s4"><label>4</label><title>Discussion</title><p>In this study, the detection rate of both anxiety and depression symptoms among Chinese college students is high, with a slightly higher detection rate of depressive symptoms (44.25%) than that of anxiety symptoms (42.74%). The severity of anxiety symptoms is closely related to the quality of parent-child attachment and psychological resilience. This indicates good parent-child attachment and psychological resilience can help reduce anxiety symptoms in college students, at the same time, good parent-child attachment may help improve the psychological resilience of them. In the three dimensions of parent-child attachment, communication and trust are positively correlated, while the both are negatively correlated with alienation, suggesting that factors such as warm family atmosphere, parental support and attention, encouragement and affirmation of children, and family stability can effectively reduce college students’ anxiety in the face of frustration and lower the likelihood of psychological problems. However, the severity of depression symptoms is not correlated to the quality of parent-child attachment and psychological resilience.</p><p>The detection rate of depressive symptoms and anxiety symptoms in our study were higher than previous studies (<xref rid="B9" ref-type="bibr">9</xref>, <xref rid="B46" ref-type="bibr">46</xref>–<xref rid="B48" ref-type="bibr">48</xref>). This may be due to measurement tools varied between studies, our study using broad ‘symptom’ criteria (CES-D-10 and GAD-7), whereas some studies only counted ‘disorders’ that met a clinical diagnosis (<xref rid="B46" ref-type="bibr">46</xref>), resulting in large differences in detection rates. In this study, we used CES-D-10 score ≥ 10 as the cutoff point as the probability of depressive symptoms, GAD-7 score ≥ 5 as the cutoff point as the probability of anxiety condition. In addition, our data collection took place in the early stage of the COVID-19 pandemic, and the impact of COVID-19 on college students’ mental health can not ignore. The incidence of depression and anxiety symptoms in our survey is comparable to the reported incidence during the corresponding period. It is reported that the prevalence rates of depression and anxiety ranged from 9.0% to 65.2%, 6.88%-41.1%, respectively, in the early stage of COVID-19 pandemic; and 8.7% to 50.2%, 4.2%-34.6%, respectively, in the normalization stage of COVID-19 pandemic among Chinese college students (<xref rid="B49" ref-type="bibr">49</xref>). Accordingly, the detection rates of our sample are reasonable and credible.</p><p>This study found that the quality of parent-child attachment and psychological resilience of college students was in a medium level. The anxiety scores were negatively correlated with the scores of parent-child attachment and psychological resilience, respectively. There was a positive correlation between parent-child attachment and psychological resilience scores. Our results were consistent with previous studies (<xref rid="B50" ref-type="bibr">50</xref>), in which the parent-child attachment scores were negatively correlated with social anxiety scores, and positively correlated with psychological resilience scores among college students. Meanwhile, the psychological resilience mediates the relationship between parent-child attachment and social anxiety. It has been pointed out that mutual attachment between children and parents not only provides children with a sense of security and belonging, but also provides children with emotional support, social interaction and interpersonal opportunities (<xref rid="B51" ref-type="bibr">51</xref>). A secure and high-quality parent-child attachment relationship helps to reduce the likelihood of risky behaviors among adolescents (<xref rid="B52" ref-type="bibr">52</xref>–<xref rid="B54" ref-type="bibr">54</xref>), as well as helps to improve the individual’s ability to adapt to society, helping them to show a more positive and optimistic attitude in the social process (<xref rid="B55" ref-type="bibr">55</xref>). The higher the quality of parent-child attachment, the more advantageous individuals are in establishing new interpersonal relationships, and their satisfaction in the interpersonal process increases accordingly, therefore, they evaluate themselves and others more positively, and feel more confident and secure in the face of challenges and difficulties (<xref rid="B56" ref-type="bibr">56</xref>). When an individual is emotionally supported by a stable and high-quality attachment relationship, it will contribute to their overall relatively positive development. This kind of emotional support helps individuals to reduce anxiety in the process of exploring the outside world and to show higher self-confidence in the face of difficulties and challenges (<xref rid="B56" ref-type="bibr">56</xref>). Therefore, a good parent-child attachment relationship can effectively reduce the anxiety of college students in the face of setbacks and reduce the likelihood of psychological problems.</p><p>It is well known that the psychological resilience has a positive predictive effect on mental health (<xref rid="B33" ref-type="bibr">33</xref>). Individuals with high levels of psychological resilience have more ecosystem factors that contribute to physical and mental development, such as better quality of care, higher sense of self-worth, and more support from family and friends (<xref rid="B33" ref-type="bibr">33</xref>), they are more likely to maintain good mental health when coping with stress (<xref rid="B37" ref-type="bibr">37</xref>). Previous studies had also consistently found that individuals with high psychological resilience have higher levels of positive emotions, which facilitates effective coping with stress or adversity (<xref rid="B57" ref-type="bibr">57</xref>). The findings of the psychological resilience model and the social construct model (<xref rid="B29" ref-type="bibr">29</xref>, <xref rid="B30" ref-type="bibr">30</xref>) indicated that individuals can effectively promote the construction of psychological resilience by establishing a positive attachment relationship in an accepting environment. This clearly reveals that good attachment relationships are a crucial protective factor in the development of psychological resilience. Previous study (<xref rid="B58" ref-type="bibr">58</xref>) also found a significant correlation between parental conflict, parent-child relationship and college students’ psychological resilience, suggesting that high-quality parent-child relationships can enhance psychological resilience. In view of this, our findings and previous findings all prove that psychological resilience and parent-child attachment jointly promote individuals’ mental health, and a good attachment relationship is an important protective factor for the development of individual psychological resilience. Factors such as a warm family atmosphere, parental support and attention, and family stability may help promote psychological resilience among college students to cope with stress and negative emotions.</p><p>This study also found that the three dimensions of parent-child attachment (communication, trust, and alienation) were significantly correlated with anxiety among Chinese college students. Anxiety scores negatively correlated with communication and trust scores, while, positively correlated with alienation scores. Between the three dimensions, trust scores were positively correlated with communication scores, while, negatively correlated with alienation scores. Meanwhile, communication scores were negatively correlated with alienation scores. Our results were consistent with the previous study (<xref rid="B56" ref-type="bibr">56</xref>), in which high levels of communication and trust were often associated with lower levels of anxiety, while high levels of alienation were associated with higher levels of anxiety. Parent-child communication and trust have a positive impact on college students’ adversity growth by enhancing self-identity, whereas parental alienation decreases self-identity and negatively affects college students’ adversity growth (<xref rid="B59" ref-type="bibr">59</xref>). Positive communication and mutual trust between parents and children help children to better adapt to their environment, achieve better grades, and have a higher sense of well-being (<xref rid="B60" ref-type="bibr">60</xref>, <xref rid="B61" ref-type="bibr">61</xref>). A secure attachment relationship will have a positive impact on the child’s interpersonal communication, helping individuals to make correct judgments to others and respond in a timely manner (<xref rid="B60" ref-type="bibr">60</xref>, <xref rid="B62" ref-type="bibr">62</xref>). In contrast, insecure attachment is associated with internalization problems, anxiety or depression, and the onset of negative emotions. Nowadays college students are often plagued by academic pressure, interpersonal problems, and emotional confusion. How to effectively reduce negative emotions and reduce the incidence of psychological problems in “adversity” has aroused in-depth discussions among scholars. Allen pointed out that the response and encouragement given by parents to their kids and the ability of adolescents to acquire their parents’ affection for themselves in the family play a positive role in the development of their independence (<xref rid="B63" ref-type="bibr">63</xref>). In a positive parent-child relationship, parents usually take a guiding and caring attitude towards their children’s development, they are more concerned with communication with their children and building trust than making rules. Simultaneously, a harmonious family atmosphere, encouragement, and affirmation for children not only help to improve children’s growth skills, but also enhance their sense of self-identity. These will help children cope with difficulties with more confidence and calmness when facing the adversity in the future, help them learn from the experience of difficult situations to eventually achieve their personal growth. Negative parent-child relationships tend to be relatively distant the relationship between parents from children, with parents not paying enough attention to their children’s needs, leading children feel more alienated from their parents. In this state, individuals are prone to negative emotions in the face of adversity, lack self-confidence, and reduce opportunities for personal growth.</p><p>What we didn’t expect was that college students’ depression scores were neither correlated with parent-child attachment scores nor psychological resilience scores. Whereas previous studies had found that psychological resilience scores were negatively correlated with depressive symptoms (<xref rid="B64" ref-type="bibr">64</xref>–<xref rid="B66" ref-type="bibr">66</xref>). These previous studies showed that the improvement of psychology resilience can alleviate the depressive symptoms of college students, meanwhile, psychological resilience also mediates and regulates the relationship between other influences and depression.</p><p>It has also been noted that the level of parent-child attachment is positively correlated with the seriousness of depression. High levels of parental attachment may lead to higher levels of depression in college students at the end of the semester after entering college (<xref rid="B67" ref-type="bibr">67</xref>), secure parent-child attachment styles are associated with lower susceptibility to depression, and maternal alienation may lead to an increased susceptibility to depression (<xref rid="B67" ref-type="bibr">67</xref>), which is not in line with our findings. This discrepancy may due to previous studies usually take samples from specific populations, their samples are characteristics of small sample size and relatively single population, and lack universality.</p><p>The causes of depression are complex, involving biological, psychological and social factors. Although parent-child attachment and psychological resilience have a positive impact on mental health, they may not be the main drivers of depression. Depression may be more related to genetics, neurobiochemistry, environmental stressors (e.g., academic and employment pressure), and lack of social support. For example, a previous study found that parent-child attachment (especially estrangement from the mother) had a significant predictive effect on the dimensions of college students who are depression-susceptible personality, such as sensitivity, competitiveness, and closed-off defensiveness, but did not significantly affect the “rigorous and serious” dimension, indicating that the effect of parent-child attachment on depression has limitations (<xref rid="B67" ref-type="bibr">67</xref>). In addition, existing studies had pointed out that college students have gradually separated from their families, and the impact of social support networks (such as peer relationships) on mental health has gradually increased, and the direct impact of family attachment may be weakened (<xref rid="B68" ref-type="bibr">68</xref>). This also suggested that the effect of parent-child attachment on depression is limited. Based on these findings, we agree that the central mechanism of parent-child attachment on depression in college students is that parent-child attachment serves more as an emotional ‘safe base’, rather than directly moderating the causes of depression.</p><p>Psychological resilience helps individuals cope with stress, but depression may stem from deeper emotional or cognitive issues, such as low self-worth and negative thought patterns, which may be beyond the scope of regulation. A previous study suggested that psychological resilience only partially mediated the relationship between childhood trauma and depressive episodes, but that deeper trauma (e.g., lack of self-worth) may be beyond the moderating capacity of psychological resilience (<xref rid="B69" ref-type="bibr">69</xref>). A previous research (<xref rid="B70" ref-type="bibr">70</xref>) revealed that psychological resilience can alleviate anxiety through cognitive restructuring, but the cognitive characteristics of depressed individuals are characterized by negative attributional styles, and they develop stable negative thought patterns that are difficult to regulate through psychological resilience. These negative attributions include: internal attribution (‘it’s my fault’), stable attribution (‘it will never change’), and global attribution (‘it affects all parties’). Even if the intervention of psychological resilience attempt to introduce individuals’ cognitive restructuring, attribution bias in individuals with depression can still hinder its effectiveness (<xref rid="B71" ref-type="bibr">71</xref>). In addition, their “affective forecasting bias” make them underestimate the likelihood of a positive experience in the future, further solidifying the negative thinking. A previous study (<xref rid="B72" ref-type="bibr">72</xref>) revealed that the biological mechanism of psychological resilience relies on the functioning of specific brain regions (e.g., thalamo-cortical loop), but the chronic stress may lead to the failure of this loop, so that even highly resilient individuals may still fall into depression. Suppose that the core mechanism of psychological resilience on regulating depression in college students is primarily through dynamic coping with short-term stress, whereas depression often involves stable cognitive biases (e.g., self-denial) or neurobiochemical imbalances (e.g., abnormal serotonin levels) (<xref rid="B69" ref-type="bibr">69</xref>, <xref rid="B72" ref-type="bibr">72</xref>). It is well known that major life events, such as long-term unemployment may break the ‘threshold’ of psychological resilience, leading to a breakdown of regulatory mechanisms and limit its modulation (<xref rid="B70" ref-type="bibr">70</xref>).</p><p>Anxiety is often associated with uncertainty about the future and stressful events (e.g., employment pressure, academic competition). The parent-child attachment can more directly alleviate such immediate stressors by providing a sense of security (e.g., emotional support) with coping resources (e.g., family support). Meanwhile, psychological resilience can reduce anxiety reactions through cognitive reframing (e.g., take stress as a challenge). However, depression is often associated with a lack of sense of self-worth, chronic emotional neglect, or trauma, which may be beyond the regulation of parent-child attachment and psychological resilience. Thus, parent-child attachment and psychological resilience may more directly alleviate anxiety and have a weaker effect on depression. This seems to suggest the etiology and pathogenesis of depression and anxiety among college students may be different. Future studies need to further explore other potential influencing factors on depression among college students, such as social support, interpersonal communication, excessive smartphone use, life events, and cultural background, etc., to understand the causes of depression among college students more comprehensively.</p></sec><sec id="s5"><label>5</label><title>Strengths and limitations</title><p>Our study is based on samples of 100,253 college students in China, the sample size is larger, the reliability is relatively good, and the findings are relatively universal. However, we must acknowledge that our research has some limitations. Firstly, this study employed a cross-sectional and non-experimental design, thus it is unable to draw any causal or directional conclusions. In the future, longitudinal research or experimental methods should be adopted to more accurately reveal the changing directions of these interrelationships. Secondly, the assessment tools we used are all self-assessment tools, which are very common and have high reliability, a certain degree of caution is still needed. In the future, it might be possible to conduct researches by integrating multiple sources of reports and even objective indicators from laboratories, to enhance the accuracy of variable measurement. Thirdly, our attachment scale did not include peer-attachment. Previous research indicated that anxious attachment to a best friend was associated with more depressive symptoms (<xref rid="B73" ref-type="bibr">73</xref>). Future research on college students should consider incorporating peer attachment for a more in-depth study. Fifthly, our investigation did not include any information about peer support or interpersonal relationship. Previous study indicated that the peer support or good interpersonal relationships can substantially mitigate negative emotions, and are inversely correlated with depressive symptoms among university students (<xref rid="B74" ref-type="bibr">74</xref>–<xref rid="B76" ref-type="bibr">76</xref>). Future studies also necessary to conduct in-depth studies on effects of peer support or interpersonal relationships on the mental health of college students. Sixthly, previous study revealed that excessive smartphone use is strongly linked to depression and anxiety (<xref rid="B77" ref-type="bibr">77</xref>), while our survey did not include this profile. Future research should adopt validated tools to in-depth explore and analyze the psychological mechanisms underpinning the excessive smartphone use. Lastly, our results were based on a sample of Chinese college students, which is not yet clear whether they can be applied to the clinical population. It is necessary to conduct further research in the future to determine the generalization of our findings among different developmental stages, geographical regions, and cultural backgrounds.</p></sec><sec id="s6"><label>6</label><title>Implications and conclusions</title><p>Our findings of the current study should not independently guide intervention ‘s strategy; however, when considering it within the context of the actual current situation regarding the mental health consequences of college students and within the broader framework of existing literature, its practical significance can be inferred. It is plausible that interventions promoting parent-child relationships, encouraging physical activity and exercise, developing a healthy lifestyle pattern, fostering positive attitude towards mental health and supporting individuals struggling with mental disorders could benefit youth with depression and anxiety symptoms. The collaborative efforts among parents, educators, medical professionals, and policymakers may be extremely necessary for addressing the complex issue of mental health and mitigating its detrimental effects on the physical and mental well-being of young people.</p><p>Our core findings highlight a significant negative correlation between parent-child relationships, psychological resilience and symptoms of anxiety, deepening our understanding of the psychological health challenges in the current era. Surprisingly, no such correlation was found in terms of depressive symptoms. Importantly, this research is the first time to conducted in a large sample, to clarify the relationship between parent-child relationships, psychological resilience and mental health, providing new perspectives for prevention and intervention.</p><p>Notably, the finding that no correlation between parent-child relationships, psychological resilience and depressive symptoms requires professionals to dig over the underlying mechanism of depressive symptoms. On the one hand, it is necessary to conduct in-depth research on the correlation between parent-child relationships, psychological resilience and depressive symptoms to further verify the findings of this study. On the other hand, it is also necessary to study the social and psychological factors that lead to depressive symptoms based on a broader perspective and a deeper scope.</p><p>In conclusion, this study not only provides new evidence regarding the correlation between parent-child relationships, psychological resilience and anxiety symptoms among college students, but also raises new questions for further in-depth research and rethinking of the mechanism underlying the occurrence of depression symptoms among college students. It highlights the importance of considering that different symptoms of individuals may require different intervention measures when implementing mental health interventions.</p></sec></body><back><ack><title>Acknowledgments</title><p>I would like to thank all the subjects and members of the research team for their dedicated work, as well as the guidance and support given by the experts in this article.</p></ack><fn-group><fn id="n1" fn-type="edited-by"><p>Edited by: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://loop.frontiersin.org/people/1463992" ext-link-type="uri">Eduardo Fernández-Jiménez</ext-link>, European University of Madrid, Spain</p></fn><fn id="n2" fn-type="reviewed-by"><p>Reviewed by: <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://loop.frontiersin.org/people/2359690" ext-link-type="uri">Patricia Pacheco</ext-link>, Higher Institute of Education and Science (ISEC), Portugal</p><p><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://loop.frontiersin.org/people/3237288" ext-link-type="uri">Seyede Zahra Jafari</ext-link>, Shiraz University of Medical Sciences, Iran</p></fn></fn-group><sec sec-type="data-availability" id="s7"><title>Data availability statement</title><p>The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.</p></sec><sec sec-type="ethics-statement" id="s8"><title>Ethics statement</title><p>All procedures involving human subjects were approved by the Ethics Committee of the Institute of Psychology, Chinese Academy of Sciences and approval number was <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmc:entrez-nucleotide" xlink:href="H19068">H19068</ext-link>. After a full explanation of the study, each participant signed an informed consent form.</p></sec><sec sec-type="author-contributions" id="s9"><title>Author contributions</title><p>ZL: Conceptualization, Data curation, Formal Analysis, Investigation, Methodology, Project administration, Writing – original draft. Y-YZ: Investigation, Methodology, Project administration, Writing – original draft. XL: Investigation, Methodology, Project administration, Writing – original draft. KL: Investigation, Methodology, Project administration, Writing – original draft. D-HT: Conceptualization, Supervision, Writing – review &amp; editing. S-XL: Conceptualization, Funding acquisition, Supervision, Writing – review &amp; editing. X-YZ: Conceptualization, Supervision, Writing – review &amp; editing.</p></sec><sec sec-type="COI-statement" id="s11"><title>Conflict of interest</title><p>The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.</p><p>The author(s) declared that they were an editorial board member of Frontiers, at the time of submission. This had no impact on the peer review process and the final decision.</p></sec><sec sec-type="ai-statement" id="s12"><title>Generative AI statement</title><p>The author(s) declare that no Generative AI was used in the creation of this manuscript.</p><p>Any alternative text (alt text) provided alongside figures in this article has been generated by Frontiers with the support of artificial intelligence and reasonable efforts have been made to ensure accuracy, including review by the authors wherever possible. If you identify any issues, please contact us.</p></sec><sec sec-type="disclaimer" id="s13"><title>Publisher’s note</title><p>All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.</p></sec><ref-list><title>References</title><ref id="B1"><label>1</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Jang</surname><given-names>W</given-names></name>
+<name name-style="western"><surname>Cho</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Kim</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Boyer</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Fond</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Kang</surname><given-names>J</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Global burden of anxiety, depression, and self-harm, (1990-2021) and the impact of the COVID-19 pandemic</article-title>. <source>J Affect Disord</source>. (<year>2026</year>) <volume>392</volume>:<elocation-id>120201</elocation-id>. doi: <pub-id pub-id-type="doi">10.1016/j.jad.2025.120201</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">40915503</pub-id>
+</mixed-citation></ref><ref id="B2"><label>2</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>JF</given-names></name>
+<name name-style="western"><surname>Zhao</surname><given-names>ZP</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>LM</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Zhou</surname><given-names>MG</given-names></name>
+</person-group>. 
+<article-title>The association between depression and all-cause, cause-specific mortality in the chinese population - China 2010-2022</article-title>. <source>China CDC Wkly</source>. (<year>2024</year>) <volume>6</volume>:<page-range>1022–7</page-range>. doi: <pub-id pub-id-type="doi">10.46234/ccdcw2024.212</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">39502121</pub-id>
+<pub-id pub-id-type="pmcid">PMC11532515</pub-id></mixed-citation></ref><ref id="B3"><label>3</label><mixed-citation publication-type="webpage">
+<person-group person-group-type="author"><collab>China Development Brief</collab>
+</person-group>. 
+<article-title>《2022 blue book on national depression》</article-title> (<year>2022</year>). Available online at: <uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.Chinadevelopmentbrief.org.cn/news/detail/23683">https://www.Chinadevelopmentbrief.org.cn/news/detail/23683</uri> (Accessed <date-in-citation content-type="access-date">March 14, 2025</date-in-citation>).
+</mixed-citation></ref><ref id="B4"><label>4</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Huang</surname><given-names>YQ</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>ZR</given-names></name>
+<name name-style="western"><surname>Yu</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Yan</surname><given-names>J</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Prevalence of mental disorders in China: A cross-sectional epidemiological study</article-title>. <source>Lancet Psychiatry</source>. (<year>2019</year>) <volume>6</volume>:<page-range>211–24</page-range>. doi: <pub-id pub-id-type="doi">10.1016/S2215-0366(18)30511-X</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">30792114</pub-id>
+</mixed-citation></ref><ref id="B5"><label>5</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Saha</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Lim</surname><given-names>CCW</given-names></name>
+<name name-style="western"><surname>Cannon</surname><given-names>DL</given-names></name>
+<name name-style="western"><surname>Burton</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Bremner</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Cosgrove</surname><given-names>P</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Co-morbidity between mood and anxiety disorders: a systematic review and meta-analysis</article-title>. <source>Depress. Anxiety</source>. (<year>2021</year>) <volume>38</volume>:<fpage>286</fpage>–<lpage>306</lpage>. doi: <pub-id pub-id-type="doi">10.1002/da.23113</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">33225514</pub-id>
+<pub-id pub-id-type="pmcid">PMC7984258</pub-id></mixed-citation></ref><ref id="B6"><label>6</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Druet-Cabanac</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Azzi</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Lucchino</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Simon</surname><given-names>V</given-names></name>
+<name name-style="western"><surname>Offredo</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Briere</surname><given-names>JB</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Generalized anxiety disorder: epidemiology, burden, and comorbid depression</article-title>. <source>Curr Med Res Opin</source>. (<year>2025</year>) <volume>41</volume>:<page-range>1053–64</page-range>. doi: <pub-id pub-id-type="doi">10.1080/03007995.2025.2529974</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">40611531</pub-id>
+</mixed-citation></ref><ref id="B7"><label>7</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Wen</surname><given-names>LY</given-names></name>
+<name name-style="western"><surname>Shi</surname><given-names>LX</given-names></name>
+<name name-style="western"><surname>Zhu</surname><given-names>LJ</given-names></name>
+<name name-style="western"><surname>Zhou</surname><given-names>MJ</given-names></name>
+<name name-style="western"><surname>Hua</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Jin</surname><given-names>YL</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Associations between chinese college students’ anxiety and depression: a chain mediation analysis</article-title>. <source>PloS One</source>. (<year>2022</year>) <volume>17</volume>:<fpage>e0268773</fpage>. doi: <pub-id pub-id-type="doi">10.1371/journal.pone.0268773</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">35653383</pub-id>
+<pub-id pub-id-type="pmcid">PMC9162318</pub-id></mixed-citation></ref><ref id="B8"><label>8</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Song</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Jia</surname><given-names>CX</given-names></name>
+<name name-style="western"><surname>Zhou</surname><given-names>YZ</given-names></name>
+</person-group>. 
+<article-title>Research progress on the current situation and influencing factors of depression in college students</article-title>. <source>J Mon. Psychol</source>. (<year>2020</year>) <volume>15</volume>:<page-range>237–40</page-range>. doi: <pub-id pub-id-type="doi">10.19738/j.cnki.psy.2020.18.107</pub-id>
+</mixed-citation></ref><ref id="B9"><label>9</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>MY</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Wu</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Hao</surname><given-names>XD</given-names></name>
+<name name-style="western"><surname>Shen</surname><given-names>Q</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>The prevalence of depression among students in Chinese universities over the past decade: A Meta-analysis</article-title>. <source>J Hainan Med Univ</source>. (<year>2020</year>) <volume>26</volume>:<fpage>686</fpage>–<lpage>693, 699</lpage>. doi: <pub-id pub-id-type="doi">10.13210/j.cnki.jhmu.20200218.001</pub-id>
+</mixed-citation></ref><ref id="B10"><label>10</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Song</surname><given-names>YQ</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>ZR</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>HG</given-names></name>
+<name name-style="western"><surname>Guo</surname><given-names>Q</given-names></name>
+<name name-style="western"><surname>Huang</surname><given-names>YQ</given-names></name>
+</person-group>. 
+<article-title>Incidence and risk factors of depressive symptoms in chinese college students</article-title>. <source>Neuropsychiatr Dis Treat</source>. (<year>2020</year>) <volume>16</volume>:<page-range>2449–57</page-range>. doi: <pub-id pub-id-type="doi">10.2147/NDT.S264775</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">33122908</pub-id>
+<pub-id pub-id-type="pmcid">PMC7591009</pub-id></mixed-citation></ref><ref id="B11"><label>11</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Bedford</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Enria</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Giesecke</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Heymann</surname><given-names>DL</given-names></name>
+<name name-style="western"><surname>Ihekweazu</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Kobinger</surname><given-names>G</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>COVID-19: towards controlling of a pandemic</article-title>. <source>Lancet (London England)</source>. (<year>2020</year>) <volume>395</volume>:<page-range>1015–8</page-range>. doi: <pub-id pub-id-type="doi">10.1016/S0140-6736(20)30673-5</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">32197103</pub-id>
+<pub-id pub-id-type="pmcid">PMC7270596</pub-id></mixed-citation></ref><ref id="B12"><label>12</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Gonzalez-Mendez</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Díaz</surname><given-names>M</given-names></name>
+</person-group>. 
+<article-title>Volunteers’ compassion fatigue, compassion satisfaction, and post-traumatic growth during the SARS-CoV-2 lockdown in Spain: Self-compassion and self-determination as predictors</article-title>. <source>PloS One</source>. (<year>2021</year>) <volume>16</volume>:<fpage>e0256854</fpage>. doi: <pub-id pub-id-type="doi">10.1371/journal.pone.0256854</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">34469473</pub-id>
+<pub-id pub-id-type="pmcid">PMC8409613</pub-id></mixed-citation></ref><ref id="B13"><label>13</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Zhang</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Jia</surname><given-names>P</given-names></name>
+</person-group>. 
+<article-title>Cultivating resilience during the COVID-19 pandemic: A socioecological perspective</article-title>. <source>Annu Rev Psychol</source>. (<year>2022</year>) <volume>73</volume>:<page-range>575–98</page-range>. doi: <pub-id pub-id-type="doi">10.1146/annurev-psych-030221-031857</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">34579547</pub-id>
+</mixed-citation></ref><ref id="B14"><label>14</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Xu</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Peng</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Mi</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Zeng</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>X</given-names></name>
+</person-group>. 
+<article-title>The study of psychological traits among chinese college students during the COVID-19 campus lockdown</article-title>. <source>Front Psychol</source>. (<year>2022</year>) <volume>13</volume>:<elocation-id>1051770</elocation-id>. doi: <pub-id pub-id-type="doi">10.3389/fpsyg.2022.1051770</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">36478938</pub-id>
+<pub-id pub-id-type="pmcid">PMC9720320</pub-id></mixed-citation></ref><ref id="B15"><label>15</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Zhang</surname><given-names>CY</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>YL</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>XH</given-names></name>
+<name name-style="western"><surname>Yu</surname><given-names>ZH</given-names></name>
+<name name-style="western"><surname>Han</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Y</given-names></name>
+</person-group>. 
+<article-title>Meta-analysis of anxiety symptom detection rate in Chinese college students</article-title>. <source>J Mon. Psychol</source>. (<year>2022</year>) <volume>17</volume>:<fpage>1</fpage>–<lpage>4, 97</lpage>. doi: <pub-id pub-id-type="doi">10.19738/j.cnki.psy.2022.12.001</pub-id>
+</mixed-citation></ref><ref id="B16"><label>16</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Barbour</surname><given-names>RF</given-names></name>
+</person-group>. 
+<article-title>Review of the book “Attachment and loss: Vol. 1. Attachment”, by J. Bowlby</article-title>. <source>Br J Psychiatry</source>. (<year>1970</year>) <volume>116</volume>:<page-range>102–3</page-range>. doi: <pub-id pub-id-type="doi">10.1192/bjp.116.530.102</pub-id>
+</mixed-citation></ref><ref id="B17"><label>17</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Ju</surname><given-names>XY</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>XW</given-names></name>
+<name name-style="western"><surname>Fang</surname><given-names>XY</given-names></name>
+</person-group>. 
+<article-title>The relationship between parent-peer attachment and adolescent social adaptation</article-title>. <source>J Dev Psychol Educ</source>. (<year>2011</year>) <volume>27</volume>:<page-range>174–80</page-range>. doi: <pub-id pub-id-type="doi">10.16187/j.cnki.issn1001-4918.2011.02.012</pub-id>
+</mixed-citation></ref><ref id="B18"><label>18</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Shahidul</surname><given-names>SM</given-names></name>
+<name name-style="western"><surname>Zehadul Karim</surname><given-names>AHM</given-names></name>
+</person-group>. 
+<article-title>Intergenerational bonding in family and school contexts: which does impact more on degree aspiration of students</article-title>? <source>Asian Soc Sci</source>. (<year>2015</year>) <volume>11</volume>:<fpage>63</fpage>–<lpage>70</lpage>. doi: <pub-id pub-id-type="doi">10.5539/ass.v11n27p63</pub-id>
+</mixed-citation></ref><ref id="B19"><label>19</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Adare</surname><given-names>AA</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Hu</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>Z</given-names></name>
+</person-group>. 
+<article-title>Relationship between parental marital conflict and social anxiety symptoms of chinese college students: mediation effect of attachment</article-title>. <source>Front Psychol</source>. (<year>2021</year>) <volume>12</volume>:<elocation-id>640770</elocation-id>. doi: <pub-id pub-id-type="doi">10.3389/fpsyg.2021.640770</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">34552521</pub-id>
+<pub-id pub-id-type="pmcid">PMC8450334</pub-id></mixed-citation></ref><ref id="B20"><label>20</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Shi</surname><given-names>MZ</given-names></name>
+<name name-style="western"><surname>Song</surname><given-names>XH</given-names></name>
+</person-group>. 
+<article-title>The current situation of emotional stability in college students and its relationship with parent-child attachment</article-title>. <source>China J Health Psychol</source>. (<year>2016</year>) <volume>24</volume>:<page-range>925–8</page-range>. doi: <pub-id pub-id-type="doi">10.13342/j.cnki.cjhp.2016.06.035</pub-id>
+</mixed-citation></ref><ref id="B21"><label>21</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Liu</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Bao</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Ruan</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Gao</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Wu</surname><given-names>J</given-names></name>
+</person-group>. 
+<article-title>Longitudinal relationship between psychological capital and anxiety in college students: the mediating effect of emotion reregulation strategy and moderating effect of parent-child relationship</article-title>. <source>Psychol Res Behav Manage</source>. (<year>2024</year>) <volume>17</volume>:<page-range>2641–52</page-range>. doi: <pub-id pub-id-type="doi">10.2147/PRBM.S462202</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">39006891</pub-id>
+<pub-id pub-id-type="pmcid">PMC11246642</pub-id></mixed-citation></ref><ref id="B22"><label>22</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Li</surname><given-names>XL</given-names></name>
+<name name-style="western"><surname>Ling</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>J</given-names></name>
+</person-group>. 
+<article-title>Relationship between parenting styles, attachment and ego-identity of college students</article-title>. <source>Chin J Clin Psychol</source>. (<year>2011</year>) <volume>19</volume>:<page-range>81–4</page-range>. doi: <pub-id pub-id-type="doi">10.16128/j.cnki.1005-3611.2011.01.036</pub-id>
+</mixed-citation></ref><ref id="B23"><label>23</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Chevrier</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Lannegrand</surname><given-names>L</given-names></name>
+</person-group>. 
+<article-title>Leaving the family home to start university: how is home-leaving related to family environment and attachment</article-title>? <source>Curr Psychol</source>. (<year>2023</year>) <volume>42</volume>:<page-range>20931–47</page-range>. doi: <pub-id pub-id-type="doi">10.1007/s12144-022-03184-x</pub-id>
+</mixed-citation></ref><ref id="B24"><label>24</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Ganley</surname><given-names>RM</given-names></name>
+</person-group>. 
+<article-title>Emotion and eating in obesity: a review of the literature</article-title>. <source>Int J Eat. Disord</source>. (<year>1989</year>) <volume>8</volume>:<page-range>343–61</page-range>. doi: <pub-id pub-id-type="doi">10.1002/1098-108X(198905)8:3&lt;343::AID-EAT2260080310&gt;3.0.CO;2-C</pub-id>
+</mixed-citation></ref><ref id="B25"><label>25</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Qin</surname><given-names>Y-X</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>H-Y</given-names></name>
+<name name-style="western"><surname>Zhou</surname><given-names>J-Y</given-names></name>
+<name name-style="western"><surname>Han</surname><given-names>J-Y</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>Y-J</given-names></name>
+<name name-style="western"><surname>Tian</surname><given-names>G-X</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>The relationship between parent-child attachment and peer attachment and depression in college students: a moderated polynomial regression with response surface analyses</article-title>. <source>Psych J</source>. (<year>2025</year>) <volume>14</volume>:<page-range>658–68</page-range>. doi: <pub-id pub-id-type="doi">10.1002/pchj.70052</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">40976595</pub-id>
+<pub-id pub-id-type="pmcid">PMC12520844</pub-id></mixed-citation></ref><ref id="B26"><label>26</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Bell</surname><given-names>LM</given-names></name>
+<name name-style="western"><surname>Verdezoto</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Lardier</surname><given-names>DT</given-names></name>
+<name name-style="western"><surname>Herrera</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Garcia-Reid</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Reid</surname><given-names>RJ</given-names></name>
+</person-group>. 
+<article-title>Exploring the role of ethnic identity, attachment, and family prosocial opportunities on BIPOC adolescents’ anxiety and depression</article-title>. <source>J Racial Ethn. Health Disparities</source>. (<year>2025</year>). doi: <pub-id pub-id-type="doi">10.1007/s40615-025-02313-z</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">39982582</pub-id>
+</mixed-citation></ref><ref id="B27"><label>27</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Yu</surname><given-names>HB</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>W</given-names></name>
+</person-group>. 
+<article-title>The impact of parent-child relationship on the mental health of college students: The mediating role of positive psychological qualities and resilience</article-title>. <source>J Jinzhou Med Univ</source>. (<year>2022</year>) <volume>20</volume>:<page-range>50–3</page-range>. doi: <pub-id pub-id-type="doi">10.13847/j.cnki.lnmu(sse).2022.03.004</pub-id>
+</mixed-citation></ref><ref id="B28"><label>28</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Villasana</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Alonso-Tapia</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Ruiz</surname><given-names>M</given-names></name>
+</person-group>. 
+<article-title>A model for assessing coping and its relation to resilience in adolescence from the perspective of “person–situation interaction</article-title>. <source>Personal. Individ. Differ</source>. (<year>2016</year>) <volume>98</volume>:<page-range>250–6</page-range>. doi: <pub-id pub-id-type="doi">10.1016/j.paid.2016.04.053</pub-id>
+</mixed-citation></ref><ref id="B29"><label>29</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Bíró</surname><given-names>É</given-names></name>
+<name name-style="western"><surname>Veres-Balajti</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>Kósa</surname><given-names>K</given-names></name>
+</person-group>. 
+<article-title>Social support contributes to resilience among physiotherapy students: a cross sectional survey and focus group study</article-title>. <source>Physiotherapy</source>. (<year>2016</year>) <volume>102</volume>:<page-range>189–95</page-range>. doi: <pub-id pub-id-type="doi">10.1016/j.physio.2015.05.002</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">26117566</pub-id>
+</mixed-citation></ref><ref id="B30"><label>30</label><mixed-citation publication-type="book">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Werner</surname><given-names>EE</given-names></name>
+<name name-style="western"><surname>Smith</surname><given-names>RS</given-names></name>
+</person-group>. <source>Overcoming the odds: high risk children from birth to adulthood</source> Vol. <volume>289</volume>. . <publisher-loc>Ithaca N. Y</publisher-loc>: 
+<publisher-name>Cornell Univ. Press</publisher-name> (<year>1992</year>).
+</mixed-citation></ref><ref id="B31"><label>31</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Luo</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Zheng</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>Z</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>The moderating role of resilience in the association between workload and depressive symptoms among radiology residents in China: results from a nationwide cross-sectional study</article-title>. <source>Eur Radiol</source>. (<year>2024</year>) <volume>34</volume>:<fpage>695</fpage>–<lpage>704</lpage>. doi: <pub-id pub-id-type="doi">10.1007/s00330-023-10021-7</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">37566268</pub-id>
+</mixed-citation></ref><ref id="B32"><label>32</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Cheng</surname><given-names>Y</given-names></name>
+</person-group>. 
+<article-title>Resilience as a moderator of the relationship between stress and different symptom dimensions of depression in adolescents with a history of childhood maltreatment: a multi-wave longitudinal study</article-title>. <source>Child Abuse Negl</source>. (<year>2024</year>) <volume>154</volume>:<elocation-id>106888</elocation-id>. doi: <pub-id pub-id-type="doi">10.1016/j.chiabu.2024.106888</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">38850746</pub-id>
+</mixed-citation></ref><ref id="B33"><label>33</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Huo</surname><given-names>HY</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>HX</given-names></name>
+<name name-style="western"><surname>Yao</surname><given-names>CY</given-names></name>
+</person-group>. 
+<article-title>Analysis of the predictive effect of adolescent resilience on mental health</article-title>. <source>Spirit. Lead</source>. (<year>2013</year>) <volume>11</volume>:<page-range>341–2</page-range>. doi: CNKI:SUN:CZZX.0.2013-11-288 
+</mixed-citation></ref><ref id="B34"><label>34</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Asaduzzaman</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Rahman</surname><given-names>MS</given-names></name>
+<name name-style="western"><surname>Sayed</surname><given-names>MA</given-names></name>
+<name name-style="western"><surname>Akhter</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Chakraborty</surname><given-names>SR</given-names></name>
+<name name-style="western"><surname>Mimi</surname><given-names>SA</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Exploring resilience as a mediator and moderator in the relationships between stress and depression among undergraduate medical students</article-title>. <source>Acta Psychol (Amst.)</source>. (<year>2025</year>) <volume>259</volume>:<elocation-id>105413</elocation-id>. doi: <pub-id pub-id-type="doi">10.1016/j.actpsy.2025.105413</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">40865481</pub-id>
+</mixed-citation></ref><ref id="B35"><label>35</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Hu</surname><given-names>TT</given-names></name>
+</person-group>. 
+<article-title>The relationship between resilience and academic achievement of middle school students</article-title>. <source>China J Health Psychol</source>. (<year>2013</year>) <volume>21</volume>:<page-range>1729–31</page-range>. doi: <pub-id pub-id-type="doi">10.13342/j.cnki.cjhp.2013.11.016</pub-id>
+</mixed-citation></ref><ref id="B36"><label>36</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Li</surname><given-names>Y</given-names></name>
+</person-group>. 
+<article-title>A study of the relationship between psychological resilience and academic burnout among high school students</article-title>. <source>Leg. Syst Soc</source>. (<year>2015</year>) <volume>01</volume>:<page-range>223–5</page-range>. doi: <pub-id pub-id-type="doi">10.19387/j.cnki.1009-0592.2015.01.113</pub-id>
+</mixed-citation></ref><ref id="B37"><label>37</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Zhang</surname><given-names>YM</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>G-H</given-names></name>
+</person-group>. 
+<article-title>Relationship between stress and psychological well-being in university students: The mediating role of psychological resilience</article-title>. <source>China J Health Psychol</source>. (<year>2021</year>) <volume>29</volume>:<page-range>137–41</page-range>. doi: <pub-id pub-id-type="doi">10.13342/j.cnki.cjhp.2021.01.025</pub-id>
+</mixed-citation></ref><ref id="B38"><label>38</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Yu</surname><given-names>SC</given-names></name>
+<name name-style="western"><surname>Lin</surname><given-names>YH</given-names></name>
+<name name-style="western"><surname>Hsu</surname><given-names>WH</given-names></name>
+</person-group>. 
+<article-title>Applying structural equation modeling to report psychometric properties of chinese version 10-item CES-D depression scale</article-title>. <source>Qual. Quant</source>. (<year>2013</year>) <volume>47</volume>:<page-range>1511–8</page-range>. doi: <pub-id pub-id-type="doi">10.1007/s11135-011-9604-0</pub-id>
+</mixed-citation></ref><ref id="B39"><label>39</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Andresen</surname><given-names>EM</given-names></name>
+<name name-style="western"><surname>Malmgren</surname><given-names>JA</given-names></name>
+<name name-style="western"><surname>Carter</surname><given-names>WB</given-names></name>
+<name name-style="western"><surname>Patrick</surname><given-names>DL</given-names></name>
+</person-group>. 
+<article-title>Screening for depression in well older adults: evaluation of a short form of the CES-D</article-title>. <source>Am J Prev Med</source>. (<year>1994</year>) <volume>10</volume>:<fpage>77</fpage>–<lpage>84</lpage>. doi: <pub-id pub-id-type="doi">10.1016/S0749-3797(18)30622-6</pub-id>
+<pub-id pub-id-type="pmid">8037935</pub-id>
+</mixed-citation></ref><ref id="B40"><label>40</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>He</surname><given-names>XY</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>CB</given-names></name>
+<name name-style="western"><surname>Qian</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Cui</surname><given-names>HS</given-names></name>
+<name name-style="western"><surname>Wu</surname><given-names>WY</given-names></name>
+</person-group>. 
+<article-title>Reliability and validity of a generalized anxiety disorder scale in general hospital outpatients</article-title>. <source>Shanghai Arch Psychiatry</source>. (<year>2010</year>) <volume>22</volume>:<page-range>200–3</page-range>. doi: <pub-id pub-id-type="doi">10.3969/j.issn.1002-0829.2010.04.002</pub-id>
+</mixed-citation></ref><ref id="B41"><label>41</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Spitzer</surname><given-names>RL</given-names></name>
+<name name-style="western"><surname>Kroenke</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Williams</surname><given-names>JBW</given-names></name>
+<name name-style="western"><surname>Löwe</surname><given-names>B</given-names></name>
+</person-group>. 
+<article-title>GAD-7: A brief measure for assessing generalized anxiety disorder</article-title>. <source>Arch Intern Med</source>. (<year>2006</year>) <volume>166</volume>:<elocation-id>1092</elocation-id>. doi: <pub-id pub-id-type="doi">10.1001/archinte.166.10.1092</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">16717171</pub-id>
+</mixed-citation></ref><ref id="B42"><label>42</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Campbell-Sills</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Stein</surname><given-names>MB</given-names></name>
+</person-group>. 
+<article-title>Psychometric analysis and refinement of the connor–davidson resilience scale (CD-RISC): validation of a 10-item measure of resilience</article-title>. <source>J Trauma. Stress</source>. (<year>2007</year>) <volume>20</volume>:<page-range>1019–28</page-range>. doi: <pub-id pub-id-type="doi">10.1002/jts.20271</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">18157881</pub-id>
+</mixed-citation></ref><ref id="B43"><label>43</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Zhang</surname><given-names>DM</given-names></name>
+<name name-style="western"><surname>Xiong</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>YZ</given-names></name>
+</person-group>. 
+<article-title>Reliability test of the short version of the Psychological Resilience Scale among community-dwelling older adults</article-title>. <source>Chin J Behav Med Brain Sci</source>. (<year>2022</year>) <volume>31</volume>:<elocation-id>6</elocation-id>. doi: <pub-id pub-id-type="doi">10.3760/cma.j.issn.1674-6554.2018.10.016</pub-id>
+</mixed-citation></ref><ref id="B44"><label>44</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Armsden</surname><given-names>GC</given-names></name>
+<name name-style="western"><surname>Greenberg</surname><given-names>MT</given-names></name>
+</person-group>. 
+<article-title>The inventory of parent and peer attachment: individual differences and their relationship to psychological well-being in adolescence</article-title>. <source>J Youth Adolesc</source>. (<year>1987</year>) <volume>16</volume>:<page-range>427–54</page-range>. doi: <pub-id pub-id-type="doi">10.1007/BF02202939</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">24277469</pub-id>
+</mixed-citation></ref><ref id="B45"><label>45</label><mixed-citation publication-type="book">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Wang</surname><given-names>SQ</given-names></name>
+</person-group>. <source>Individual characteristics and family factors in university students’ Ego identity formation</source>. <publisher-loc>Beijing</publisher-loc>: 
+<publisher-name>Beijing Normal University</publisher-name> (<year>2007</year>).
+</mixed-citation></ref><ref id="B46"><label>46</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Chen</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Yu</surname><given-names>G</given-names></name>
+</person-group>. 
+<article-title>Prevalence of mental health problems among college students in mainland China from 2010 to 2020: a meta-analysis</article-title>. <source>Adv Psychol Sci</source>. (<year>2022</year>) <volume>30</volume>:<fpage>991</fpage>–<lpage>1004</lpage>. doi: <pub-id pub-id-type="doi">10.3724/SP.J.1042.2022.00991</pub-id>
+</mixed-citation></ref><ref id="B47"><label>47</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Liu</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Ping</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Gao</surname><given-names>W</given-names></name>
+</person-group>. 
+<article-title>Changes in undergraduate students’ psychological well-being as they experience university life</article-title>. <source>Int J Environ Res Public. Health</source>. (<year>2019</year>) <volume>16</volume>:<elocation-id>2864</elocation-id>. doi: <pub-id pub-id-type="doi">10.3390/ijerph16162864</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">31405114</pub-id>
+<pub-id pub-id-type="pmcid">PMC6719208</pub-id></mixed-citation></ref><ref id="B48"><label>48</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Tao</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>YQ</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Yang</surname><given-names>JR</given-names></name>
+<name name-style="western"><surname>Wu</surname><given-names>HY</given-names></name>
+<name name-style="western"><surname>Zhou</surname><given-names>FH</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Longitudinal association between mobile phone dependence and depressive symptoms in Yunnan college students</article-title>. <source>Chines J Sch. Health</source>. (<year>2024</year>) <volume>45</volume>:<page-range>554–9</page-range>. doi: <pub-id pub-id-type="doi">10.16835/j.cnki.1000-9817.2024114</pub-id>
+</mixed-citation></ref><ref id="B49"><label>49</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Conteh</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>Yan</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Dovi</surname><given-names>KS</given-names></name>
+<name name-style="western"><surname>Bajinka</surname><given-names>O</given-names></name>
+<name name-style="western"><surname>Massey</surname><given-names>IY</given-names></name>
+<name name-style="western"><surname>Turay</surname><given-names>B</given-names></name>
+</person-group>. 
+<article-title>Prevalence and associated influential factors of mental health problems among chinese college students during different stages of COVID-19 pandemic: a systematic review</article-title>. <source>Psychiatry Res Commun</source>. (<year>2022</year>) <volume>2</volume>:<elocation-id>100082</elocation-id>. doi: <pub-id pub-id-type="doi">10.1016/j.psycom.2022.100082</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">36405955</pub-id>
+<pub-id pub-id-type="pmcid">PMC9659281</pub-id></mixed-citation></ref><ref id="B50"><label>50</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Yu</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Song</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Fan</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>L</given-names></name>
+</person-group>. 
+<article-title>Effect of parent–child attachment on college students’ social anxiety: a moderated mediation model</article-title>. <source>Psychol Rep</source>. (<year>2020</year>) <volume>123</volume>:<page-range>2196–214</page-range>. doi: <pub-id pub-id-type="doi">10.1177/0033294119862981</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">31333073</pub-id>
+</mixed-citation></ref><ref id="B51"><label>51</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Muris</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Meesters</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Morren</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Moorman</surname><given-names>L</given-names></name>
+</person-group>. 
+<article-title>Anger and hostility in adolescents: relationships with self-reported attachment style and perceived parental rearing styles</article-title>. <source>J Psychosom. Res</source>. (<year>2004</year>) <volume>57</volume>:<page-range>257–64</page-range>. doi: <pub-id pub-id-type="doi">10.1016/S0022-3999(03)00616-0</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">15507252</pub-id>
+</mixed-citation></ref><ref id="B52"><label>52</label><mixed-citation publication-type="book">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Chen</surname><given-names>LM</given-names></name>
+</person-group>. <source>Research on parent-child relationships, peer relationships, and adolescent aggressive behavior</source>. <publisher-loc>Guang Zhou</publisher-loc>: 
+<publisher-name>South China Normal University</publisher-name> (<year>2007</year>).
+</mixed-citation></ref><ref id="B53"><label>53</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Sandhu</surname><given-names>D</given-names></name>
+<name name-style="western"><surname>Kaur</surname><given-names>K</given-names></name>
+<name name-style="western"><surname>Bhatt</surname><given-names>V</given-names></name>
+</person-group>. 
+<article-title>Adolescent risk-taking and parental attachment</article-title>. <source>Indian J Health Wellbeing</source>. (<year>2017</year>) <volume>8</volume>:<page-range>1386–92</page-range>. Available online at: <uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://api.semanticscholar.org/CorpusID:216822353">https://api.semanticscholar.org/CorpusID:216822353</uri>
+</mixed-citation></ref><ref id="B54"><label>54</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Yue</surname><given-names>YH</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>GZ</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>HC</given-names></name>
+<name name-style="western"><surname>Liang</surname><given-names>ZB</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>XY</given-names></name>
+</person-group>. 
+<article-title>The relationship between a child’s attachment style and its problematic behavior</article-title>. <source>Psychol Sci</source>. (<year>2010</year>) <volume>33</volume>:<page-range>318–20, 314</page-range>. doi: <pub-id pub-id-type="doi">10.16719/j.cnki.1671-6981.2010.02.055</pub-id>
+</mixed-citation></ref><ref id="B55"><label>55</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Liang</surname><given-names>FH</given-names></name>
+</person-group>. 
+<article-title>Research on attachment and social adaptability of left-behind junior high school students in rural areas: A case study of left-behind children in jiangxi province</article-title>. <source>Contemp. Educ Sci</source>. (<year>2017</year>) <volume>02</volume>:<page-range>93–6</page-range>. doi: <pub-id pub-id-type="doi">10.3969/j.issn.1672-2221.2017.02.023</pub-id>
+</mixed-citation></ref><ref id="B56"><label>56</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Jin</surname><given-names>YJ</given-names></name>
+</person-group>. 
+<article-title>The influence of parent-child attachment, social anxiety and proactive personality on college freshmen’s interpersonal relationships</article-title>. <source>J Northwest Norm Univ SocialSciences</source>. (<year>2019</year>) <volume>56</volume>:<page-range>121–8</page-range>. doi: <pub-id pub-id-type="doi">10.16783/j.cnki.nwnus.2019.05.018</pub-id>
+</mixed-citation></ref><ref id="B57"><label>57</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Tugade</surname><given-names>MM</given-names></name>
+<name name-style="western"><surname>Fredrickson</surname><given-names>BL</given-names></name>
+</person-group>. 
+<article-title>Resilient individuals use positive emotions to bounce back from negative emotional experiences</article-title>. <source>J Pers. Soc Psychol</source>. (<year>2004</year>) <volume>86</volume>:<page-range>320–33</page-range>. doi: <pub-id pub-id-type="doi">10.1037/0022-3514.86.2.320</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">14769087</pub-id>
+<pub-id pub-id-type="pmcid">PMC3132556</pub-id></mixed-citation></ref><ref id="B58"><label>58</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Fu</surname><given-names>W</given-names></name>
+<name name-style="western"><surname>Zhu</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Dong</surname><given-names>H</given-names></name>
+</person-group>. 
+<article-title>Parent–child conflict and friendship quality of chinese adolescence: the mediating role of resilience</article-title>. <source>Curr Psychol</source>. (<year>2023</year>) <volume>42</volume>:<page-range>32540–51</page-range>. doi: <pub-id pub-id-type="doi">10.1007/s12144-022-04195-4</pub-id>
+</mixed-citation></ref><ref id="B59"><label>59</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Tian</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Nie</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Liang</surname><given-names>H</given-names></name>
+</person-group>. 
+<article-title>Research on the mechanism of parent–child attachment to college student adversarial growth</article-title>. <source>Int J Environ Res Public. Health</source>. (<year>2022</year>) <volume>19</volume>:<elocation-id>3847</elocation-id>. doi: <pub-id pub-id-type="doi">10.3390/ijerph19073847</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">35409531</pub-id>
+<pub-id pub-id-type="pmcid">PMC8997976</pub-id></mixed-citation></ref><ref id="B60"><label>60</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Bohn</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Holtmann</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Luhmann</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Koch</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Eid</surname><given-names>M</given-names></name>
+</person-group>. 
+<article-title>Attachment to parents and well-being after high school graduation: a study using self- and parent ratings</article-title>. <source>J Happiness Stud</source>. (<year>2020</year>) <volume>21</volume>:<page-range>2493–525</page-range>. doi: <pub-id pub-id-type="doi">10.1007/s10902-019-00190-y</pub-id>
+</mixed-citation></ref><ref id="B61"><label>61</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Froiland</surname><given-names>JM</given-names></name>
+</person-group>. 
+<article-title>A comprehensive model of preschool through high school parent involvement with emphasis on the psychological facets</article-title>. <source>Sch. Psychol Int</source>. (<year>2021</year>) <volume>42</volume>:<page-range>103–31</page-range>. doi: <pub-id pub-id-type="doi">10.1177/0143034320981393</pub-id>
+</mixed-citation></ref><ref id="B62"><label>62</label><mixed-citation publication-type="book">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Crowell</surname><given-names>JA</given-names></name>
+<name name-style="western"><surname>Fraley</surname><given-names>RC</given-names></name>
+<name name-style="western"><surname>Shaver</surname><given-names>PR</given-names></name>
+</person-group>. 
+<article-title>Measurement of individual differences in adolescent and adult attachment</article-title>. In: 
+<person-group person-group-type="editor">
+<name name-style="western"><surname>Cassidy</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Shaver</surname><given-names>PR</given-names></name>
+</person-group>, editors. <source>Handbook of attachment: Theory, research, and clinical applications</source>, <edition>2nd ed</edition>. 
+<publisher-name>The Guilford Press</publisher-name>, <publisher-loc>New York, NY, US</publisher-loc> (<year>2008</year>). p. <fpage>599</fpage>–<lpage>634</lpage>.
+</mixed-citation></ref><ref id="B63"><label>63</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Allen</surname><given-names>JP</given-names></name>
+<name name-style="western"><surname>Hauser</surname><given-names>ST</given-names></name>
+<name name-style="western"><surname>Borman-Spurrell</surname><given-names>E</given-names></name>
+</person-group>. 
+<article-title>Attachment theory as a framework for understanding sequelae of severe adolescent psychopathology: an 11-year follow-up study</article-title>. <source>J Consult. Clin Psychol</source>. (<year>1996</year>) <volume>64</volume>:<page-range>254–63</page-range>. doi: <pub-id pub-id-type="doi">10.1037/0022-006X.64.2.254</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">8871409</pub-id>
+</mixed-citation></ref><ref id="B64"><label>64</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Chang</surname><given-names>JJ</given-names></name>
+<name name-style="western"><surname>Ji</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>YH</given-names></name>
+<name name-style="western"><surname>Yuan</surname><given-names>MY</given-names></name>
+<name name-style="western"><surname>Su</surname><given-names>PY</given-names></name>
+</person-group>. 
+<article-title>Childhood trauma and depression in college students: mediating and moderating effects of psychological resilience</article-title>. <source>Asian J Psychiatry</source>. (<year>2021</year>) <volume>65</volume>:<elocation-id>102824</elocation-id>. doi: <pub-id pub-id-type="doi">10.1016/j.ajp.2021.102824</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">34479025</pub-id>
+</mixed-citation></ref><ref id="B65"><label>65</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Jiang</surname><given-names>YF</given-names></name>
+<name name-style="western"><surname>Yi</surname><given-names>ZY</given-names></name>
+<name name-style="western"><surname>Yao</surname><given-names>YJ</given-names></name>
+<name name-style="western"><surname>Hu</surname><given-names>YB</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>FL</given-names></name>
+<name name-style="western"><surname>Ma</surname><given-names>HZ</given-names></name>
+</person-group>. 
+<article-title>Effects of college students’ mindfulness on depression symptoms during the epidemic prevention and control period: the mediating effect of psychological resilience</article-title>. <source>Front Psychiatry</source>. (<year>2022</year>) <volume>13</volume>:<elocation-id>991449</elocation-id>. doi: <pub-id pub-id-type="doi">10.3389/fpsyt.2022.991449</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">36684002</pub-id>
+<pub-id pub-id-type="pmcid">PMC9845594</pub-id></mixed-citation></ref><ref id="B66"><label>66</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Yu</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Xiong</surname><given-names>F</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Ren</surname><given-names>Z</given-names></name>
+<name name-style="western"><surname>Liu</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Zhang</surname><given-names>L</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>The effect of social support on depression among economically disadvantaged college students: the mediating role of psychological resilience and the moderating role of geography</article-title>. <source>Int J Environ Res Public. Health</source>. (<year>2023</year>) <volume>20</volume>:<elocation-id>3053</elocation-id>. doi: <pub-id pub-id-type="doi">10.3390/ijerph20043053</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">36833745</pub-id>
+<pub-id pub-id-type="pmcid">PMC9965511</pub-id></mixed-citation></ref><ref id="B67"><label>67</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Xu</surname><given-names>HC</given-names></name>
+</person-group>. 
+<article-title>The effect of parent-child attachment relationship on depression-prone personality in college students</article-title>. <source>J Sichuan Norm Univ Soc Sci Ed</source>. (<year>2013</year>) <volume>40</volume>:<fpage>96</fpage>–<lpage>100</lpage>. doi: <pub-id pub-id-type="doi">10.13734/j.cnki.1000-5315.2013.03.013</pub-id>
+</mixed-citation></ref><ref id="B68"><label>68</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Gu</surname><given-names>SM</given-names></name>
+<name name-style="western"><surname>Du</surname><given-names>WD</given-names></name>
+</person-group>. 
+<article-title>Advances in research on the influence of parent-child attachment on depressive symptoms in college students</article-title>. <source>Chin J Sch. Health</source>. (<year>2014</year>) <volume>35</volume>:<page-range>633–6</page-range>. doi: <pub-id pub-id-type="doi">10.16835/j.cnki.1000-9817.2014.04.064</pub-id>
+</mixed-citation></ref><ref id="B69"><label>69</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Zhang</surname><given-names>MY</given-names></name>
+<name name-style="western"><surname>Lin</surname><given-names>XJ</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>B</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>NN</given-names></name>
+</person-group>. 
+<article-title>The mediating role of mental toughness in childhood trauma, depression in depressed individuals</article-title>. <source>Chin J Health Psychol</source>. (<year>2020</year>) <volume>28</volume>:<fpage>6</fpage>. doi: <pub-id pub-id-type="doi">10.13342/j.cnki.cjhp.2020.09.007</pub-id>
+</mixed-citation></ref><ref id="B70"><label>70</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Mastrokoukou</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Lin</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Longobardi</surname><given-names>C</given-names></name>
+<name name-style="western"><surname>Berchiatti</surname><given-names>M</given-names></name>
+<name name-style="western"><surname>Bozzato</surname><given-names>P</given-names></name>
+</person-group>. 
+<article-title>Resilience and psychological distress in the transition to university: the mediating role of emotion regulation</article-title>. <source>Curr Psychol</source>. (<year>2024</year>) <volume>43</volume>:<page-range>23675–85</page-range>. doi: <pub-id pub-id-type="doi">10.1007/s12144-024-06138-7</pub-id>
+</mixed-citation></ref><ref id="B71"><label>71</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Joormann</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Tran</surname><given-names>TB</given-names></name>
+</person-group>. 
+<article-title>Rumination and intentional forgetting of emotional material</article-title>. <source>Cogn. Emot</source>. (<year>2009</year>) <volume>23</volume>:<page-range>1233–46</page-range>. doi: <pub-id pub-id-type="doi">10.1080/02699930802416735</pub-id>
+</mixed-citation></ref><ref id="B72"><label>72</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Li</surname><given-names>HY</given-names></name>
+<name name-style="western"><surname>Zhu</surname><given-names>MZ</given-names></name>
+<name name-style="western"><surname>Yuan</surname><given-names>XR</given-names></name>
+<name name-style="western"><surname>Guo</surname><given-names>ZX</given-names></name>
+<name name-style="western"><surname>Pan</surname><given-names>YD</given-names></name>
+<name name-style="western"><surname>Li</surname><given-names>YQ</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>A thalamic-primary auditory cortex circuit mediates resilience to stress</article-title>. <source>Cell</source>. (<year>2023</year>) <volume>186</volume>:<fpage>1352</fpage>–<lpage>1368.e18</lpage>. doi: <pub-id pub-id-type="doi">10.1016/j.cell.2023.02.036</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">37001500</pub-id>
+</mixed-citation></ref><ref id="B73"><label>73</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Napier</surname><given-names>TR</given-names></name>
+<name name-style="western"><surname>Howell</surname><given-names>KH</given-names></name>
+<name name-style="western"><surname>Schaefer</surname><given-names>LM</given-names></name>
+<name name-style="western"><surname>Schwartz</surname><given-names>LE</given-names></name>
+</person-group>. 
+<article-title>Differentiating the effects of anxious and avoidant attachment on depression and resilience following trauma</article-title>. <source>J Am Coll Health J ACH</source>. (<year>2022</year>) <volume>70</volume>:<page-range>625–33</page-range>. doi: <pub-id pub-id-type="doi">10.1080/07448481.2020.1762605</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">32569516</pub-id>
+</mixed-citation></ref><ref id="B74"><label>74</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Lasheras</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>Gracia-García</surname><given-names>P</given-names></name>
+<name name-style="western"><surname>Lipnicki</surname><given-names>DM</given-names></name>
+<name name-style="western"><surname>Bueno-Notivol</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>López-Antón</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>de la Cámara</surname><given-names>C</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Prevalence of anxiety in medical students during the COVID-19 pandemic: A rapid systematic review with meta-analysis</article-title>. <source>Int J Environ Res Public Health</source>. (<year>2020</year>) <volume>17</volume>:<elocation-id>6603</elocation-id>. doi: <pub-id pub-id-type="doi">10.3390/ijerph17186603</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">32927871</pub-id>
+<pub-id pub-id-type="pmcid">PMC7560147</pub-id></mixed-citation></ref><ref id="B75"><label>75</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Nomura</surname><given-names>O</given-names></name>
+<name name-style="western"><surname>Abe</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Soma</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Tomita</surname><given-names>H</given-names></name>
+<name name-style="western"><surname>Kijima</surname><given-names>H</given-names></name>
+</person-group>. 
+<article-title>Effect of problem-based learning tutor seniority on medical students’ emotions: an equivalence study</article-title>. <source>BMC Med Educ</source>. (<year>2023</year>) <volume>23</volume>:<fpage>419</fpage>. doi: <pub-id pub-id-type="doi">10.1186/s12909-023-04416-9</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">37286967</pub-id>
+<pub-id pub-id-type="pmcid">PMC10249320</pub-id></mixed-citation></ref><ref id="B76"><label>76</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Lai</surname><given-names>AYK</given-names></name>
+<name name-style="western"><surname>Cheung</surname><given-names>GOC</given-names></name>
+<name name-style="western"><surname>Choi</surname><given-names>ACM</given-names></name>
+<name name-style="western"><surname>Wang</surname><given-names>MP</given-names></name>
+<name name-style="western"><surname>Chan</surname><given-names>PSL</given-names></name>
+<name name-style="western"><surname>Lam</surname><given-names>AHY</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Mental health, support system, and perceived usefulness of support in university students in hong kong amidst COVID-19 pandemic: A mixed-method survey</article-title>. <source>Int J Environ Res Public Health</source>. (<year>2022</year>) <volume>19</volume>:<elocation-id>12931</elocation-id>. doi: <pub-id pub-id-type="doi">10.3390/ijerph191912931</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">36232227</pub-id>
+<pub-id pub-id-type="pmcid">PMC9566743</pub-id></mixed-citation></ref><ref id="B77"><label>77</label><mixed-citation publication-type="journal">
+<person-group person-group-type="author">
+<name name-style="western"><surname>Alhassan</surname><given-names>MA</given-names></name>
+<name name-style="western"><surname>Al-Otaibi</surname><given-names>EM</given-names></name>
+<name name-style="western"><surname>Bin Ofaysan</surname><given-names>MS</given-names></name>
+<name name-style="western"><surname>Alarjani</surname><given-names>KH</given-names></name>
+<name name-style="western"><surname>Alzuhairi</surname><given-names>MO</given-names></name>
+<name name-style="western"><surname>Alarfaj</surname><given-names>NS</given-names></name>
+<etal/>
+</person-group>. 
+<article-title>Smartphone addiction and its psychosocial correlates among university students</article-title>. <source>Cureus</source>. (<year>2025</year>) <volume>17</volume>:<fpage>e91165</fpage>. doi: <pub-id pub-id-type="doi">10.7759/cureus.91165</pub-id>, PMID: 
+<pub-id pub-id-type="pmid">41018378</pub-id>
+<pub-id pub-id-type="pmcid">PMC12475987</pub-id></mixed-citation></ref></ref-list></back></article>

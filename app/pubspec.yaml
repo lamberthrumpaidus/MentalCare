@@ -20,6 +20,7 @@ dependencies:
   http: ^1.3.0
   supabase_flutter: 2.18.3
   url_launcher: 6.3.2
+  xml: ^6.6.1
 
 dev_dependencies:
   flutter_test:
@@ -30,3 +31,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/logo_bunga.png
+    - assets/research/

@@ -13,7 +13,8 @@ Pengembangan MentalCare bertujuan menyediakan sarana digital untuk pencatatan su
 | Teknologi | Fungsi |
 | --- | --- |
 | Flutter dan Dart | Pengembangan antarmuka dan logika aplikasi lintas platform. |
-| SQLite (`sqflite`, `sqflite_common_ffi_web`) | Penyimpanan data lokal pada perangkat mobile dan browser. |
+| SQLite (`sqflite`, `sqflite_common_ffi_web`) | Penyimpanan lokal untuk demonstrasi dan pengembangan. |
+| Supabase | Mode cloud: autentikasi, verifikasi email, dan pemulihan kata sandi melalui layanan akun. |
 | `image_picker` | Pemanfaatan kamera dan galeri untuk dokumentasi bukti pembayaran. |
 | `path_provider` | Pengelolaan lokasi penyimpanan berkas aplikasi. |
 | `shared_preferences` | Penyimpanan preferensi bahasa pengguna. |
@@ -27,7 +28,9 @@ Sumber utama implementasi berada di `app/` dan digunakan untuk Flutter Mobile ma
 
 ## Batasan Pengembangan
 
-MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengembangan prototipe aplikasi. Versi Web dirancang menggunakan SQLite WebAssembly dengan penyimpanan browser lokal. Bukti pembayaran disimpan sebagai data gambar lokal, sementara implementasi mobile menyimpan berkas pada direktori aplikasi. Autentikasi Admin bersifat lokal, tanpa verifikasi sisi server. Registrasi Pengguna memeriksa struktur email dan DNS MX domain, bukan kepemilikan kotak surat melalui OTP. Data layanan hanya untuk demonstrasi akademik; gunakan data fiktif, bukan informasi kesehatan pribadi atau transaksi nyata. Pengujian lintas platform, integrasi backend, sinkronisasi data, serta validasi keamanan dan privasi diperlukan sebelum penerapan dalam lingkungan produksi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
+MentalCare adalah proyek aplikasi akademik dengan implementasi Flutter dan dua mode operasional. Mode cloud diaktifkan secara default oleh skrip build Netlify (`MENTALCARE_CLOUD=true`), menggunakan Supabase untuk layanan akun. Mode lokal adalah demonstrasi; autentikasi admin lokal bukan batas keamanan produksi. Jangan gunakan mode lokal untuk data kesehatan pribadi atau transaksi nyata.
+
+Sebelum menerima pengguna nyata, verifikasi kebijakan akses database dan penyimpanan, isolasi data setiap pengguna, otorisasi admin pada server, pengiriman email, serta alur pemesanan dan pembatalan. Keberhasilan upload bukti bukan konfirmasi bahwa uang telah diterima. Jangan gunakan data konselor atau seminar contoh sebagai layanan profesional terverifikasi. Aplikasi ini tidak dimaksudkan sebagai alat diagnosis maupun pengganti layanan kesehatan mental profesional.
 
 ## Akses Produksi & Deployment
 
@@ -39,3 +42,9 @@ MentalCare merupakan proyek akademik yang berfokus pada perancangan dan pengemba
 **Lamberth Paulinus Rumpaidus** — Create by LamberthRumpaidus
 
 Profil GitHub utama: [lamberthrumpaidus](https://github.com/lamberthrumpaidus)
+
+## Perpustakaan jurnal ilmiah dan instalasi web
+
+Perpustakaan penelitian dapat dibuka dari halaman awal, beranda, dan menu Jurnal. Katalog mengambil penelitian tentang kesehatan mental mahasiswa dari Europe PMC. Skrip `python scripts/build_research_library.py --target 120` menyiapkan koleksi dwibahasa menggunakan Argos Translate (model Inggris–Indonesia), memeriksa lisensi CC BY, menolak naskah tanpa teks lengkap, dan menyimpan sumber XML serta terjemahan secara terpisah. Jalankan dari `app/` setelah memasang `argostranslate`. Hasil hanya dianggap memenuhi target setelah skrip selesai dengan sukses. Antarmuka mengutamakan bahasa Indonesia tanpa menyebut jumlah koleksi, serta menyediakan sakelar bahasa asli, atribusi, DOI, pencarian, kategori dan tahun. Terjemahan mesin bukan versi resmi penerbit dan belum ditinjau klinis. Rilis perpustakaan hanya diizinkan setelah verifikasi minimal 120 artikel unik dengan sumber XML, lisensi, pasangan blok terjemahan, dan hash sumber yang sesuai. Pembaca membagi naskah menjadi bagian berurutan tanpa meringkas teks, menyediakan daftar bagian, navigasi sebelumnya/berikutnya, ukuran huruf, indikator posisi, dan pemulihan posisi baca lokal. Gambar, PDF, serta lampiran tetap dapat diakses di publikasi resmi. Build Netlify menolak koleksi yang belum memenuhi pemeriksaan tersebut. Gambar dan tata letak PDF tetap tersedia di sumber asli, bukan diklaim sebagai salinan PDF di aplikasi. Jika layanan sumber tidak dapat diakses, pembaca memberi opsi coba lagi dan tautan resmi.
+
+Build Netlify menyiapkan manifest PWA dengan scope relatif, mode standalone, ikon bunga vektor asli dalam PNG 192/512 px dan maskable, serta ikon Apple 180 px. Tombol Instal MentalCare menawarkan prompt browser jika tersedia atau petunjuk Android/iOS. Instalasi tidak berarti layanan cloud tersedia offline. Verifikasi manifest, ikon, instalasi fisik, dan pembaca pada deployment sebelum merilis.

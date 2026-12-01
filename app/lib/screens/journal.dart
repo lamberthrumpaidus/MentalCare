@@ -5,6 +5,7 @@ import '../core/ui.dart';
 import '../data/reading_repository.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import 'research.dart';
 
 String localizedReading(Map<String,Object?> r,String key,AppState a){
   final en=txt(r,key+'_en');
@@ -49,6 +50,8 @@ class _JournalPageState extends State<JournalPage>{
     }).toList();
     return ContentPage(title:a.l('Jurnal','Reading library'),body:PaddedScroll(children:[
       PageIntro(a.l('Jurnal kesehatan mental','Mental health library'),a.l('Bacaan edukatif dengan sumber yang dapat ditelusuri.','Educational readings with traceable sources.')),
+      FeatureTile(title:a.l('Jurnal ilmiah Open Access','Open-access research'),subtitle:a.l('Baca publikasi penelitian asli di dalam aplikasi.','Read original research publications in the app.'),tag:'Open Access',onTap:()=>openPage<void>(context,const ResearchLibrary())),
+      const SizedBox(height:12),
       TextField(onChanged:(v)=>setState(()=>query=v),decoration:InputDecoration(prefixIcon:const Icon(Icons.search),hintText:a.l('Cari bacaan','Search readings'))),
       const SizedBox(height:12),
       Wrap(spacing:8,runSpacing:6,children:[
