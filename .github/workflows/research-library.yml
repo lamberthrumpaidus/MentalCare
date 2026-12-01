@@ -25,19 +25,7 @@ jobs:
       - name: Collect and translate licensed research
         run: python app/scripts/build_research_library.py --target 120
       - name: Verify the generated corpus
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root=Path('app/assets/research')
-          rows=json.loads((root/'catalog.json').read_text())
-          assert len({r['id'] for r in rows}) >= 120
-          for row in rows:
-              assert row['titleId'].strip()
-              assert (root/(row['id']+'.xml')).stat().st_size>0
-              translation=json.loads((root/(row['id']+'.id.json')).read_text())
-              assert translation['blocks'] and all(b['text'].strip() for b in translation['blocks'])
-          PY
+        run: python app/scripts/build_research_library.py --target 120 --verify-only
       - name: Save verified corpus to the development branch
         run: |
           git config user.name 'github-actions[bot]'
