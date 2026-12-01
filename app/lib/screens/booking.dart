@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/ui.dart';
 import '../data/photo_service.dart';
+import '../data/repository.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 
@@ -40,6 +41,28 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
   bool saving=false;
   String method='Transfer Bank';
   String consultationMode='Online';
+  Set<String> reserved={};
+  bool loadingSlots=true;
+  bool slotsFailed=false;
+  bool requestedSlots=false;
+  @override void didChangeDependencies(){
+    super.didChangeDependencies();
+    if(!requestedSlots){requestedSlots=true;loadSlots();}
+  }
+  Future<void> loadSlots() async {
+    final repo=AppScope.of(context).repo;
+    try{
+      final Set<String> booked;
+      if(repo is CloudRepository){
+        final result=await repo.client.rpc('mc_reserved_slots',params:{'p_counselor_id':widget.counselor['id']});
+        booked=(result as List).map((v)=>v.toString()).toSet();
+      }else{
+        final rows=await repo.bookings();
+        booked=rows.where((v)=>v['counselor_id']==widget.counselor['id']&&!['Ditolak','Dibatalkan'].contains(v['status'])).map((v)=>v['schedule'].toString().split(' • ').take(2).join(' • ')).toSet();
+      }
+      if(mounted)setState((){reserved=booked;loadingSlots=false;slotsFailed=false;if(reserved.contains(selected))selected=null;});
+    }catch(_){if(mounted)setState((){loadingSlots=false;slotsFailed=true;});}
+  }
   List<String> slots(){
     final now=DateTime.now().toUtc().add(const Duration(hours:7));
     return [
@@ -47,10 +70,12 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
         for(int hour=8;hour<21;hour++)
           if(DateTime.utc(now.year,now.month,now.day+i,hour).isAfter(DateTime.utc(now.year,now.month,now.day,now.hour,now.minute)))
             '${DateTime.utc(now.year,now.month,now.day+i).day.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).month.toString().padLeft(2,'0')}/${DateTime.utc(now.year,now.month,now.day+i).year} • ${hour.toString().padLeft(2,'0')}.00'
-    ];
+    ].where((slot)=>!reserved.contains(slot)).toList();
   }
   @override Widget build(BuildContext context){
     final a=AppScope.of(context),c=widget.counselor;
+    final available=slots();
+    final validSelection=selected!=null&&available.contains(selected);
     return ContentPage(title:txt(c,'name'),body:PaddedScroll(children:[
       PageIntro(txt(c,'name'),txt(c,'specialty')),
       MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
@@ -70,18 +95,21 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
       MCPanel(child:Column(children:[
         DropdownButtonFormField<String>(initialValue:consultationMode,decoration:InputDecoration(labelText:a.l('Metode konsultasi','Consultation mode')),items:['Online','Tatap muka'].map((v)=>DropdownMenuItem(value:v,child:Text(v=='Online'?a.l('Daring','Online'):a.l('Tatap muka','In person')))).toList(),onChanged:(v){if(v!=null)setState(()=>consultationMode=v);}),
         const SizedBox(height:12),
-        DropdownButtonFormField<String>(isExpanded:true,initialValue:selected,decoration:InputDecoration(labelText:a.l('Tanggal dan waktu (WIB)','Date and time (WIB)')),items:slots().map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>selected=v)),
+        if(loadingSlots)const CircularProgressIndicator()
+        else if(slotsFailed)TextButton(onPressed:(){setState(()=>loadingSlots=true);loadSlots();},child:Text(a.l('Jadwal belum dapat dimuat. Muat ulang.','Availability unavailable. Retry.')))
+        else if(available.isEmpty)Text(a.l('Tidak ada jadwal tersedia.','No available appointments.'))
+        else DropdownButtonFormField<String>(key:ValueKey(available.join('|')),isExpanded:true,initialValue:validSelection?selected:null,decoration:InputDecoration(labelText:a.l('Tanggal dan waktu (WIB)','Date and time (WIB)')),items:available.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>selected=v)),
       ])),
       const SizedBox(height:16),
-      if(selected!=null) MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      if(validSelection&&!loadingSlots&&!slotsFailed) MCPanel(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(a.l('Ringkasan Pemesanan','Booking Summary'),style:Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height:8),Text(txt(c,'name')),Text(selected!),Text(rupiah(number(c,'price'))),
+        const SizedBox(height:8),Text(txt(c,'name')),Text(selected!),Text(consultationMode=='Online'?a.l('Daring','Online'):a.l('Tatap muka','In person')),Text(rupiah(number(c,'price'))),
         const Divider(),Text(a.l('Metode Pembayaran','Payment Method'),style:Theme.of(context).textTheme.titleMedium),
         for(final value in ['Transfer Bank','QRIS']) RadioListTile<String>(title:Text(value),value:value,groupValue:method,onChanged:(v){if(v!=null)setState(()=>method=v);}),
         Text(a.l('Jangan melakukan transfer dana nyata.','Do not transfer real money.'),style:Theme.of(context).textTheme.bodySmall),
       ])),
       const SizedBox(height:12),
-      FilledButton(onPressed:selected==null||saving?null:()async{
+      FilledButton(onPressed:!validSelection||loadingSlots||slotsFailed||saving?null:()async{
         setState(()=>saving=true);
         try{
           final id=await a.repo.createBooking(a.email!,c,'$selected • $consultationMode',method:method);
@@ -89,7 +117,7 @@ class _CounselorDetailPageState extends State<CounselorDetailPage> {
             await openPage<void>(context,BookingPaymentPage(bookingId:id));
             if(context.mounted)Navigator.of(context).pop();
           }
-        }catch(e){if(context.mounted)toast(context,'Tidak dapat menyimpan pemesanan: $e');}
+        }catch(_){if(context.mounted){toast(context,a.l('Pemesanan belum berhasil. Periksa ketersediaan jadwal dan coba kembali.','Booking could not be saved. Check availability and retry.'));setState(()=>loadingSlots=true);await loadSlots();}}
         finally{if(mounted)setState(()=>saving=false);}
       },child:Text(a.l('Lanjut ke Pembayaran','Continue to Payment'))),
     ]));
