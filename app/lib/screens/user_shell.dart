@@ -7,7 +7,6 @@ import 'booking.dart';
 import 'seminars.dart';
 import 'journal.dart';
 import 'research.dart';
-import '../widgets/install_button.dart';
 
 class UserShell extends StatefulWidget {
   const UserShell({super.key});
@@ -46,10 +45,10 @@ class UserHome extends StatelessWidget {
     final a=AppScope.of(context);
     return PaddedScroll(children:[
       PageIntro(a.l('Beranda','Home'),
-        a.l('Selamat datang, '+(a.fullName??'')+'. Rawat dirimu hari ini.', 'Welcome, '+(a.fullName??'')+'. Take care of yourself today.'),
+        a.l('Selamat datang, '+(a.fullName??'')+'. Luangkan waktu untuk menjaga kesehatan mental Anda.', 'Welcome, '+(a.fullName??'')+'. Take care of yourself today.'),
         tag:a.l('Pengguna','User')),
       FeatureTile(title:a.l('Cek perasaan hari ini','Check your mood'),
-        subtitle:a.l('Catat perasaanmu dalam satu menit.','Record how you feel in one minute.'),
+        subtitle:a.l('Catat perasaan Anda dalam satu menit.','Record how you feel in one minute.'),
         tag:a.l('Mulai di sini','Start here'),
         onTap:()=>openPage<void>(context,const MoodPage())),
       FeatureTile(title:a.l('Konseling pribadi','Personal counseling'),
@@ -62,7 +61,6 @@ class UserHome extends StatelessWidget {
         subtitle:a.l('Cerita dan saling mendukung secara positif.','Share stories and support one another.'),
         onTap:()=>openTab(3)),
       FeatureTile(title:a.l('Perpustakaan jurnal ilmiah','Scientific research library'),subtitle:a.l('Baca penelitian Open Access tentang kesehatan mental mahasiswa.','Read open-access research on student mental health.'),onTap:()=>openPage<void>(context,const ResearchLibrary())),
-      const InstallMentalCareButton(),
       FilledButton(onPressed:()=>openTab(2),
         child:Text(a.l('Lihat semua layanan','Explore all services'))),
       const SizedBox(height:13),
@@ -78,7 +76,7 @@ class ServicesTab extends StatelessWidget {
     final a=AppScope.of(context);
     return PaddedScroll(children:[
       PageIntro(a.l('Layanan MentalCare','MentalCare Services'),
-        a.l('Pilih dukungan sesuai kebutuhanmu.','Choose the support you need.'),
+        a.l('Pilih layanan sesuai kebutuhan Anda.','Choose the support you need.'),
         tag:a.l('Pengguna','User')),
       FeatureTile(title:a.l('Konseling dengan konselor','Counseling sessions'),
         subtitle:a.l('Lihat konselor dan pesan jadwal.','Browse counselors and book a session.'),
