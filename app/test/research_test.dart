@@ -11,6 +11,47 @@ String article(String license, {bool body=true}) => '''
 ''';
 
 void main(){
+  test('numbered journal headings resolve to their actual Indonesian titles',(){
+    final source=<ReadingBlock>[
+      (heading:true,text:'Abstract'),(heading:false,text:'Abstract body'),
+      (heading:true,text:'2.2.'),(heading:true,text:'Anxiety and insomnia'),
+      (heading:false,text:'Body'),(heading:true,text:'Table 1'),(heading:false,text:'Data'),
+      (heading:true,text:'3'),(heading:true,text:'Methods'),(heading:false,text:'Method body'),
+    ];
+    final translated=<ReadingBlock>[
+      (heading:true,text:'Abstract'),(heading:false,text:'Isi abstrak'),
+      (heading:true,text:'2,2.'),(heading:true,text:'Kecemasan dan insomnia'),
+      (heading:false,text:'Isi'),(heading:true,text:'Tabel 1'),(heading:false,text:'Data'),
+      (heading:true,text:'3'),(heading:true,text:'Metode'),(heading:false,text:'Isi metode'),
+    ];
+    final pages=<ReadingPage>[
+      (start:0,end:2,title:'Abstract'),(start:2,end:3,title:'2.2.'),
+      (start:3,end:5,title:'Anxiety and insomnia'),(start:5,end:7,title:'Table 1'),
+      (start:7,end:10,title:'3'),
+    ];
+    expect(readingNavigationTitles(pages,source,translated,original:false),[
+      'Abstrak','2.2 Kecemasan dan insomnia','2.2 Kecemasan dan insomnia (lanjutan)',
+      '2.2 Kecemasan dan insomnia (lanjutan)','3 Metode',
+    ]);
+    expect(readingNavigationTitles(pages,source,source,original:true),[
+      'Abstract','2.2 Anxiety and insomnia','2.2 Anxiety and insomnia (continued)',
+      '2.2 Anxiety and insomnia (continued)','3 Methods',
+    ]);
+    expect(pages.expand((p)=>source.sublist(p.start,p.end)),source);
+  });
+  test('missing section title uses an honest localized fallback',(){
+    final source=<ReadingBlock>[(heading:true,text:'4.1'),(heading:false,text:'Body')];
+    final pages=readingPages(source);
+    expect(readingNavigationTitles(pages,source,source,original:false),['Subbagian 4.1']);
+    expect(readingNavigationTitles(pages,source,source,original:true),['Subsection 4.1']);
+    final plain=<ReadingBlock>[(heading:false,text:'Text without a heading')];
+    expect(readingNavigationTitles(readingPages(plain),plain,plain,original:false),['Bagian bacaan']);
+  });
+  test('uses the actual original heading if machine translation is only a number',(){
+    final source=<ReadingBlock>[(heading:true,text:'Stress and sleep'),(heading:false,text:'Body')];
+    final translated=<ReadingBlock>[(heading:true,text:'1'),(heading:false,text:'Isi')];
+    expect(readingNavigationTitles(readingPages(source),source,translated,original:false),['Stress and sleep']);
+  });
   test('pagination preserves every block in order in long articles',(){
     final blocks=List<ReadingBlock>.generate(137,(i)=>(heading:i%11==0,text:'Block $i'));
     final pages=readingPages(blocks,pageSize:24);
